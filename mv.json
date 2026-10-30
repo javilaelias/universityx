@@ -2,7 +2,7 @@
     "version":  1,
     "nombre":  "UniversidadX",
     "descripcion":  "LMS EdTech offline-first: web Next.js, Android Kotlin y 8 microservicios (cursos, quizzes, certificados, soporte).",
-    "ambito":  "comercial",
+    "ambito":  "institucional",
     "fabrica":  "JuvinFactory",
     "estado_desarrollo":  "v1_0",
     "despliegue":  "local",

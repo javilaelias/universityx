@@ -27,7 +27,7 @@
 
 ## Pendientes
 
-Cola v1.0 vacía. Lo próximo (v1.1) sale de los hallazgos de abajo.
+v1.1 "Inducción de personal nuevo" en `cola-trabajo.md` (2026-10-29): visor + "marcar como visto" e inducción con matrícula automática. Ámbito pasó a **institucional** (decisión del usuario, 2026-10-29).
 
 ## Cierre de lote (JuvinRelease, 2026-10-22)
 
