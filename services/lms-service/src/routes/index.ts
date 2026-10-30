@@ -46,6 +46,13 @@ router.get('/admin/courses',
   courseCtrl.adminListCourses
 );
 
+router.patch('/admin/courses/:id/induction',
+  requireAuth,
+  requireRole('admin'),
+  validate(courseCtrl.inductionSchema),
+  courseCtrl.setInduction
+);
+
 // ── Módulos y contenido ────────────────────────────────────────────────────────
 router.post('/courses/:courseId/modules',
   requireAuth,

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession }          from 'next-auth';
 import { authOptions }               from '@/lib/auth';
 import type { DashboardData, AIRecommendation } from '@/types/dashboard';
-import type { DashboardApiResponse } from '@/lib/api';
+import type { DashboardApiResponse, CourseProgressItem } from '@/lib/api';
 
 const LMS = process.env.LMS_SERVICE_URL ?? 'http://localhost:4002';
 const AI  = process.env.AI_SERVICE_URL  ?? 'http://localhost:4006';
@@ -68,18 +68,23 @@ export async function GET(
       streakDays:  0,
       totalBadges: 0,
     },
-    courseProgress: raw.course_progress.map(c => ({
-      id:               c.enrollment_id,
-      title:            c.course_title,
+    courseProgress: raw.course_progress.map(r => {
+      // lms-service devuelve course_id/title/total_modules; se aceptan también los nombres anteriores.
+      const c = r as CourseProgressItem & { title?: string; total_modules?: number; completed_modules?: number };
+      return {
+      id:               c.enrollment_id ?? c.course_id,
+      title:            c.course_title ?? c.title ?? '',
       thumbnailUrl:     '',
       progressPct:      Number(c.progress_pct),
       lastAccessedAt:   new Date(),
       nextContentTitle: c.next_content_title ?? 'Continuar',
       nextContentType:  'assignment' as const,
       offlineAvailable: false,
-      totalModules:     c.total_count,
-      completedModules: c.completed_count,
-    })),
+      totalModules:     c.total_count ?? c.total_modules ?? 0,
+      completedModules: c.completed_count ?? c.completed_modules ?? 0,
+      isInduction:      c.is_induction ?? false,
+      };
+    }),
     liveSessionsToday: raw.live_sessions_today.map(s => ({
       id:              s.id,
       title:           s.title,

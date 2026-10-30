@@ -84,6 +84,7 @@ export interface StudentInfo {
 export interface CourseProgressItem {
   enrollment_id:   string;
   course_id:       string;
+  is_induction?:   boolean;
   course_title:    string;
   progress_pct:    number;
   completed_count: number;

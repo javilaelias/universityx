@@ -190,7 +190,7 @@ export async function findCoursesByInstructor(instructorId: string) {
 export async function findAllCoursesAdmin() {
   // Subconsulta correlacionada: sin el producto módulos × matrículas de un doble JOIN.
   const { rows } = await query<Course & { instructor_name: string | null; enrolled_count: number }>(
-    `SELECT c.id, c.title, c.slug, c.level, c.is_published, c.instructor_id, c.created_at,
+    `SELECT c.id, c.title, c.slug, c.level, c.is_published, c.instructor_id, c.created_at, c.induction_since,
             u.full_name AS instructor_name,
             (SELECT COUNT(*)::int FROM enrollments e WHERE e.course_id = c.id) AS enrolled_count
      FROM   courses c
@@ -255,4 +255,15 @@ export async function getCourseWithModules(courseId: string) {
   );
 
   return { ...course, modules: modulesWithContent };
+}
+
+export async function setCourseInduction(id: string, induction: boolean) {
+  const { rows } = await query<Course & { induction_since: Date | null }>(
+    `UPDATE courses
+     SET    induction_since = CASE WHEN $2::boolean THEN COALESCE(induction_since, NOW()) ELSE NULL END
+     WHERE  id = $1
+     RETURNING id, title, is_published, induction_since`,
+    [id, induction]
+  );
+  return rows[0] ?? null;
 }

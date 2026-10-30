@@ -1,6 +1,7 @@
 "use client";
 
 import { useDashboard } from "@/hooks/useDashboard";
+import { useLang } from "@/contexts/app-context";
 import type {
   CourseProgress,
   LiveSession,
@@ -110,6 +111,7 @@ function TaskCard({ task }: { task: PendingTask }) {
 // ─── Tarjeta de Progreso de Curso ─────────────────────────────────────────────
 
 function ProgressCard({ course }: { course: CourseProgress }) {
+  const { t } = useLang();
   const pct = Math.round(course.progressPct);
 
   return (
@@ -125,6 +127,11 @@ function ProgressCard({ course }: { course: CourseProgress }) {
             <p className="font-semibold text-sm text-gray-900 dark:text-white leading-tight line-clamp-2">
               {course.title}
             </p>
+            {course.isInduction && (
+              <span className="flex-shrink-0 text-xs px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-400 font-medium">
+                {t('admin.induction_badge')}
+              </span>
+            )}
             {course.offlineAvailable && (
               <span className="flex-shrink-0 text-xs px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-medium">
                 Offline

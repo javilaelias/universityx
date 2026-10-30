@@ -1,7 +1,18 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import * as enrollRepo from '../repositories/enrollment.repository';
+import { cacheGet, cacheSet, cacheInvalidate } from '../db/redis';
 import * as courseRepo  from '../repositories/course.repository';
+
+// Matrícula automática de inducción. Un fallo se registra y no tumba la consulta.
+export async function autoEnrollInduction(userId: string) {
+  try {
+    const flag = `induction:checked:${userId}`;
+    if (await cacheGet(flag)) return; // revisado hace poco: evita un INSERT por cada consulta
+    if (await enrollRepo.ensureInductionEnrollments(userId) > 0) await cacheInvalidate(`dashboard:${userId}`);
+    await cacheSet(flag, 1, 60);
+  } catch (err) { console.error('[induction] auto-matrícula falló:', err); }
+}
 
 export const enrollSchema = z.object({
   courseId: z.string().uuid(),
@@ -10,6 +21,7 @@ export const enrollSchema = z.object({
 // ── GET /enrollments  (mis cursos matriculados) ───────────────────────────────
 export async function listEnrollments(req: Request, res: Response, next: NextFunction) {
   try {
+    await autoEnrollInduction(req.user!.sub);
     const enrollments = await enrollRepo.findUserEnrollments(req.user!.sub);
     res.json({ enrollments });
   } catch (err) { next(err); }

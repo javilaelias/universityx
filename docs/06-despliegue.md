@@ -178,3 +178,7 @@ tar czf /b/media-$(date +%F).tgz -C /d .`).
 `cd.yml` arma un `.env.staging` en el runner de GitHub pero no lo copia al servidor: en el VPS manda el
 `.env` de `/opt/universidadx`. El paso de deploy corre `git reset --hard origin/main`, que no toca el `.env`
 porque está ignorado.
+
+**Inducción automática (010).** Aplicar `infra/migrations/010-induction-courses.sql` como arriba (agrega
+`courses.induction_since`). Luego, en `/admin` → Cursos, "Marcar inducción" en el curso de personal nuevo
+(debe estar publicado). Solo los usuarios creados después de marcarlo se matriculan solos; los existentes no.

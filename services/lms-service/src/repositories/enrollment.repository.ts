@@ -101,3 +101,20 @@ export async function updateProgressPct(userId: string, courseId: string) {
     [userId, courseId]
   );
 }
+
+// Matricula al usuario en los cursos de inducción publicados creados para usuarios nuevos
+// (users.created_at >= induction_since: sin barrido retroactivo). Idempotente. Devuelve cuántas matrículas creó.
+export async function ensureInductionEnrollments(userId: string) {
+  const { rowCount } = await query(
+    `INSERT INTO enrollments (user_id, course_id)
+     SELECT u.id, c.id
+     FROM   users u
+     JOIN   courses c ON c.is_published = true
+                     AND c.induction_since IS NOT NULL
+                     AND u.created_at >= c.induction_since
+     WHERE  u.id = $1
+     ON CONFLICT (user_id, course_id) DO NOTHING`,
+    [userId]
+  );
+  return rowCount ?? 0;
+}

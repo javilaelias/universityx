@@ -41,6 +41,7 @@ export interface CourseProgress {
   offlineAvailable: boolean;
   totalModules: number;
   completedModules: number;
+  isInduction?: boolean;
 }
 
 export interface AIRecommendation {

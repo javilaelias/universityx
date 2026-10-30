@@ -173,6 +173,23 @@ export async function adminListCourses(_req: Request, res: Response, next: NextF
   } catch (err) { next(err); }
 }
 
+// ── PATCH /admin/courses/:id/induction ─────────────────────────────────────────
+export const inductionSchema = z.object({ induction: z.boolean() });
+
+export async function setInduction(req: Request, res: Response, next: NextFunction) {
+  try {
+    if (!z.string().uuid().safeParse(req.params.id).success) {
+      res.status(400).json({ error: 'Id inválido' }); return;
+    }
+    const { induction } = req.body as z.infer<typeof inductionSchema>;
+    const course = await repo.setCourseInduction(req.params.id, induction);
+    if (!course) { res.status(404).json({ error: 'Curso no encontrado' }); return; }
+    await cacheInvalidate(`course:${req.params.id}`);
+    await cacheInvalidate('dashboard:*'); // la insignia/orden de inducción cambia
+    res.json({ course });
+  } catch (err) { next(err); }
+}
+
 // ── DELETE /courses/:id ────────────────────────────────────────────────────────
 export async function deleteCourse(req: Request, res: Response, next: NextFunction) {
   try {

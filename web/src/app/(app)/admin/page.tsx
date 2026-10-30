@@ -19,7 +19,7 @@ type AdminUser = {
   is_active: boolean; last_login_at: string | null;
 };
 type AdminCourse = {
-  id: string; title: string; level: string; is_published: boolean;
+  id: string; title: string; level: string; is_published: boolean; induction_since?: string | null;
   instructor_name: string | null; module_count: number; enrolled_count: number;
 };
 type AdminTicket = {
@@ -358,6 +358,27 @@ function CoursesTab({ t }: { t: T }) {
     setBusyId(null);
   }
 
+  async function toggleInduction(course: AdminCourse) {
+    setBusyId(course.id);
+    setError('');
+    try {
+      const res = await fetch(`/api/admin/courses/${course.id}/induction`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ induction: !course.induction_since }),
+      });
+      if (res.ok) {
+        const { course: updated } = await res.json();
+        setCourses(cs => cs.map(c => c.id === course.id ? { ...c, induction_since: updated.induction_since } : c));
+      } else {
+        setError(await errorText(res, t));
+      }
+    } catch {
+      setError(t('admin.err_generic'));
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   if (loading) return <div className="flex h-32 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-brand-600" /></div>;
 
   return (
@@ -381,8 +402,16 @@ function CoursesTab({ t }: { t: T }) {
                 : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400')}>
                 {c.is_published ? t('admin.published') : t('admin.draft')}
               </span>
+              {c.induction_since && (
+                <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                  {t('admin.induction_badge')}
+                </span>
+              )}
             </td>
             <td className="px-4 py-3 text-right">
+              <button className="btn-ghost px-3 py-1.5 text-xs" disabled={busyId === c.id} onClick={() => toggleInduction(c)}>
+                {c.induction_since ? t('admin.induction_off') : t('admin.induction_on')}
+              </button>
               <button className="btn-ghost px-3 py-1.5 text-xs" disabled={busyId === c.id} onClick={() => togglePublish(c)}>
                 {c.is_published ? t('admin.unpublish') : t('admin.publish')}
               </button>

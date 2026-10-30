@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { query } from '../db/postgres';
+import { autoEnrollInduction } from './enrollment.controller';
 import { cacheGet, cacheSet } from '../db/redis';
 
 // ── GET /dashboard ────────────────────────────────────────────────────────────
@@ -9,6 +10,8 @@ export async function getDashboard(req: Request, res: Response, next: NextFuncti
   try {
     const userId   = req.user!.sub;
     const cacheKey = `dashboard:${userId}`;
+
+    await autoEnrollInduction(userId); // antes del caché: invalida el caché si matricula
 
     const cached = await cacheGet(cacheKey);
     if (cached) { res.json(cached); return; }
@@ -26,12 +29,13 @@ export async function getDashboard(req: Request, res: Response, next: NextFuncti
       // Cursos en progreso
       query<{
         course_id: string; title: string; thumbnail_url: string | null;
-        progress_pct: number; level: string;
+        progress_pct: number; level: string; is_induction: boolean;
         next_content_title: string | null; next_content_type: string | null;
         completed_modules: number; total_modules: number;
         last_accessed_at: Date | null;
       }>(
         `SELECT e.course_id, c.title, c.thumbnail_url, e.progress_pct, c.level,
+                (c.induction_since IS NOT NULL) AS is_induction,
                 e.last_accessed_at,
                 (
                   SELECT ci.title FROM content_items ci
@@ -62,7 +66,7 @@ export async function getDashboard(req: Request, res: Response, next: NextFuncti
          FROM   enrollments e
          JOIN   courses c ON c.id = e.course_id
          WHERE  e.user_id = $1 AND e.progress_pct < 100
-         ORDER  BY e.last_accessed_at DESC NULLS LAST
+         ORDER  BY (c.induction_since IS NOT NULL) DESC, e.last_accessed_at DESC NULLS LAST
          LIMIT  6`,
         [userId]
       ),

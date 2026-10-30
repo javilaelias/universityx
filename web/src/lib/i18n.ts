@@ -119,6 +119,9 @@ const es = {
   'admin.draft':           'Borrador',
   'admin.publish':         'Publicar',
   'admin.unpublish':       'Despublicar',
+  'admin.induction_on':    'Marcar inducción',
+  'admin.induction_off':   'Quitar inducción',
+  'admin.induction_badge': 'Inducción',
   'admin.open_ticket':     'Abrir',
   'admin.status.open':     'Abierto',
   'admin.status.in_progress': 'En proceso',
@@ -271,3 +274,6 @@ export const dictionaries = { es, en } as const;
 export function translate(lang: Lang, key: TranslationKey): string {
   return dictionaries[lang][key] ?? key;
 }
+  'admin.induction_on':    'Mark as induction',
+  'admin.induction_off':   'Remove induction',
+  'admin.induction_badge': 'Induction',

@@ -57,3 +57,10 @@ v1.1 "Inducción de personal nuevo" en `cola-trabajo.md` (2026-10-29): visor + "
 
 - Presentación de portafolio mvp: omitida (2026-10-21) — el usuario la pidió para el cierre de v1.0.
 - Presentación de portafolio v1_0: https://claude.ai/artifact/9rHUcXXpFgRrdVaCnz8n6j (2026-10-22)
+
+## Cierre de lote v1.1 (JuvinRelease, 2026-10-30)
+
+- Ítem 2 (inducción con matrícula automática): migración 010 (`courses.induction_since`), `PATCH /api/admin/courses/:id/induction`, matrícula en lms al consultar `/enrollments` y `/dashboard`, inducción fija arriba con insignia, botón en `/admin`. Solo usuarios creados tras marcar el curso (sin barrido retroactivo).
+- [ ] CERO.ps1/CERO.sh ejecutado desde cero — SKIP: pisa la BD de trabajo (compose con puertos fijos) y Docker no responde en esta PC
+- [ ] migraciones aplicadas sobre BD vacía (incluida 010) — no verificado: Docker no responde; 010 es `ADD COLUMN IF NOT EXISTS`, idempotente
+- [x] .env.example reconciliado: v1.1 no agrega variables
