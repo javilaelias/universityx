@@ -28,6 +28,8 @@
 ## Pendientes
 
 Plan a **v1.0.0** (Propuesta A, 2026-12-04): fuente `universidadx.md`, ítems UX1–UX10 en `cola-trabajo.md`.
+Concilio en pasada única (5 + seguridad): APROBADO CON CAMBIOS, 14 aplicados en la cola
+(`openspec/changes/plan-v1-0-0/concilio.md`); ítems pre-aprobados. Ningún ítem ejecutado todavía.
 Ámbito **comercial** (decisión del usuario, 2026-12-04; del 2026-10-29 al 2026-12-04 fue institucional): LMS genérico
 white-label. La instancia de inducción es un despliegue aparte en la PC del trabajo (su `.env`, marca y datos), no
 otro repo ni parte de este alcance. Ya no rige la regla "sin datos personales reales en esta PC por ser institucional"
