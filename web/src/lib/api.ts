@@ -126,7 +126,7 @@ export interface CourseDetailResponse {
       id: string; title: string; order_index: number;
       content_items: Array<{
         id: string; title: string; content_type: string;
-        duration_minutes: number | null; order_index: number;
+        duration_minutes: number | null; order_index: number; content_url?: string | null;
       }>;
     }>;
   };

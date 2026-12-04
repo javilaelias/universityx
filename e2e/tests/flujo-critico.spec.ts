@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 import {
-  COURSE_ID, COURSE_TITLE, CONTENT_IDS, QUIZ_ID, QUIZ_ANSWERS,
+  COURSE_ID, COURSE_TITLE, QUIZ_ID, QUIZ_ANSWERS, seedContentUrls,
   uniqueStudent, register, login, logout,
 } from './helpers';
 
@@ -20,14 +20,26 @@ test('login → matrícula → contenido → quiz → certificado → verificaci
   await page.getByRole('button', { name: 'Matricularme' }).click();
   await expect(page.getByText('¡Matriculado correctamente!')).toBeVisible();
 
-  // Contenido visible y desbloqueado. La web no tiene visor de contenido: video y documento se
-  // marcan vistos con la misma ruta BFF (/api/progress) que usaría ese botón.
+  // Contenido visible y desbloqueado: cada ítem se marca visto desde la UI (sin llamar /api/progress a mano).
+  await seedContentUrls();
+  await page.reload();
   await expect(page.getByText('¿Qué es una base de datos?')).toBeVisible();
   await expect(page.getByText('Guía de referencia SQL')).toBeVisible();
-  for (const contentItemId of CONTENT_IDS) {
-    const res = await page.request.post('/api/progress', { data: { contentItemId, completed: true } });
-    expect(res.status(), await res.text()).toBeLessThan(300);
+  await expect(page.getByTestId('course-progress-pct')).toHaveText('0%');
+  const doc = page.locator('li', { hasText: 'Guía de referencia SQL' });
+  await doc.getByRole('button', { name: 'Abrir', exact: true }).click();
+  const docLink = doc.getByRole('link', { name: 'Abrir documento' });
+  await expect(docLink).toHaveAttribute('href', 'https://example.com/guia-sql.pdf');
+  await expect(docLink).toHaveAttribute('target', '_blank');
+  await expect(docLink).toHaveAttribute('rel', 'noopener noreferrer');
+  const video = page.locator('li', { hasText: '¿Qué es una base de datos?' });
+  await video.getByRole('button', { name: 'Abrir', exact: true }).click();
+  await expect(video.locator('video')).toBeVisible();
+  for (const row of [video, doc]) {
+    await row.getByRole('button', { name: 'Marcar como visto' }).click();
+    await expect(row.getByText('Visto', { exact: true })).toBeVisible();
   }
+  await expect(page.getByTestId('course-progress-pct')).not.toHaveText('0%');
   // El quiz no se puede dar por visto: solo cuenta aprobándolo
   const quizShortcut = await page.request.post('/api/progress', { data: { contentItemId: QUIZ_ID, completed: true } });
   expect(quizShortcut.status()).toBe(422);
@@ -42,6 +54,11 @@ test('login → matrícula → contenido → quiz → certificado → verificaci
   await page.getByRole('button', { name: /^Finalizar/ }).click();
   await page.getByRole('button', { name: 'Enviar', exact: true }).click();
   await expect(page.getByText('¡Aprobado!')).toBeVisible();
+
+  // Vuelve al curso: avance al 100 % y aviso de certificado
+  await page.goto(`/courses/${COURSE_ID}`);
+  await expect(page.getByTestId('course-progress-pct')).toHaveText('100%');
+  await expect(page.getByTestId('course-complete')).toBeVisible();
 
   // Certificado: el perfil emite la credencial del curso al 100 %
   await page.goto('/profile');

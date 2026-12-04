@@ -29,6 +29,21 @@
 
 v1.1 "Inducción de personal nuevo" en `cola-trabajo.md` (2026-10-29): visor + "marcar como visto" e inducción con matrícula automática. Ámbito pasó a **institucional** (decisión del usuario, 2026-10-29).
 
+### Retomada (2026-10-30)
+
+- **Ítem 2 (inducción): cerrado**, commits `06ae852` + `0813744`, solo locales (el driver pushea al vaciar la cola).
+  Manual en `PENDIENTES-USUARIO.md`: migración 010, marcar un curso como inducción, probar con un usuario nuevo.
+- **Ítem 1 (visor + "marcar como visto"): código escrito, sin cerrar.** `tsc` pasa; faltan rebuild de `web`, E2E,
+  `/code-review low`, juvinqa, archivar y commit. Los 13 archivos sin commitear (web, e2e, `openspec/changes/visor-contenido-marcar-visto/`)
+  son de este ítem: no borrarlos ni commitearlos a mano. Log: `D:\JuvinFactory\logs\20261029-234445-UniversidadX-it1-unico.log`.
+- **Bloqueo:** Docker Desktop colgado desde `docker compose up -d --build web` (>10 min); el 2026-10-30 seguían colgados
+  `docker`, `git status` y `tasklist` → probable falta de RAM. Para seguir: cerrar lo pesado → `wsl --shutdown` → abrir
+  Docker Desktop → `docker ps` responde en segundos → `continuar-fabrica.bat`. Si vuelve a colgarse en el build, revisar
+  la memoria de Docker (Settings → Resources).
+- **Después de v1.1 (propuesto, sin cola):** videos de inducción 16:9 de 3–8 min generados en cursoapp (render local, sin API)
+  y subidos como ítem `video`; se trabaja con `/mantener` en cursoapp, render en servidor MEF o AIO-1090 (institucional).
+  Corregir el ámbito en `mv.json` de cursoapp (dice comercial y está en el portal MEF).
+
 ## Cierre de lote (JuvinRelease, 2026-10-22)
 
 - [ ] CERO.ps1/CERO.sh ejecutado desde cero — SKIP: compose con `container_name` y puertos fijos no se aísla con `-p`; correrlo pisa la BD de trabajo

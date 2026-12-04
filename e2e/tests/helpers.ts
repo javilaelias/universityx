@@ -67,3 +67,16 @@ export async function seedResetToken(email: string): Promise<string> {
   }
   return token;
 }
+
+// Los ítems semilla no traen content_url: se les pone uno https de prueba para el visor
+// (un video HLS y un documento). Idempotente.
+export async function seedContentUrls() {
+  const c = db();
+  await c.connect();
+  try {
+    await c.query(`UPDATE content_items SET content_url = 'https://example.com/videos/intro/index.m3u8' WHERE id = $1`, [CONTENT_IDS[0]]);
+    await c.query(`UPDATE content_items SET content_url = 'https://example.com/guia-sql.pdf' WHERE id = $1`, [CONTENT_IDS[1]]);
+  } finally {
+    await c.end();
+  }
+}
