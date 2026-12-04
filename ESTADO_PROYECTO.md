@@ -27,22 +27,29 @@
 
 ## Pendientes
 
-v1.1 "Inducción de personal nuevo" en `cola-trabajo.md` (2026-10-29): visor + "marcar como visto" e inducción con matrícula automática. Ámbito pasó a **institucional** (decisión del usuario, 2026-10-29).
+Plan a **v1.0.0** (Propuesta A, 2026-12-04): fuente `universidadx.md`, ítems UX1–UX10 en `cola-trabajo.md`.
+Ámbito **comercial** (decisión del usuario, 2026-12-04; del 2026-10-29 al 2026-12-04 fue institucional): LMS genérico
+white-label. La instancia de inducción es un despliegue aparte en la PC del trabajo (su `.env`, marca y datos), no
+otro repo ni parte de este alcance. Ya no rige la regla "sin datos personales reales en esta PC por ser institucional"
+de la cola vieja; sigue rigiendo no commitear secretos ni `.env`.
 
-### Retomada (2026-10-30)
+La cola v1.1 "Inducción de personal nuevo" (2026-10-29) quedó archivada en `docs/cola-v1.1-induccion.md`: el ítem 2
+(inducción) está cerrado y el ítem 1 (visor) se cierra en UX2.
+
+### Retomada (2026-10-30) — historia de v1.1
 
 - **Ítem 2 (inducción): cerrado**, commits `06ae852` + `0813744`, solo locales (el driver pushea al vaciar la cola).
   Manual en `PENDIENTES-USUARIO.md`: migración 010, marcar un curso como inducción, probar con un usuario nuevo.
 - **Ítem 1 (visor + "marcar como visto"): código escrito, sin cerrar.** `tsc` pasa; faltan rebuild de `web`, E2E,
-  `/code-review low`, juvinqa, archivar y commit. Los 13 archivos sin commitear (web, e2e, `openspec/changes/visor-contenido-marcar-visto/`)
-  son de este ítem: no borrarlos ni commitearlos a mano. Log: `D:\JuvinFactory\logs\20261029-234445-UniversidadX-it1-unico.log`.
+  `/code-review low`, juvinqa y archivar. Sus archivos (web, e2e, `openspec/changes/visor-contenido-marcar-visto/`)
+  quedaron en el commit `wip(v1.1)` `2766d3d` (2026-12-04, diff revisado sin secretos); lo cierra UX2.
+  Log: `D:\JuvinFactory\logs\20261029-234445-UniversidadX-it1-unico.log`.
 - **Bloqueo:** Docker Desktop colgado desde `docker compose up -d --build web` (>10 min); el 2026-10-30 seguían colgados
   `docker`, `git status` y `tasklist` → probable falta de RAM. Para seguir: cerrar lo pesado → `wsl --shutdown` → abrir
   Docker Desktop → `docker ps` responde en segundos → `continuar-fabrica.bat`. Si vuelve a colgarse en el build, revisar
   la memoria de Docker (Settings → Resources).
-- **Después de v1.1 (propuesto, sin cola):** videos de inducción 16:9 de 3–8 min generados en cursoapp (render local, sin API)
-  y subidos como ítem `video`; se trabaja con `/mantener` en cursoapp, render en servidor MEF o AIO-1090 (institucional).
-  Corregir el ámbito en `mv.json` de cursoapp (dice comercial y está en el portal MEF).
+- **Descartado de este plan (2026-12-04, es Propuesta B):** videos de inducción generados en cursoapp y el `[manual]`
+  de abrir un curso real de cursoapp en el servidor institucional; pertenecen al despliegue de inducción, no a este repo.
 
 ## Cierre de lote (JuvinRelease, 2026-10-22)
 
