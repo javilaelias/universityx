@@ -1,9 +1,15 @@
+'use client';
+
 import Link from 'next/link';
 import RetryButton from './RetryButton';
+import PublicControls from '@/components/layout/PublicControls';
+import { useLang } from '@/contexts/app-context';
 
 export default function OfflinePage() {
+  const { t } = useLang();
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[var(--bg)] px-4 text-center">
+      <PublicControls />
       <div className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-100 dark:bg-brand-900/30">
         {/* wifi-off inline — no depende de lucide en el bundle offline */}
         <svg
@@ -22,16 +28,14 @@ export default function OfflinePage() {
       </div>
 
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold text-[var(--text)]">Sin conexión</h1>
-        <p className="max-w-sm text-[var(--muted)]">
-          No hay red disponible. Revisa tu conexión a internet y vuelve a intentarlo.
-        </p>
+        <h1 className="text-2xl font-bold text-[var(--text)]">{t('offline.title')}</h1>
+        <p className="max-w-sm text-[var(--muted)]">{t('offline.body')}</p>
       </div>
 
       <RetryButton />
 
       <Link href="/dashboard" className="text-sm text-brand-600 hover:underline">
-        Ir al dashboard (si está en caché)
+        {t('offline.dashboard')}
       </Link>
     </div>
   );

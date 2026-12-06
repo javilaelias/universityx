@@ -9,6 +9,7 @@ import {
   Users, Layers, Loader2,
 } from 'lucide-react';
 import clsx from 'clsx';
+import { useLang } from '@/contexts/app-context';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -28,15 +29,14 @@ const LEVEL_BADGE: Record<string, string> = {
   advanced:     'bg-red-100    text-red-700    dark:bg-red-900/30    dark:text-red-400',
 };
 
-const LEVEL_LABEL: Record<string, string> = {
-  beginner: 'Básico', intermediate: 'Intermedio', advanced: 'Avanzado',
-};
+const LEVEL_KEYS = ['beginner', 'intermediate', 'advanced'] as const;
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function InstructorPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const { t } = useLang();
   const [courses,    setCourses]    = useState<CourseCard[]>([]);
   const [loading,    setLoading]    = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -72,7 +72,7 @@ export default function InstructorPage() {
   }
 
   async function deleteCourse(course: CourseCard) {
-    if (!confirm(`¿Eliminar "${course.title}"? Esta acción no se puede deshacer.`)) return;
+    if (!confirm(t('instr.confirm_delete', { title: course.title }))) return;
     setDeletingId(course.id);
     const res = await fetch(`/api/courses/${course.id}`, { method: 'DELETE' });
     if (res.ok || res.status === 204) setCourses(cs => cs.filter(c => c.id !== course.id));
@@ -93,14 +93,14 @@ export default function InstructorPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--text)]">Mis cursos</h1>
+          <h1 className="text-2xl font-bold text-[var(--text)]">{t('instr.title')}</h1>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            {courses.length === 0 ? 'Todavía no tienes cursos' : `${courses.length} curso${courses.length !== 1 ? 's' : ''}`}
+            {courses.length === 0 ? t('instr.none') : t(courses.length === 1 ? 'instr.count_one' : 'instr.count_many', { n: courses.length })}
           </p>
         </div>
         <Link href="/instructor/courses/new" className="btn-primary flex items-center gap-2">
           <Plus className="h-4 w-4" />
-          Nuevo curso
+          {t('instr.new_course')}
         </Link>
       </div>
 
@@ -108,13 +108,13 @@ export default function InstructorPage() {
       {courses.length === 0 && (
         <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--border)] py-20 text-center">
           <BookOpen className="mb-4 h-12 w-12 text-[var(--muted)]" />
-          <p className="text-lg font-medium text-[var(--text)]">Crea tu primer curso</p>
+          <p className="text-lg font-medium text-[var(--text)]">{t('instr.empty_title')}</p>
           <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">
-            Comparte tu conocimiento con estudiantes de todo el mundo.
+            {t('instr.empty_hint')}
           </p>
           <Link href="/instructor/courses/new" className="btn-primary mt-6 flex items-center gap-2">
             <Plus className="h-4 w-4" />
-            Nuevo curso
+            {t('instr.new_course')}
           </Link>
         </div>
       )}
@@ -141,13 +141,13 @@ export default function InstructorPage() {
                 {/* Badges */}
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={clsx('rounded-full px-2 py-0.5 text-xs font-medium', LEVEL_BADGE[course.level] ?? LEVEL_BADGE.beginner)}>
-                    {LEVEL_LABEL[course.level] ?? course.level}
+                    {(LEVEL_KEYS as readonly string[]).includes(course.level) ? t(`catalog.level.${course.level as typeof LEVEL_KEYS[number]}`) : course.level}
                   </span>
                   <span className={clsx('rounded-full px-2 py-0.5 text-xs font-medium', course.is_published
                     ? 'bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-400'
                     : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400',
                   )}>
-                    {course.is_published ? 'Publicado' : 'Borrador'}
+                    {course.is_published ? t('admin.published') : t('admin.draft')}
                   </span>
                 </div>
 
@@ -159,7 +159,7 @@ export default function InstructorPage() {
                     <Users  className="h-3.5 w-3.5" />{course.enrolled_count}
                   </span>
                   <span className="flex items-center gap-1">
-                    <Layers className="h-3.5 w-3.5" />{course.module_count} módulos
+                    <Layers className="h-3.5 w-3.5" />{t(course.module_count === 1 ? 'instr.modules_one' : 'instr.modules_many', { n: course.module_count })}
                   </span>
                 </div>
 
@@ -169,13 +169,13 @@ export default function InstructorPage() {
                     href={`/instructor/courses/${course.id}/edit`}
                     className="btn-ghost flex flex-1 items-center justify-center gap-1.5 border border-[var(--border)] text-sm"
                   >
-                    <Edit2 className="h-3.5 w-3.5" /> Editar
+                    <Edit2 className="h-3.5 w-3.5" /> {t('common.edit')}
                   </Link>
 
                   <button
                     onClick={() => togglePublish(course)}
                     disabled={togglingId === course.id}
-                    title={course.is_published ? 'Retirar' : 'Publicar'}
+                    title={course.is_published ? t('instr.unpublish') : t('admin.publish')}
                     className="btn-ghost border border-[var(--border)] p-2"
                   >
                     {togglingId === course.id
@@ -189,7 +189,7 @@ export default function InstructorPage() {
                   <button
                     onClick={() => deleteCourse(course)}
                     disabled={deletingId === course.id}
-                    title="Eliminar"
+                    title={t('common.delete')}
                     className="btn-ghost border border-[var(--border)] p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20"
                   >
                     {deletingId === course.id

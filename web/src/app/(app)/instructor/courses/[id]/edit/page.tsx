@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import clsx from 'clsx';
 import { Suspense } from 'react';
+import { useLang } from '@/contexts/app-context';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -59,10 +60,9 @@ const CONTENT_ICONS: Record<string, React.ComponentType<{ className?: string }>>
   live_session: Radio,
 };
 
-const CONTENT_LABELS: Record<string, string> = {
-  video: 'Video', document: 'Documento', quiz: 'Quiz',
-  assignment: 'Tarea', live_session: 'Clase en vivo',
-};
+const CONTENT_TYPES = ['video', 'document', 'quiz', 'assignment', 'live_session'] as const;
+type ContentType = typeof CONTENT_TYPES[number];
+const isContentType = (v: string): v is ContentType => (CONTENT_TYPES as readonly string[]).includes(v);
 
 // ── VideoUploader ─────────────────────────────────────────────────────────────
 // Sube un video a media-service (FFmpeg + HLS) y hace polling hasta que termina
@@ -71,6 +71,7 @@ const CONTENT_LABELS: Record<string, string> = {
 type UploadState = 'idle' | 'uploading' | 'processing' | 'completed' | 'failed';
 
 function VideoUploader({ onUploaded }: { onUploaded: (hlsUrl: string, durationSeconds: number) => void }) {
+  const { t } = useLang();
   const [state, setState] = useState<UploadState>('idle');
   const [error, setError] = useState('');
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -84,7 +85,7 @@ function VideoUploader({ onUploaded }: { onUploaded: (hlsUrl: string, durationSe
       if (attempts > 200) { // ~10 min a 3s por intento
         if (pollRef.current) clearInterval(pollRef.current);
         setState('failed');
-        setError('Tiempo de espera agotado procesando el video.');
+        setError(t('instr.up.timeout'));
         return;
       }
       try {
@@ -97,7 +98,7 @@ function VideoUploader({ onUploaded }: { onUploaded: (hlsUrl: string, durationSe
         } else if (data.status === 'failed') {
           if (pollRef.current) clearInterval(pollRef.current);
           setState('failed');
-          setError(data.errorMessage ?? 'La transcodificación falló.');
+          setError(data.errorMessage ?? t('instr.up.failed'));
         }
       } catch {
         // red intermitente — se reintenta en el próximo tick
@@ -116,19 +117,19 @@ function VideoUploader({ onUploaded }: { onUploaded: (hlsUrl: string, durationSe
       body.append('file', file);
       const res  = await fetch('/api/media/upload', { method: 'POST', body });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Error al subir el video');
+      if (!res.ok) throw new Error(data.error ?? t('instr.up.error'));
       setState('processing');
       pollStatus(data.id);
     } catch (err) {
       setState('failed');
-      setError(err instanceof Error ? err.message : 'Error al subir el video');
+      setError(err instanceof Error ? err.message : t('instr.up.error'));
     }
   }
 
   return (
     <div className="col-span-2 space-y-1">
       <label className="mb-1 block text-xs text-[var(--muted)]">
-        O sube un archivo de video (se transcodifica a HLS automáticamente)
+        {t('instr.up.label')}
       </label>
       <div className="flex items-center gap-2">
         <input
@@ -141,12 +142,12 @@ function VideoUploader({ onUploaded }: { onUploaded: (hlsUrl: string, durationSe
         {(state === 'uploading' || state === 'processing') && (
           <span className="flex shrink-0 items-center gap-1 text-xs text-[var(--muted)]">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            {state === 'uploading' ? 'Subiendo…' : 'Procesando…'}
+            {state === 'uploading' ? t('instr.up.uploading') : t('instr.up.processing')}
           </span>
         )}
         {state === 'completed' && (
           <span className="flex shrink-0 items-center gap-1 text-xs text-brand-600">
-            <Check className="h-3.5 w-3.5" /> Listo
+            <Check className="h-3.5 w-3.5" /> {t('instr.up.done')}
           </span>
         )}
       </div>
@@ -170,6 +171,7 @@ function ContentRow({
   onUpdate: (contentId: string, data: Partial<ContentItemData>) => Promise<void>;
   onDelete: (contentId: string) => Promise<void>;
 }) {
+  const { t } = useLang();
   const [editing,  setEditing]  = useState(false);
   const [saving,   setSaving]   = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -197,7 +199,7 @@ function ContentRow({
   }
 
   async function handleDelete() {
-    if (!confirm(`¿Eliminar "${item.title}"?`)) return;
+    if (!confirm(t('instr.confirm_delete_item', { title: item.title }))) return;
     setDeleting(true);
     await onDelete(item.id);
     setDeleting(false);
@@ -210,25 +212,21 @@ function ContentRow({
       <div className="space-y-3 rounded-xl border border-brand-200 bg-brand-50/30 p-3 dark:border-brand-900/50 dark:bg-brand-900/10">
         <div className="grid grid-cols-2 gap-2">
           <div className="col-span-2">
-            <label className="mb-1 block text-xs text-[var(--muted)]">Título</label>
+            <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.title')}</label>
             <input value={form.title} onChange={e => setForm(f => ({...f, title: e.target.value}))} className="input text-sm" autoFocus />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-[var(--muted)]">Tipo</label>
+            <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.type')}</label>
             <select value={form.type} onChange={e => setForm(f => ({...f, type: e.target.value}))} className="input text-sm">
-              <option value="video">Video</option>
-              <option value="document">Documento</option>
-              <option value="quiz">Quiz</option>
-              <option value="assignment">Tarea</option>
-              <option value="live_session">Clase en vivo</option>
+              {CONTENT_TYPES.map(ct => <option key={ct} value={ct}>{t(`instr.ct.${ct}`)}</option>)}
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs text-[var(--muted)]">Posición</label>
+            <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.position')}</label>
             <input type="number" min="1" value={form.position} onChange={e => setForm(f => ({...f, position: e.target.value}))} className="input text-sm" />
           </div>
           <div className="col-span-2">
-            <label className="mb-1 block text-xs text-[var(--muted)]">URL del contenido</label>
+            <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.content_url')}</label>
             <input value={form.content_url} onChange={e => setForm(f => ({...f, content_url: e.target.value}))} className="input text-sm" placeholder="https://…" />
           </div>
           {form.type === 'video' && (
@@ -239,22 +237,22 @@ function ContentRow({
             />
           )}
           <div>
-            <label className="mb-1 block text-xs text-[var(--muted)]">Duración (segundos)</label>
+            <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.duration')}</label>
             <input type="number" min="0" value={form.duration_seconds} onChange={e => setForm(f => ({...f, duration_seconds: e.target.value}))} className="input text-sm" placeholder="0" />
           </div>
           <div className="flex items-end pb-2">
             <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--text)]">
               <input type="checkbox" checked={form.is_free_preview} onChange={e => setForm(f => ({...f, is_free_preview: e.target.checked}))} className="h-4 w-4 rounded border-gray-300 text-brand-600" />
-              Vista previa gratuita
+              {t('instr.f.free_preview')}
             </label>
           </div>
         </div>
         <div className="flex gap-2">
           <button onClick={() => setEditing(false)} className="btn-ghost flex flex-1 items-center justify-center gap-1 border border-[var(--border)] text-sm">
-            <X className="h-3.5 w-3.5" /> Cancelar
+            <X className="h-3.5 w-3.5" /> {t('common.cancel')}
           </button>
           <button onClick={handleSave} disabled={saving} className="btn-primary flex flex-1 items-center justify-center gap-1 text-sm">
-            {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />} Guardar
+            {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />} {t('common.save')}
           </button>
         </div>
       </div>
@@ -267,14 +265,14 @@ function ContentRow({
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm text-[var(--text)]">{item.title}</p>
         <p className="text-xs text-[var(--muted)]">
-          {CONTENT_LABELS[item.type] ?? item.type}
+          {isContentType(item.type) ? t(`instr.ct.${item.type}`) : item.type}
           {item.duration_seconds ? ` · ${Math.round(item.duration_seconds / 60)} min` : ''}
-          {item.is_free_preview ? ' · Vista previa' : ''}
+          {item.is_free_preview ? ` · ${t('instr.preview')}` : ''}
         </p>
       </div>
       <div className="flex flex-shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-        <button onClick={() => setEditing(true)} className="btn-ghost p-1"><Edit2 className="h-3.5 w-3.5" /></button>
-        <button onClick={handleDelete} disabled={deleting} className="btn-ghost p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20">
+        <button onClick={() => setEditing(true)} className="btn-ghost p-1" title={t('common.edit')} aria-label={t('common.edit')}><Edit2 className="h-3.5 w-3.5" /></button>
+        <button onClick={handleDelete} disabled={deleting} title={t('common.delete')} aria-label={t('common.delete')} className="btn-ghost p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20">
           {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
         </button>
       </div>
@@ -291,6 +289,7 @@ function AddContentForm({
   onAdd: (data: object) => Promise<void>;
   onCancel: () => void;
 }) {
+  const { t } = useLang();
   const [form, setForm] = useState({
     title: '', type: 'video', content_url: '', duration_seconds: '',
     is_free_preview: false, position: nextPosition.toString(),
@@ -315,18 +314,14 @@ function AddContentForm({
     <div className="space-y-2 rounded-xl border border-dashed border-brand-300 bg-brand-50/20 p-3 dark:border-brand-800 dark:bg-brand-900/5">
       <div className="grid grid-cols-2 gap-2">
         <div className="col-span-2">
-          <input value={form.title} onChange={e => setForm(f => ({...f, title: e.target.value}))} placeholder="Título del contenido" className="input text-sm" autoFocus />
+          <input value={form.title} onChange={e => setForm(f => ({...f, title: e.target.value}))} placeholder={t('instr.f.content_title_ph')} className="input text-sm" autoFocus />
         </div>
         <select value={form.type} onChange={e => setForm(f => ({...f, type: e.target.value}))} className="input text-sm">
-          <option value="video">Video</option>
-          <option value="document">Documento</option>
-          <option value="quiz">Quiz</option>
-          <option value="assignment">Tarea</option>
-          <option value="live_session">Clase en vivo</option>
+          {CONTENT_TYPES.map(ct => <option key={ct} value={ct}>{t(`instr.ct.${ct}`)}</option>)}
         </select>
-        <input type="number" min="0" value={form.duration_seconds} onChange={e => setForm(f => ({...f, duration_seconds: e.target.value}))} placeholder="Duración (s)" className="input text-sm" />
+        <input type="number" min="0" value={form.duration_seconds} onChange={e => setForm(f => ({...f, duration_seconds: e.target.value}))} placeholder={t('instr.f.duration_ph')} className="input text-sm" />
         <div className="col-span-2">
-          <input value={form.content_url} onChange={e => setForm(f => ({...f, content_url: e.target.value}))} placeholder="URL del contenido (opcional)" className="input text-sm" />
+          <input value={form.content_url} onChange={e => setForm(f => ({...f, content_url: e.target.value}))} placeholder={t('instr.f.content_url_ph')} className="input text-sm" />
         </div>
         {form.type === 'video' && (
           <VideoUploader
@@ -338,10 +333,10 @@ function AddContentForm({
       </div>
       <div className="flex gap-2">
         <button onClick={onCancel} className="btn-ghost flex flex-1 items-center justify-center gap-1 border border-[var(--border)] text-sm">
-          <X className="h-3.5 w-3.5" /> Cancelar
+          <X className="h-3.5 w-3.5" /> {t('common.cancel')}
         </button>
         <button onClick={handleAdd} disabled={saving || !form.title.trim()} className="btn-primary flex flex-1 items-center justify-center gap-1 text-sm">
-          {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />} Agregar
+          {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />} {t('common.add')}
         </button>
       </div>
     </div>
@@ -363,6 +358,7 @@ function ModuleRow({
   onDeleteContent: (moduleId: string, contentId: string) => Promise<void>;
   onAddContent:    (moduleId: string, data: object) => Promise<void>;
 }) {
+  const { t } = useLang();
   const [editing,        setEditing]        = useState(false);
   const [saving,         setSaving]         = useState(false);
   const [deleting,       setDeleting]       = useState(false);
@@ -387,7 +383,7 @@ function ModuleRow({
   }
 
   async function handleDelete() {
-    if (!confirm(`¿Eliminar el módulo "${module.title}" y todo su contenido?`)) return;
+    if (!confirm(t('instr.confirm_delete_module', { title: module.title }))) return;
     setDeleting(true);
     await onDeleteModule(module.id);
     setDeleting(false);
@@ -400,30 +396,30 @@ function ModuleRow({
         <div className="space-y-3 border-b border-[var(--border)] p-4">
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
-              <label className="mb-1 block text-xs text-[var(--muted)]">Título del módulo</label>
+              <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.module_title')}</label>
               <input value={form.title} onChange={e => setForm(f => ({...f, title: e.target.value}))} className="input" autoFocus />
             </div>
             <div className="col-span-2">
-              <label className="mb-1 block text-xs text-[var(--muted)]">Descripción (opcional)</label>
+              <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.description_opt')}</label>
               <textarea rows={2} value={form.description} onChange={e => setForm(f => ({...f, description: e.target.value}))} className="input resize-none text-sm" />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[var(--muted)]">Posición</label>
+              <label className="mb-1 block text-xs text-[var(--muted)]">{t('instr.f.position')}</label>
               <input type="number" min="1" value={form.position} onChange={e => setForm(f => ({...f, position: e.target.value}))} className="input text-sm" />
             </div>
             <div className="flex items-end pb-2">
               <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--text)]">
                 <input type="checkbox" checked={form.is_downloadable} onChange={e => setForm(f => ({...f, is_downloadable: e.target.checked}))} className="h-4 w-4 rounded border-gray-300 text-brand-600" />
-                Descargable
+                {t('instr.f.downloadable')}
               </label>
             </div>
           </div>
           <div className="flex gap-2">
             <button onClick={() => setEditing(false)} className="btn-ghost flex flex-1 items-center justify-center gap-1 border border-[var(--border)] text-sm">
-              <X className="h-4 w-4" /> Cancelar
+              <X className="h-4 w-4" /> {t('common.cancel')}
             </button>
             <button onClick={handleSave} disabled={saving} className="btn-primary flex flex-1 items-center justify-center gap-1 text-sm">
-              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Guardar
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} {t('common.save')}
             </button>
           </div>
         </div>
@@ -442,16 +438,16 @@ function ModuleRow({
               </p>
               {!isExpanded && (
                 <p className="mt-0.5 text-xs text-[var(--muted)]">
-                  {module.content_items.length} elemento{module.content_items.length !== 1 ? 's' : ''}
+                  {t(module.content_items.length === 1 ? 'instr.items_one' : 'instr.items_many', { n: module.content_items.length })}
                 </p>
               )}
             </div>
           </button>
           <div className="flex flex-shrink-0 items-center gap-1">
-            <button onClick={() => setEditing(true)} className="btn-ghost p-1.5" title="Editar módulo">
+            <button onClick={() => setEditing(true)} className="btn-ghost p-1.5" title={t('instr.edit_module')} aria-label={t('instr.edit_module')}>
               <Edit2 className="h-4 w-4" />
             </button>
-            <button onClick={handleDelete} disabled={deleting} className="btn-ghost p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20">
+            <button onClick={handleDelete} disabled={deleting} title={t('common.delete')} aria-label={t('common.delete')} className="btn-ghost p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20">
               {deleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
             </button>
           </div>
@@ -462,7 +458,7 @@ function ModuleRow({
       {isExpanded && (
         <div className="space-y-1 border-t border-[var(--border)] p-3">
           {module.content_items.length === 0 && !addingContent && (
-            <p className="py-4 text-center text-sm text-[var(--muted)]">Sin contenido aún</p>
+            <p className="py-4 text-center text-sm text-[var(--muted)]">{t('instr.no_content')}</p>
           )}
           {module.content_items.map(item => (
             <ContentRow
@@ -485,7 +481,7 @@ function ModuleRow({
               onClick={() => setAddingContent(true)}
               className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] py-2 text-sm text-[var(--muted)] transition-colors hover:border-brand-400 hover:text-brand-600"
             >
-              <Plus className="h-4 w-4" /> Agregar contenido
+              <Plus className="h-4 w-4" /> {t('instr.add_content')}
             </button>
           )}
         </div>
@@ -497,6 +493,7 @@ function ModuleRow({
 // ── CurriculumEditor ──────────────────────────────────────────────────────────
 
 function CurriculumEditor({ courseId, initialModules }: { courseId: string; initialModules: ModuleData[] }) {
+  const { t } = useLang();
   const [modules,        setModules]        = useState<ModuleData[]>(initialModules);
   const [expandedId,     setExpandedId]     = useState<string | null>(initialModules[0]?.id ?? null);
   const [addModuleForm,  setAddModuleForm]  = useState(false);
@@ -585,7 +582,7 @@ function CurriculumEditor({ courseId, initialModules }: { courseId: string; init
   return (
     <div className="space-y-3">
       <p className="text-sm text-[var(--muted)]">
-        {modules.length} módulo{modules.length !== 1 ? 's' : ''} · {totalItems} elemento{totalItems !== 1 ? 's' : ''}
+        {t(modules.length === 1 ? 'instr.modules_one' : 'instr.modules_many', { n: modules.length })} · {t(totalItems === 1 ? 'instr.items_one' : 'instr.items_many', { n: totalItems })}
       </p>
 
       <div className="space-y-2">
@@ -609,17 +606,17 @@ function CurriculumEditor({ courseId, initialModules }: { courseId: string; init
           <input
             value={newModuleTitle}
             onChange={e => setNewModuleTitle(e.target.value)}
-            placeholder="Título del módulo"
+            placeholder={t('instr.f.module_title')}
             className="input"
             autoFocus
             onKeyDown={e => e.key === 'Enter' && handleAddModule()}
           />
           <div className="flex gap-2">
             <button onClick={() => { setAddModuleForm(false); setNewModuleTitle(''); }} className="btn-ghost flex flex-1 items-center justify-center gap-1 border border-[var(--border)] text-sm">
-              <X className="h-4 w-4" /> Cancelar
+              <X className="h-4 w-4" /> {t('common.cancel')}
             </button>
             <button onClick={handleAddModule} disabled={addingModule || !newModuleTitle.trim()} className="btn-primary flex flex-1 items-center justify-center gap-1 text-sm">
-              {addingModule ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Crear módulo
+              {addingModule ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} {t('instr.create_module')}
             </button>
           </div>
         </div>
@@ -628,7 +625,7 @@ function CurriculumEditor({ courseId, initialModules }: { courseId: string; init
           onClick={() => setAddModuleForm(true)}
           className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] py-3 text-sm text-[var(--muted)] transition-colors hover:border-brand-400 hover:text-brand-600"
         >
-          <Plus className="h-4 w-4" /> Agregar módulo
+          <Plus className="h-4 w-4" /> {t('instr.add_module')}
         </button>
       )}
     </div>
@@ -647,6 +644,7 @@ function DetailsTab({ course, onSaved }: { course: CourseData; onSaved: (c: Part
     language:      course.language,
     tags:          course.tags.join(', '),
   });
+  const { t } = useLang();
   const [saving, setSaving] = useState(false);
   const [saved,  setSaved]  = useState(false);
 
@@ -663,7 +661,7 @@ function DetailsTab({ course, onSaved }: { course: CourseData; onSaved: (c: Part
         thumbnail_url: form.thumbnail_url || null,
         level:         form.level,
         language:      form.language,
-        tags:          form.tags.split(',').map(t => t.trim()).filter(Boolean),
+        tags:          form.tags.split(',').map(s => s.trim()).filter(Boolean),
       }),
     });
     setSaving(false);
@@ -678,34 +676,34 @@ function DetailsTab({ course, onSaved }: { course: CourseData; onSaved: (c: Part
   return (
     <form onSubmit={handleSave} className="space-y-4">
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">Título</label>
+        <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">{t('instr.f.title')}</label>
         <input value={form.title} onChange={e => setForm(f => ({...f, title: e.target.value}))} required className="input" />
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">Slug</label>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">{t('instr.f.slug')}</label>
           <input value={form.slug} onChange={e => setForm(f => ({...f, slug: e.target.value}))} required pattern="[a-z0-9-]+" className="input font-mono text-sm" />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">Thumbnail URL</label>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">{t('instr.f.thumbnail')}</label>
           <input value={form.thumbnail_url} onChange={e => setForm(f => ({...f, thumbnail_url: e.target.value}))} placeholder="https://…" className="input text-sm" />
         </div>
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">Descripción</label>
+        <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">{t('instr.f.description')}</label>
         <textarea rows={4} value={form.description} onChange={e => setForm(f => ({...f, description: e.target.value}))} className="input resize-none" />
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">Nivel</label>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">{t('instr.f.level')}</label>
           <select value={form.level} onChange={e => setForm(f => ({...f, level: e.target.value}))} className="input">
-            <option value="beginner">Básico</option>
-            <option value="intermediate">Intermedio</option>
-            <option value="advanced">Avanzado</option>
+            <option value="beginner">{t('catalog.level.beginner')}</option>
+            <option value="intermediate">{t('catalog.level.intermediate')}</option>
+            <option value="advanced">{t('catalog.level.advanced')}</option>
           </select>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">Idioma</label>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">{t('instr.f.language')}</label>
           <select value={form.language} onChange={e => setForm(f => ({...f, language: e.target.value}))} className="input">
             <option value="es">Español</option>
             <option value="en">English</option>
@@ -713,18 +711,18 @@ function DetailsTab({ course, onSaved }: { course: CourseData; onSaved: (c: Part
         </div>
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">Etiquetas</label>
-        <input value={form.tags} onChange={e => setForm(f => ({...f, tags: e.target.value}))} placeholder="python, programación" className="input" />
-        <p className="mt-1 text-xs text-[var(--muted)]">Separadas por comas.</p>
+        <label className="mb-1.5 block text-sm font-medium text-[var(--text)]">{t('instr.f.tags')}</label>
+        <input value={form.tags} onChange={e => setForm(f => ({...f, tags: e.target.value}))} placeholder={t('instr.f.tags_ph')} className="input" />
+        <p className="mt-1 text-xs text-[var(--muted)]">{t('instr.f.tags_hint')}</p>
       </div>
       <div className="flex items-center gap-3 pt-2">
         <button type="submit" disabled={saving} className="btn-primary flex items-center gap-2">
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          {saving ? 'Guardando…' : 'Guardar cambios'}
+          {saving ? t('instr.saving') : t('instr.save_changes')}
         </button>
         {saved && (
           <span className="flex items-center gap-1 text-sm text-brand-600">
-            <Check className="h-4 w-4" /> Guardado
+            <Check className="h-4 w-4" /> {t('instr.saved')}
           </span>
         )}
       </div>
@@ -738,6 +736,7 @@ function EditCourseContent() {
   const params  = useParams();
   const search  = useSearchParams();
   const courseId = params.id as string;
+  const { t } = useLang();
 
   const [course,     setCourse]     = useState<CourseData | null>(null);
   const [loading,    setLoading]    = useState(true);
@@ -775,8 +774,8 @@ function EditCourseContent() {
   if (!course) {
     return (
       <div className="flex h-64 flex-col items-center justify-center gap-4">
-        <p className="text-[var(--muted)]">Curso no encontrado</p>
-        <Link href="/instructor" className="btn-primary">Volver</Link>
+        <p className="text-[var(--muted)]">{t('instr.not_found')}</p>
+        <Link href="/instructor" className="btn-primary">{t('common.back')}</Link>
       </div>
     );
   }
@@ -793,8 +792,8 @@ function EditCourseContent() {
             <h1 className="text-xl font-bold leading-tight text-[var(--text)]">{course.title}</h1>
             <p className="mt-0.5 text-sm">
               {course.is_published
-                ? <span className="font-medium text-brand-600">● Publicado</span>
-                : <span className="text-gray-400">○ Borrador</span>
+                ? <span className="font-medium text-brand-600">● {t('admin.published')}</span>
+                : <span className="text-gray-400">○ {t('admin.draft')}</span>
               }
             </p>
           </div>
@@ -811,25 +810,25 @@ function EditCourseContent() {
             ? <Loader2 className="h-4 w-4 animate-spin" />
             : course.is_published ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />
           }
-          {course.is_published ? 'Retirar' : 'Publicar'}
+          {course.is_published ? t('instr.unpublish') : t('admin.publish')}
         </button>
       </div>
 
       {/* Tabs */}
       <div className="border-b border-[var(--border)]">
         <nav className="flex">
-          {(['details', 'curriculum'] as const).map(t => (
+          {(['details', 'curriculum'] as const).map(tabKey => (
             <button
-              key={t}
-              onClick={() => setTab(t)}
+              key={tabKey}
+              onClick={() => setTab(tabKey)}
               className={clsx(
                 'border-b-2 px-4 py-2 text-sm font-medium transition-colors',
-                tab === t
+                tab === tabKey
                   ? 'border-brand-600 text-brand-600'
                   : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]',
               )}
             >
-              {t === 'details' ? 'Detalles' : 'Currículo'}
+              {t(`instr.tab.${tabKey}`)}
             </button>
           ))}
         </nav>

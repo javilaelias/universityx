@@ -9,27 +9,30 @@ import type {
   AIRecommendation,
   SyncStatus,
 } from "@/types/dashboard";
+import type { Lang, TranslationKey, TranslationVars } from "@/lib/i18n";
+
+type T = (key: TranslationKey, vars?: TranslationVars) => string;
 
 // ─── Utilidades ──────────────────────────────────────────────────────────────
 
-function formatRelativeTime(date: Date): string {
+function formatRelativeTime(date: Date, t: T, lang: Lang): string {
   const now = new Date();
   const diffMs = date.getTime() - now.getTime();
   const diffMin = Math.round(diffMs / 60_000);
-  if (diffMin < 0) return "Hace un momento";
-  if (diffMin < 60) return `En ${diffMin} min`;
+  if (diffMin < 0) return t('dash.just_now');
+  if (diffMin < 60) return t('dash.in_min', { n: diffMin });
   const diffHrs = Math.round(diffMin / 60);
-  if (diffHrs < 24) return `En ${diffHrs}h`;
-  return date.toLocaleDateString("es-MX", { weekday: "short", day: "numeric", month: "short" });
+  if (diffHrs < 24) return t('dash.in_hours', { n: diffHrs });
+  return date.toLocaleDateString(lang, { weekday: "short", day: "numeric", month: "short" });
 }
 
-function formatDueDate(date: Date): { label: string; isUrgent: boolean } {
+function formatDueDate(date: Date, t: T, lang: Lang): { label: string; isUrgent: boolean } {
   const now = new Date();
   const diffHrs = (date.getTime() - now.getTime()) / 3_600_000;
-  if (diffHrs < 24) return { label: "Hoy", isUrgent: true };
-  if (diffHrs < 48) return { label: "Mañana", isUrgent: true };
+  if (diffHrs < 24) return { label: t('dash.today'), isUrgent: true };
+  if (diffHrs < 48) return { label: t('dash.tomorrow'), isUrgent: true };
   return {
-    label: date.toLocaleDateString("es-MX", { day: "numeric", month: "short" }),
+    label: date.toLocaleDateString(lang, { day: "numeric", month: "short" }),
     isUrgent: false,
   };
 }
@@ -37,11 +40,12 @@ function formatDueDate(date: Date): { label: string; isUrgent: boolean } {
 // ─── Indicador de Sincronización ─────────────────────────────────────────────
 
 function SyncBadge({ status, pendingCount }: { status: SyncStatus; pendingCount: number }) {
+  const { t } = useLang();
   const config: Record<SyncStatus, { color: string; icon: string; label: string }> = {
-    synced:  { color: "bg-emerald-500", icon: "●", label: "En línea" },
-    syncing: { color: "bg-amber-400 animate-pulse", icon: "↻", label: "Sincronizando..." },
-    pending: { color: "bg-amber-400", icon: "⏸", label: `${pendingCount} pendientes` },
-    offline: { color: "bg-red-500", icon: "✕", label: "Sin conexión" },
+    synced:  { color: "bg-emerald-500", icon: "●", label: t('dash.sync.synced') },
+    syncing: { color: "bg-amber-400 animate-pulse", icon: "↻", label: t('dash.sync.syncing') },
+    pending: { color: "bg-amber-400", icon: "⏸", label: t('dash.sync.pending', { n: pendingCount }) },
+    offline: { color: "bg-red-500", icon: "✕", label: t('dash.sync.offline') },
   };
   const { color, icon, label } = config[status];
 
@@ -56,6 +60,7 @@ function SyncBadge({ status, pendingCount }: { status: SyncStatus; pendingCount:
 // ─── Tarjeta de Sesión en Vivo ────────────────────────────────────────────────
 
 function LiveSessionCard({ session }: { session: LiveSession }) {
+  const { t, lang } = useLang();
   return (
     <div className="flex items-start gap-3 p-3 rounded-xl bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-700">
       <div className="mt-0.5 flex-shrink-0 w-9 h-9 rounded-lg bg-violet-600 flex items-center justify-center text-white text-lg">
@@ -65,7 +70,7 @@ function LiveSessionCard({ session }: { session: LiveSession }) {
         <p className="font-semibold text-sm text-gray-900 dark:text-white truncate">{session.title}</p>
         <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{session.courseName} · {session.instructorName}</p>
         <p className="text-xs font-medium text-violet-600 dark:text-violet-400 mt-1">
-          {formatRelativeTime(session.scheduledAt)} · {session.durationMinutes} min · {session.attendeeCount} inscritos
+          {formatRelativeTime(session.scheduledAt, t, lang)} · {session.durationMinutes} min · {t('dash.enrolled', { n: session.attendeeCount })}
         </p>
       </div>
       <a
@@ -74,7 +79,7 @@ function LiveSessionCard({ session }: { session: LiveSession }) {
         rel="noopener noreferrer"
         className="flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-lg bg-violet-600 hover:bg-violet-700 text-white transition-colors"
       >
-        Unirse
+        {t('dash.join')}
       </a>
     </div>
   );
@@ -89,7 +94,8 @@ const TASK_ICONS: Record<string, string> = {
 };
 
 function TaskCard({ task }: { task: PendingTask }) {
-  const { label, isUrgent } = formatDueDate(task.dueDate);
+  const { t, lang } = useLang();
+  const { label, isUrgent } = formatDueDate(task.dueDate, t, lang);
 
   return (
     <div className="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 hover:shadow-sm transition-shadow">
@@ -134,19 +140,19 @@ function ProgressCard({ course }: { course: CourseProgress }) {
             )}
             {course.offlineAvailable && (
               <span className="flex-shrink-0 text-xs px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-medium">
-                Offline
+                {t('dash.offline_available')}
               </span>
             )}
           </div>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 truncate">
-            Módulos: {course.completedModules}/{course.totalModules} · Siguiente: {course.nextContentTitle}
+            {t('dash.modules_next', { done: course.completedModules, total: course.totalModules, next: course.nextContentTitle })}
           </p>
         </div>
       </div>
 
       <div className="mt-3">
         <div className="flex justify-between mb-1">
-          <span className="text-xs text-gray-500 dark:text-gray-400">Progreso</span>
+          <span className="text-xs text-gray-500 dark:text-gray-400">{t('dash.progress')}</span>
           <span className="text-xs font-bold text-blue-600 dark:text-blue-400">{pct}%</span>
         </div>
         <div className="h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
@@ -159,7 +165,7 @@ function ProgressCard({ course }: { course: CourseProgress }) {
 
       <div className="mt-3">
         <button className="w-full py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors">
-          Continuar →
+          {t('dash.continue')}
         </button>
       </div>
     </div>
@@ -219,6 +225,7 @@ interface IntelligentDashboardProps {
 
 export default function IntelligentDashboard({ userId }: IntelligentDashboardProps) {
   const { data, isLoading, error, syncStatus, refresh } = useDashboard(userId);
+  const { t } = useLang();
 
   if (isLoading) return <DashboardSkeleton />;
 
@@ -226,13 +233,13 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
     return (
       <div className="flex flex-col items-center justify-center p-12 text-center">
         <p className="text-4xl mb-4">⚠️</p>
-        <p className="text-lg font-semibold text-gray-800 dark:text-gray-200">No se pudo cargar el dashboard</p>
+        <p className="text-lg font-semibold text-gray-800 dark:text-gray-200">{t('dash.load_error')}</p>
         <p className="text-sm text-gray-500 mt-1">{error}</p>
         <button
           onClick={refresh}
           className="mt-4 px-5 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
         >
-          Reintentar
+          {t('common.retry')}
         </button>
       </div>
     );
@@ -242,7 +249,7 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
 
   const { student, liveSessionsToday, pendingTasks, courseProgress, aiRecommendations, pendingSyncCount } = data;
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? "¡Buenos días" : hour < 18 ? "¡Buenas tardes" : "¡Buenas noches";
+  const greetingKey = hour < 12 ? 'dash.greet_morning' : hour < 18 ? 'dash.greet_afternoon' : 'dash.greet_evening';
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
@@ -259,11 +266,11 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
               </div>
             )}
             <div>
-              <h1 className="text-xl font-bold">{greeting}, {student.fullName.split(" ")[0]}! 👋</h1>
+              <h1 className="text-xl font-bold">{t(greetingKey, { name: student.fullName.split(" ")[0] })}</h1>
               <div className="flex items-center gap-2 mt-0.5">
-                <span className="text-xs text-amber-500 font-semibold">🔥 {student.streakDays} días seguidos</span>
+                <span className="text-xs text-amber-500 font-semibold">{t('dash.streak', { n: student.streakDays })}</span>
                 <span className="text-xs text-gray-400">·</span>
-                <span className="text-xs text-yellow-500 font-semibold">🏅 {student.totalBadges} insignias</span>
+                <span className="text-xs text-yellow-500 font-semibold">{t('dash.badges', { n: student.totalBadges })}</span>
               </div>
             </div>
           </div>
@@ -272,7 +279,8 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
             <button
               onClick={refresh}
               className="p-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-600 dark:text-gray-400"
-              title="Actualizar"
+              title={t('dash.refresh')}
+              aria-label={t('dash.refresh')}
             >
               ↻
             </button>
@@ -283,7 +291,7 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
         {liveSessionsToday.length > 0 && (
           <section>
             <h2 className="text-base font-bold mb-3 flex items-center gap-2">
-              <span className="text-violet-500">🔴</span> Clases en vivo hoy
+              <span className="text-violet-500">🔴</span> {t('dash.live_today')}
             </h2>
             <div className="space-y-2">
               {liveSessionsToday.map((s) => (
@@ -297,10 +305,10 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
         <section>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-base font-bold flex items-center gap-2">
-              <span>📚</span> Mis cursos
+              <span>📚</span> {t('dash.courses')}
             </h2>
-            <a href="/cursos" className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">
-              Ver todos →
+            <a href="/courses" className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">
+              {t('dash.see_all')}
             </a>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -314,7 +322,7 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <section>
             <h2 className="text-base font-bold mb-3 flex items-center gap-2">
-              <span>⏰</span> Tareas pendientes
+              <span>⏰</span> {t('dash.pending_tasks')}
               {pendingTasks.length > 0 && (
                 <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400">
                   {pendingTasks.length}
@@ -322,7 +330,7 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
               )}
             </h2>
             {pendingTasks.length === 0 ? (
-              <p className="text-sm text-gray-500 py-4 text-center">¡Sin tareas pendientes! 🎉</p>
+              <p className="text-sm text-gray-500 py-4 text-center">{t('dash.no_tasks')}</p>
             ) : (
               <div className="space-y-2">
                 {pendingTasks.map((task) => (
@@ -334,10 +342,10 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
 
           <section>
             <h2 className="text-base font-bold mb-3 flex items-center gap-2">
-              <span>🤖</span> Recomendado para ti
+              <span>🤖</span> {t('dash.recommended')}
             </h2>
             {aiRecommendations.length === 0 ? (
-              <p className="text-sm text-gray-500 py-4 text-center">Explorando nuevas recomendaciones...</p>
+              <p className="text-sm text-gray-500 py-4 text-center">{t('dash.exploring')}</p>
             ) : (
               <div className="space-y-2">
                 {aiRecommendations.map((rec) => (

@@ -4,10 +4,12 @@ import { Suspense, useEffect } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
+import { useLang } from '@/contexts/app-context';
 
 function SsoCompleteContent() {
   const router = useRouter();
   const params = useSearchParams();
+  const { t } = useLang();
 
   useEffect(() => {
     const code = params.get('code');
@@ -25,8 +27,8 @@ function SsoCompleteContent() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-brand-900 to-slate-800">
       <div className="flex flex-col items-center gap-4 text-white">
         <Loader2 className="h-10 w-10 animate-spin" />
-        <p className="text-lg font-medium">Completando sesión institucional…</p>
-        <p className="text-sm text-white/60">Redirigiendo al panel</p>
+        <p className="text-lg font-medium">{t('sso.completing')}</p>
+        <p className="text-sm text-white/60">{t('sso.redirecting')}</p>
       </div>
     </div>
   );

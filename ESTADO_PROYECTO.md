@@ -33,6 +33,7 @@ Concilio en pasada única (5 + seguridad): APROBADO CON CAMBIOS, 14 aplicados en
 UX1 (2026-12-05): compose en 10 servicios (perfiles ia/tools), build de a uno; sin prueba en vivo. Detalle: cambio ux1-compose-liviano.
 UX2 (2026-12-05): visor de contenido y «marcar como visto» con avance al 100 %; sin prueba en vivo. Detalle: cambio visor-contenido-marcar-visto.
 UX3 (2026-12-05): i18n ES/EN en catálogo, quiz, perfil, tickets y campana; sin prueba en vivo. Detalle: cambio ux3-i18n-paginas-alumno.
+UX4 (2026-12-06): i18n en instructor, verify, offline, sso y dashboard; control idioma/tema en públicas. Detalle: cambio ux4-i18n-resto-controles-publicos.
 Ámbito **comercial** (decisión del usuario, 2026-12-04; del 2026-10-29 al 2026-12-04 fue institucional): LMS genérico
 white-label. La instancia de inducción es un despliegue aparte en la PC del trabajo (su `.env`, marca y datos), no
 otro repo ni parte de este alcance. Ya no rige la regla "sin datos personales reales en esta PC por ser institucional"
