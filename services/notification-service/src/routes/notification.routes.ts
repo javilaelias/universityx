@@ -1,11 +1,12 @@
 import { Router }         from 'express';
 import { requireAuth }   from '../middleware/auth';
+import { requireInternalToken } from '../middleware/internal-token';
 import * as ctrl         from '../controllers/notification.controller';
 
 const router = Router();
 
-// Internal — no auth (called service-to-service)
-router.post('/trigger', ctrl.trigger);
+// Internal — service-to-service, exige X-Internal-Token (INTERNAL_SERVICE_TOKEN)
+router.post('/trigger', requireInternalToken, ctrl.trigger);
 
 // User-facing — require JWT
 router.get ('/',          requireAuth, ctrl.list);

@@ -158,6 +158,7 @@ services:
       WEB_BASE_URL:    ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
       ALLOWED_ORIGINS: ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
       NOTIFICATION_SERVICE_URL: http://ux_notification:4003
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-ux_dev_internal_token_solo_desarrollo}   # default solo de desarrollo
       # SSO SAML (opcional — sin estas vars los endpoints devuelven 503)
       SSO_ENTRY_POINT: ${SSO_ENTRY_POINT:-}
       SSO_ISSUER:      ${SSO_ISSUER:-universidad-x}
@@ -221,6 +222,7 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
       REDIS_URL:    redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@ux_redis:6379
       WEB_BASE_URL: ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-ux_dev_internal_token_solo_desarrollo}   # default solo de desarrollo
       <<: *brand
     ports:
       - "4003:4003"
@@ -249,6 +251,7 @@ services:
     environment:
       DATABASE_URL:             postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
       NOTIFICATION_SERVICE_URL: http://ux_notification:4003
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-ux_dev_internal_token_solo_desarrollo}   # default solo de desarrollo
     ports:
       - "4004:4004"
     depends_on:

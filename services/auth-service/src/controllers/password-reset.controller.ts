@@ -67,7 +67,7 @@ export async function requestPasswordReset(email: string, locale?: Locale): Prom
 
   const upstream = await fetch(`${env.NOTIFICATION_SERVICE_URL}/notifications/trigger`, {
     method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Internal-Token': env.INTERNAL_SERVICE_TOKEN },
     body:    JSON.stringify({
       event:  'auth.password_reset',
       userId: user.id,

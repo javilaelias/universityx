@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 
 JWT_SECRET="e2e-$(openssl rand -hex 32)"
 JWT_REFRESH_SECRET="e2e-$(openssl rand -hex 32)"
+INTERNAL="INTERNAL_SERVICE_TOKEN=e2e-$(openssl rand -hex 32)"
 ORIGINS="http://localhost:3000"
 
 write() { # servicio puerto líneas extra...
@@ -15,10 +16,10 @@ write() { # servicio puerto líneas extra...
 }
 
 write auth-service         4001 "JWT_EXPIRES_IN=15m" "JWT_REFRESH_SECRET=$JWT_REFRESH_SECRET" \
-                                "JWT_REFRESH_EXPIRES_IN=7d" "ALLOWED_ORIGINS=$ORIGINS"
+                                "JWT_REFRESH_EXPIRES_IN=7d" "ALLOWED_ORIGINS=$ORIGINS" "$INTERNAL"
 write lms-service          4002 "ALLOWED_ORIGINS=$ORIGINS" "CDN_BASE_URL=http://localhost:4008" "CACHE_TTL_SEC=60"
-write notification-service 4003 "SMTP_HOST=console" "SMTP_FROM=e2e@localhost"
-write helpdesk-service     4004 "NOTIFICATION_SERVICE_URL=http://ux_notification:4003"
+write notification-service 4003 "SMTP_HOST=console" "SMTP_FROM=e2e@localhost" "$INTERNAL"
+write helpdesk-service     4004 "NOTIFICATION_SERVICE_URL=http://ux_notification:4003" "$INTERNAL"
 write sync-service         4005
 write ai-service           4006
 write credentials-service  4007 "ISSUER_URL=http://localhost:3000"

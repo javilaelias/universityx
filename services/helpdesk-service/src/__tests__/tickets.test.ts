@@ -82,7 +82,9 @@ describe('POST /api/tickets', () => {
     expect(res.status).toBe(201);
     expect(res.body.ticket.id).toBe(TICKET_ID);
     expect(repo.create).toHaveBeenCalledWith(expect.objectContaining({ userId: USER_ID, category: 'technical' }));
-    expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/notifications/trigger'), expect.anything());
+    expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/notifications/trigger'), expect.objectContaining({
+      headers: expect.objectContaining({ 'X-Internal-Token': 'qa-tok' }),
+    }));
   });
 
   it('400 con datos inválidos', async () => {

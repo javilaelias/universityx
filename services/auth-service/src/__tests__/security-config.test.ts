@@ -28,6 +28,7 @@ describe('variables de entorno en production', () => {
     JWT_REFRESH_SECRET: 'b'.repeat(32),
     WEB_BASE_URL:       'https://academia.test',
     ALLOWED_ORIGINS:    'https://academia.test',
+    INTERNAL_SERVICE_TOKEN: 'c'.repeat(32),
   };
   const fieldErrors = (env: Record<string, string | undefined>) => {
     const r = envSchema.safeParse(env);
@@ -42,6 +43,7 @@ describe('variables de entorno en production', () => {
     ['sin JWT_REFRESH_SECRET',      { JWT_REFRESH_SECRET: undefined },        'JWT_REFRESH_SECRET'],
     ['refresh igual al de access',  { JWT_REFRESH_SECRET: 'a'.repeat(32) },   'JWT_REFRESH_SECRET'],
     ['ALLOWED_ORIGINS con comodín', { ALLOWED_ORIGINS: 'https://a.test, *' }, 'ALLOWED_ORIGINS'],
+    ['sin INTERNAL_SERVICE_TOKEN',  { INTERNAL_SERVICE_TOKEN: undefined },    'INTERNAL_SERVICE_TOKEN'],
     ['duración en otro formato',    { JWT_REFRESH_EXPIRES_IN: '30 days' },    'JWT_REFRESH_EXPIRES_IN'],
   ])('rechaza %s', (_c, patch, field) => {
     expect(fieldErrors({ ...base, ...patch })).toHaveProperty(field);

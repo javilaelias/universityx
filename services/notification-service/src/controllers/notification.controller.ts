@@ -15,7 +15,7 @@ const triggerSchema = z.object({
   locale: z.enum(['es', 'en']).default('es').catch('es'),
 });
 
-// POST /notifications/trigger — called internally by other services (no auth)
+// POST /notifications/trigger — called internally by other services (requireInternalToken en la ruta)
 export async function trigger(req: Request, res: Response) {
   const parsed = triggerSchema.safeParse(req.body);
   if (!parsed.success) {

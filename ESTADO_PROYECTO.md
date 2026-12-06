@@ -36,6 +36,7 @@ UX3 (2026-12-05): i18n ES/EN en catálogo, quiz, perfil, tickets y campana; sin 
 UX4 (2026-12-06): i18n en instructor, verify, offline, sso y dashboard; control idioma/tema en públicas. Detalle: cambio ux4-i18n-resto-controles-publicos.
 UX5 (2026-12-06): tema sigue al sistema, toggle prevalece; transiciones sobrias y reduce-motion global. Detalle: cambio ux5-tema-sistema-movimiento.
 UX8 (2026-12-06): Vitest en helpdesk (14) y sync (9) con BD mockeada; CI unit-tests corre los 7 servicios Node. Detalle: cambio ux8-tests-helpdesk-sync.
+UX6 (2026-12-06): JWT solo HS256 en credentials/media/notification/sync; /trigger exige INTERNAL_SERVICE_TOKEN. Detalle: cambio ux6-jwt-alg-token-interno.
 Ámbito **comercial** (decisión del usuario, 2026-12-04; del 2026-10-29 al 2026-12-04 fue institucional): LMS genérico
 white-label. La instancia de inducción es un despliegue aparte en la PC del trabajo (su `.env`, marca y datos), no
 otro repo ni parte de este alcance. Ya no rige la regla "sin datos personales reales en esta PC por ser institucional"

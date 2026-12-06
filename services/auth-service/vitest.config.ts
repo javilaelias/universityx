@@ -16,6 +16,7 @@ export default defineConfig({
       JWT_EXPIRES_IN:        '15m',
       JWT_REFRESH_EXPIRES_IN:'7d',
       ALLOWED_ORIGINS:       'http://localhost:3000',
+      INTERNAL_SERVICE_TOKEN:'qa-tok',
     },
   },
 });

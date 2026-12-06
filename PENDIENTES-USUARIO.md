@@ -5,6 +5,7 @@
 - [ ] Smoke en navegador (endurecer-auth): registro con contraseña débil (mensajes ES/EN), 6 logins fallidos → aviso de bloqueo, sesión abierta > 15 min sigue llamando a la API (renovación), headers con `curl -sI`; tema claro/oscuro.
 
 - [ ] `[manual]` (2026-12-04) Actualizar la copia `universityx` de la PC del cuarto: mismo repo, atrasada en `78491bb`, nada que rescatar → `git pull` tras el push del paso 0 y otra vez al cerrar v1.0.0.
+- [ ] `[manual]` (2026-12-06, UX6) En el `.env` raíz del servidor de staging, definir `INTERNAL_SERVICE_TOKEN` (`openssl rand -hex 32`): sin él `docker compose ... config/up` falla. Prueba en vivo que falta (Docker sin verificar en el ítem): con la pila arriba, `curl -X POST localhost:4003/notifications/trigger` sin cabecera → 401, y "¿Olvidaste tu contraseña?" sigue mandando el correo.
 
 - **Push FCM (ítem 10, 2026-10-22):** crear el proyecto Firebase y poner `android/app/google-services.json` (no se versiona); compilar la app Android (no hay gradlew en el repo) y probar el push en un dispositivo; en el VPS, montar el JSON de la cuenta de servicio, definir `FCM_CREDENTIALS_FILE` y aplicar la migración 009 (ver `docs/06-despliegue.md`).
 - **run.bat (ítem 11, 2026-10-22):** con Docker Desktop descargado, hacer doble clic en `run.bat` y confirmar que abre http://localhost:3300 (el web pasó del 3000 al 3300 el 2026-10-26 porque el 3000 lo ocupa otro proyecto) con todo sano. En la prueba headless el host estaba saturado: los healthchecks no llegaban a arrancar y solo respondieron 4001, 4003, 4004, 4005, 4006, 4007 y 8082.

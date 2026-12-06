@@ -13,7 +13,7 @@ export function jobOptionsFor(event: string): JobsOptions {
   return isEmailOnly(event) ? { removeOnComplete: true, removeOnFail: true } : {};
 }
 
-// /trigger no tiene auth: sin esto cualquiera que llegue al puerto podría mandar un correo
+// Defensa en profundidad además del token interno: aun con el token filtrado, nadie puede mandar un correo
 // oficial de "restablece tu contraseña" con un enlace a otro sitio.
 export function isAllowedResetUrl(url: unknown, webBaseUrl: string): boolean {
   const prefix = `${webBaseUrl.replace(/\/+$/, '')}/reset-password?token=`;

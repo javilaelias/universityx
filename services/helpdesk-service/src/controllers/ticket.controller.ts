@@ -9,9 +9,10 @@ const NOTIF_URL = env.NOTIFICATION_SERVICE_URL;
 async function notifyAsync(event: string, userId: string, email: string, data: Record<string, unknown>) {
   fetch(`${NOTIF_URL}/notifications/trigger`, {
     method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Internal-Token': env.INTERNAL_SERVICE_TOKEN },
     body:    JSON.stringify({ event, userId, email, data }),
-  }).catch(err => console.error('[notify]', err.message));
+  }).then(res => { if (!res.ok) console.error('[notify]', event, 'notification-service respondió', res.status); })
+    .catch(err => console.error('[notify]', err.message));
 }
 
 const STATUSES = ['open', 'in_progress', 'waiting_user', 'resolved', 'closed'] as const;
