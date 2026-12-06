@@ -152,7 +152,7 @@ Reglas para todos los ítems:
       vitest credentials: 23 passed; pg real (UX_TEST_PG_URL): 2 passed — 4 reclamos → [201,409,409,409], 1 credencial
       011 x2 en BD de trabajo: rc=0; antes 6 badges (5 dup), 0 credenciales dup; después 1 badge, 6 credenciales
       respaldo: backups/ux-pg-2026-12-06_021813.dump (73303 B)
-- [ ] UX9: compose aislable y CERO real — sin `container_name`, URLs por nombre de servicio, volúmenes, red y puertos parametrizados. Riesgo: novedoso — topología de despliegue y datos de la BD de trabajo.
+- [x] UX9: compose aislable y CERO real — sin `container_name`, URLs por nombre de servicio, volúmenes, red y puertos parametrizados. Riesgo: novedoso — topología de despliegue y datos de la BD de trabajo. - cerrado 2026-12-06: UX9 compose aislable — sin `container_name`, URLs por servicio, `UX_PREFIX`/puertos por variable, guardia de `down -v` en `CERO.*`, healthcheck de Postgres corregido; E2E de flujo crítico sin pasar por bug previo de lms (anotado en pendientes).
       URLs internas por nombre de servicio (`postgres`, `auth-service`…) en `docker-compose.yml`, staging,
       `infra/pgadmin-servers.json`, `e2e/ci-env.sh`, `docs/06-despliegue.md`, `run.bat` y `CERO.*`. Volúmenes y
       red con nombre por variable y default igual al actual (`ux_…`): la BD de trabajo no cambia de volumen.
@@ -169,6 +169,11 @@ Reglas para todos los ítems:
       volumen; en un clon limpio (carpeta temporal) `CERO` levanta sano, aplica esquema base + 002–011 sobre BD
       vacía y la E2E de flujo crítico pasa contra él; al terminar, `down -v` solo de ese proyecto; staging
       `config` válido; `run.bat` sigue levantando el stack de trabajo; `/code-review high`.
+      QA: juvinqa APROBADO
+      docker compose config -q → OK (base y staging)
+      clon limpio uxcero: ./CERO.sh rc=0, 10/10 healthy, migraciones 002–011 aplicadas
+      playwright (aislada) → 13 passed, 2 failed (previos: lms enrolled, selector Create ticket)
+      BD trabajo users|41 courses|5 antes = después, volumen ux_postgres_data
 - [ ] UX10: cierre v1.0.0 — CERO aislado, E2E completa y smoke de las 19 rutas; notas de versión y ESTADO compactado. Riesgo: mecánico.
       Smoke ES/EN, claro/oscuro y reduce-motion en las 19 rutas. `docs/08-notas-v1.0.0.md`.
       `ESTADO_PROYECTO.md` compactado (< ~12 KB, hallazgos resueltos fuera, pendientes de Propuesta B listados).
