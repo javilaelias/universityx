@@ -187,4 +187,5 @@ Reglas para todos los ítems:
       npx vitest run (lms) → 33 passed; npx tsc --noEmit (web) → rc=0
       ./CERO.sh --reset --yes → solo uxcero_*; ux_postgres_data intacto
 - [ ] M2 [manual]: actualizar la copia `universityx` de la PC del cuarto (`git pull`) tras el push del 2026-12-04 y otra vez al cerrar v1.0.0; si GitHub no responde allá, desde esta PC.
+      ⏸ bloqueado 2026-12-06 #db37a3: [humano] correr git pull en la copia universityx de DESKTOP-S1F6S95 tras el push de v1.0.0 del driver
 - [ ] M3 [manual]: smoke en navegador real de los pendientes ya listados en `PENDIENTES-USUARIO.md` (recuperar contraseña, endurecer-auth, inducción con usuario nuevo) sobre la BD de trabajo, ES/EN y claro/oscuro.
