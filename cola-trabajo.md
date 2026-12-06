@@ -114,7 +114,7 @@ Reglas para todos los ítems:
       npm test sync-service → 9 passed
       npm test notification-service → 32 passed
       npx tsc --noEmit (helpdesk, sync, notification) → sin errores
-- [ ] UX6: JWT con algoritmo fijo y token interno — `algorithms: ['HS256']` en credentials, media, notification y sync; `/notifications/trigger` exige token. Riesgo: seguridad — auth y API interna.
+- [x] UX6: JWT con algoritmo fijo y token interno — `algorithms: ['HS256']` en credentials, media, notification y sync; `/notifications/trigger` exige token. Riesgo: seguridad — auth y API interna. - cerrado 2026-12-06: UX6 — JWT con `algorithms: ['HS256']` en credentials/media/notification/sync; `/notifications/trigger` exige `X-Internal-Token` (SHA-256 + timingSafeEqual) enviado por auth y helpdesk; token en compose dev, staging `:?`, `.env.example`, ci-env.sh y obligatorio en production. Sin verificación en vivo.
       Middlewares: `services/credentials-service/src/middleware/auth.ts:14`,
       `services/media-service/src/middleware/auth.middleware.ts:21`,
       `services/notification-service/src/middleware/auth.ts:18`, `services/sync-service/src/middleware/auth.ts:17`.
@@ -128,6 +128,9 @@ Reglas para todos los ítems:
       Aceptación: por servicio, un test que rechaza un token `alg: none` y otro firmado con HS512 y el mismo
       secreto; `/trigger` sin token o con token malo → 401, con token → 202; staging falla en `config` si falta
       el token; Vitest verdes; `/code-review high` + `/security-review`.
+      QA: juvinqa APROBADO
+      vitest: notification 40/40, auth 65/65, helpdesk 14/14, credentials 22/22, media 14/14, sync 12/12; tsc --noEmit 0 en los seis
+      docker compose -f docker-compose.yml -f docker-compose.staging.yml config: rc=1 "falta INTERNAL_SERVICE_TOKEN"; con token rc=0
 - [ ] UX7: credenciales sin duplicados — migración `011` y emisión con `ON CONFLICT`. Riesgo: seguridad — emisión de credenciales verificables y cambio de esquema.
       Causa real: `user_badges` ya tiene `UNIQUE(user_id, badge_id)`; lo que falta es UNIQUE por curso en
       `badges`, y el `ON CONFLICT DO NOTHING` de `credential.controller.ts:47` nunca choca.
