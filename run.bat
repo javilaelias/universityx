@@ -37,7 +37,7 @@ if errorlevel 1 (
 )
 
 set "PGUP="
-for /f %%I in ('docker ps -q --filter "name=^ux_postgres$" --filter "status=running"') do set "PGUP=1"
+for /f %%I in ('docker compose ps -q --status running postgres 2^>nul') do set "PGUP=1"
 if not defined PGUP (
     netstat -ano | findstr /r /c:":%PGPORT% .*LISTENING" /c:":%PGPORT% .*ESCUCHANDO" > nul
     if not errorlevel 1 (

@@ -10,7 +10,9 @@ en GHCR (las publica `.github/workflows/cd.yml` en cada push a `main`). Los secr
 - Secretos obligatorios con `${VAR:?}`: si falta uno, `docker compose` falla **antes** de arrancar, en vez de
   usar las contraseñas de desarrollo que trae `docker-compose.yml`.
 - `NODE_ENV=production` en los microservicios.
-- PostgreSQL, MongoDB y Redis **no** publican puertos (solo red interna `ux_network`).
+- PostgreSQL, MongoDB y Redis **no** publican puertos (solo red interna `${UX_PREFIX:-ux}_network`). Los servicios
+  se hablan por nombre de servicio (`postgres`, `redis`, `mongodb`, `auth-service`, `notification-service`…), no
+  por nombre de contenedor: el compose no fija `container_name`.
 - La web (`3000`) y los microservicios (`4001`–`4008`) escuchan solo en `127.0.0.1`: se llega a ellos por el
   reverse proxy del mismo VPS. (Docker publica puertos saltándose UFW, así que el firewall solo no alcanza.)
 - pgAdmin arranca solo con `--profile tools` y Mongo Express con `--profile ia` (junto con `ai-service` y `mongodb`);
@@ -142,8 +144,28 @@ dcs restart auth-service lms-service       # y el resto de servicios que tengan 
 
 Probado en local (2026-10-21) con una pila descartable: datos sembrados → backup → tablas y colecciones borradas →
 restore → datos recuperados; restore repetido sin errores; rotación de un archivo de 10 días; backup con MongoDB
-caído → código 1 sin archivo de Mongo ni rotación. **No** probar sobre `docker-compose.yml` con otro nombre de
-proyecto: sus volúmenes tienen nombre fijo (`ux_postgres_data`…) y serían los de trabajo.
+caído → código 1 sin archivo de Mongo ni rotación. Para probar sobre `docker-compose.yml` con otro nombre de
+proyecto, cambiar **también** `UX_PREFIX`: los volúmenes se llaman `${UX_PREFIX:-ux}_…` y con el default serían
+los de trabajo (`ux_postgres_data`…).
+
+**Pila aislada (clon limpio / prueba).** Sin `container_name` y con volúmenes, red y puertos por variable, una
+segunda pila no toca la de trabajo. Con la de trabajo detenida (`docker compose stop`, nunca `down -v`), en el
+clon:
+
+```bash
+export COMPOSE_PROJECT_NAME=uxcero UX_PREFIX=uxcero WEB_PORT=3390 POSTGRES_PORT=55432 REDIS_PORT=56379 \
+       AUTH_PORT=4101 LMS_PORT=4102 NOTIFICATION_PORT=4103 HELPDESK_PORT=4104 SYNC_PORT=4105 \
+       CREDENTIALS_PORT=4107 MEDIA_PORT=4108
+bash e2e/ci-env.sh            # .env de servicios descartables (no pisa existentes; origen = WEB_PORT)
+./CERO.sh                     # BD vacía: esquema base + migraciones 002–011
+(cd e2e && E2E_BASE_URL=http://localhost:3390 \
+  E2E_DATABASE_URL=postgresql://ux_admin:ux_dev_pass_2024@localhost:55432/universidadx npx playwright test)
+./CERO.sh --reset --yes       # down -v solo de uxcero
+```
+
+Correr la receta en una shell aparte (las variables exportadas siguen vigentes y apuntarían `docker compose` a
+`uxcero`). `--yes` es solo para pilas descartables. `CERO.* --reset` resuelve el volumen de Postgres con `docker compose config` y se niega a borrar
+`ux_postgres_data` salvo que el usuario teclee su nombre en una terminal interactiva; `--yes` no vale para él.
 
 Fuera de los scripts: copiar `backups/` fuera del VPS (p. ej. `rclone copy` o `rsync` a otro host) y respaldar el
 volumen de videos procesados `ux_media_data` (`docker run --rm -v ux_media_data:/d -v "$PWD/backups":/b alpine

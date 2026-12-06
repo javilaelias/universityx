@@ -3,7 +3,7 @@
     "1": {
       "Name": "Universidad X — PostgreSQL Dev",
       "Group": "Servers",
-      "Host": "ux_postgres",
+      "Host": "postgres",
       "Port": 5432,
       "MaintenanceDB": "universidadx",
       "Username": "ux_admin",

@@ -10,8 +10,8 @@
 # - Perfiles heredados del compose base: ai-service, mongodb y mongo-express con `--profile ia`;
 #   pgAdmin con `--profile tools`.
 
-x-pg-url:    &pg_url    "postgresql://${POSTGRES_USER:?falta POSTGRES_USER}:${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD}@ux_postgres:5432/${POSTGRES_DB:?falta POSTGRES_DB}"
-x-redis-url: &redis_url "redis://:${REDIS_PASSWORD:?falta REDIS_PASSWORD}@ux_redis:6379"
+x-pg-url:    &pg_url    "postgresql://${POSTGRES_USER:?falta POSTGRES_USER}:${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?falta POSTGRES_DB}"
+x-redis-url: &redis_url "redis://:${REDIS_PASSWORD:?falta REDIS_PASSWORD}@redis:6379"
 x-jwt:       &jwt       "${JWT_SECRET:?falta JWT_SECRET (min 32 caracteres)}"
 x-internal:  &internal "${INTERNAL_SERVICE_TOKEN:?falta INTERNAL_SERVICE_TOKEN (token interno de /notifications/trigger)}"
 x-origin:    &origin    "${NEXTAUTH_URL:?falta NEXTAUTH_URL (URL publica de la web)}"
@@ -52,7 +52,7 @@ services:
   # ── Microservicios ──────────────────────────────────────────────────────────
   auth-service:
     build: !reset null
-    ports: !override ["127.0.0.1:4001:4001"]
+    ports: !override ["127.0.0.1:${AUTH_PORT:-4001}:4001"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-auth-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
@@ -63,12 +63,12 @@ services:
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?falta JWT_REFRESH_SECRET (min 32 caracteres)}
       ALLOWED_ORIGINS:    *origin
       WEB_BASE_URL:       *origin
-      NOTIFICATION_SERVICE_URL: http://ux_notification:4003
+      NOTIFICATION_SERVICE_URL: http://notification-service:4003
       INTERNAL_SERVICE_TOKEN:   *internal
 
   lms-service:
     build: !reset null
-    ports: !override ["127.0.0.1:4002:4002"]
+    ports: !override ["127.0.0.1:${LMS_PORT:-4002}:4002"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-lms-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
@@ -80,7 +80,7 @@ services:
 
   notification-service:
     build: !reset null
-    ports: !override ["127.0.0.1:4003:4003"]
+    ports: !override ["127.0.0.1:${NOTIFICATION_PORT:-4003}:4003"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-notification-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
@@ -99,7 +99,7 @@ services:
 
   helpdesk-service:
     build: !reset null
-    ports: !override ["127.0.0.1:4004:4004"]
+    ports: !override ["127.0.0.1:${HELPDESK_PORT:-4004}:4004"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-helpdesk-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
@@ -110,7 +110,7 @@ services:
 
   sync-service:
     build: !reset null
-    ports: !override ["127.0.0.1:4005:4005"]
+    ports: !override ["127.0.0.1:${SYNC_PORT:-4005}:4005"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-sync-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
@@ -120,18 +120,18 @@ services:
 
   ai-service:
     build: !reset null
-    ports: !override ["127.0.0.1:4006:4006"]
+    ports: !override ["127.0.0.1:${AI_PORT:-4006}:4006"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-ai-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
       NODE_ENV:     production
       DATABASE_URL: *pg_url
-      MONGO_URL:    "mongodb://${MONGO_USER:?falta MONGO_USER}:${MONGO_PASSWORD:?falta MONGO_PASSWORD}@ux_mongo:27017/${MONGO_DB:?falta MONGO_DB}?authSource=admin"
+      MONGO_URL:    "mongodb://${MONGO_USER:?falta MONGO_USER}:${MONGO_PASSWORD:?falta MONGO_PASSWORD}@mongodb:27017/${MONGO_DB:?falta MONGO_DB}?authSource=admin"
       JWT_SECRET:   *jwt
 
   credentials-service:
     build: !reset null
-    ports: !override ["127.0.0.1:4007:4007"]
+    ports: !override ["127.0.0.1:${CREDENTIALS_PORT:-4007}:4007"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-credentials-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:

@@ -1,324 +1,142 @@
-﻿# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-#  CERO.ps1 â€” Universidad X  |  Arranque Completo de Infraestructura
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+﻿# =============================================================================
+#  CERO.ps1 — Universidad X | arranque completo (equivalente PowerShell de CERO.sh)
+# =============================================================================
 #
-#  PROPÃ“SITO:
-#    Script maestro de arranque. Verifica prerequisitos, levanta toda la
-#    infraestructura Docker y deja el entorno listo para desarrollar.
+#  Uso:
+#    .\CERO.ps1                 arranque normal (build de a un servicio, web al final; up -d + espera de BD)
+#    .\CERO.ps1 -Status         estado de los contenedores
+#    .\CERO.ps1 -Logs           logs en vivo
+#    .\CERO.ps1 -Stop           detiene los servicios (docker compose stop: conserva contenedores y datos)
+#    .\CERO.ps1 -Reset          borra contenedores Y VOLÚMENES de ESTE proyecto de compose (pide confirmación)
+#    .\CERO.ps1 -Reset -Yes     igual, sin preguntar; solo si el volumen NO es el de trabajo (ux_postgres_data); solo pilas descartables
+#    .\CERO.ps1 -WebOnly        arranque sin el paso de dependencias npm de la web
 #
-#  USO:
-#    PowerShell> .\CERO.ps1           # Arranque normal
-#    PowerShell> .\CERO.ps1 -Stop     # Detener todos los servicios
-#    PowerShell> .\CERO.ps1 -Reset    # Detener + borrar volÃºmenes (reset total)
-#    PowerShell> .\CERO.ps1 -Status   # Ver estado de servicios
+#  Aislable: COMPOSE_PROJECT_NAME y UX_PREFIX (nombre de volúmenes y red) + puertos por variable permiten una
+#  pila paralela (clon limpio, prueba aislada). Ver docs/06-despliegue.md.
+#  Guardia: -Reset resuelve el volumen de Postgres con `docker compose config`; si es ux_postgres_data (la BD de
+#  trabajo) solo sigue si el usuario teclea su nombre en una consola interactiva. Nunca lo confirma un agente.
 #
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-#
-#  STACK TECNOLÃ“GICO COMPLETO â€” Universidad X
-#  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-#
-#  FRONTEND WEB
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  Next.js 14     â€” Framework React con SSR y App Dir  â”‚
-#  â”‚  React 18       â€” UI con Server + Client Components  â”‚
-#  â”‚  TypeScript 5   â€” Tipado estÃ¡tico end-to-end         â”‚
-#  â”‚  Tailwind CSS 3 â€” Utilidades CSS, dark mode          â”‚
-#  â”‚  Puerto: 3000   http://localhost:3000                 â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-#  FRONTEND ANDROID (desarrollo externo)
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  Kotlin (Nativo)     â€” Lenguaje principal Android    â”‚
-#  â”‚  Jetpack Compose     â€” UI declarativa Android        â”‚
-#  â”‚  WorkManager         â€” Tareas en background y sync   â”‚
-#  â”‚  ExoPlayer / Media3  â€” ReproducciÃ³n de video offline â”‚
-#  â”‚  BiometricPrompt     â€” AutenticaciÃ³n biomÃ©trica      â”‚
-#  â”‚  Android Keystore    â€” Almacenamiento seguro de keys â”‚
-#  â”‚  EncryptedSharedPref â€” Almacenamiento seguro tokens  â”‚
-#  â”‚  Retrofit 2          â€” Cliente HTTP                  â”‚
-#  â”‚  Coil 2              â€” Carga de imÃ¡genes async       â”‚
-#  â”‚  minSdk: 26 (Android 8.0+)                           â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-#  BACKEND â€” MICROSERVICIOS (por implementar)
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  auth-service       â€” Node.js / Express + Passport   â”‚
-#  â”‚  lms-service        â€” Node.js / FastAPI (Python)     â”‚
-#  â”‚  sync-service       â€” Node.js (idempotency + merge)  â”‚
-#  â”‚  notification-svc   â€” Node.js + BullMQ + FCM         â”‚
-#  â”‚  helpdesk-service   â€” Node.js + OpenAI RAG           â”‚
-#  â”‚  ai-service         â€” Python FastAPI + Claude API    â”‚
-#  â”‚  credentials-svc    â€” Node.js + Polygon/Credly       â”‚
-#  â”‚  media-service      â€” Node.js + FFmpeg + HLS         â”‚
-#  â”‚  API Gateway        â€” Kong / AWS APIGW               â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-#  BASES DE DATOS (levantadas por este script)
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  PostgreSQL 16   localhost:5436   â€” Relacional        â”‚
-#  â”‚    DB: universidadx               â€” 12 tablas        â”‚
-#  â”‚    Usuario: ux_admin                                 â”‚
-#  â”‚  MongoDB 7       localhost:27017  â€” Documental        â”‚
-#  â”‚    DB: universidadx               â€” 3 colecciones    â”‚
-#  â”‚    Usuario: ux_admin                                 â”‚
-#  â”‚  Redis 7         localhost:6379   â€” CachÃ© / Queues    â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-#  HERRAMIENTAS DE ADMINISTRACIÃ“N (UIs)
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  pgAdmin 4       http://localhost:5050               â”‚
-#  â”‚    Email:    admin@universidadx.com                â”‚
-#  â”‚    Password: admin1234                               â”‚
-#  â”‚  Mongo Express   http://localhost:8082               â”‚
-#  â”‚    User:     admin / Pass: admin1234                 â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-#  MCP SERVERS (Claude Code â€” .mcp.json)
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  postgres    â€” Consultas directas a PostgreSQL        â”‚
-#  â”‚  context7    â€” Docs en vivo: Next.js, Kotlin, etc.   â”‚
-#  â”‚  memory      â€” Grafo de conocimiento del proyecto    â”‚
-#  â”‚  filesystem  â€” Operaciones avanzadas de archivos     â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-#  INFRAESTRUCTURA CLOUD (target producciÃ³n)
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  AWS / GCP     â€” Cloud provider principal            â”‚
-#  â”‚  Kubernetes    â€” OrquestaciÃ³n de microservicios      â”‚
-#  â”‚  CloudFront    â€” CDN para videos y assets            â”‚
-#  â”‚  RDS/Cloud SQL â€” PostgreSQL gestionado               â”‚
-#  â”‚  MongoDB Atlas â€” MongoDB gestionado                  â”‚
-#  â”‚  ElastiCache   â€” Redis gestionado                    â”‚
-#  â”‚  ECR / GCR     â€” Registro de imÃ¡genes Docker         â”‚
-#  â”‚  GitHub Actions â€” CI/CD pipeline                     â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-#  SERVICIOS DE TERCEROS
-#  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-#  â”‚  OpenAI / Anthropic Claude  â€” IA adaptativa + RAG    â”‚
-#  â”‚  Firebase Cloud Messaging   â€” Push notifications     â”‚
-#  â”‚  Polygon / Hyperledger      â€” Certificados blockchainâ”‚
-#  â”‚  Credly / Acreditta         â€” Open Badges 3.0        â”‚
-#  â”‚  Zoom / BigBlueButton       â€” Sesiones en vivo       â”‚
-#  â”‚  SAML 2.0 / OpenID Connect  â€” SSO institucional      â”‚
-#  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-#
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+#  Gotchas:
+#    - infra/init-db.sh debe estar en LF (.gitattributes lo fuerza).
+#    - Las migraciones (infra/migrations) solo corren con el volumen de Postgres vacío.
+#    - Un clon limpio no tiene services/*/.env: generarlos con `bash e2e/ci-env.sh` (valores descartables).
+#  Este archivo va en UTF-8 con BOM (PowerShell 5.1 lee sin BOM como ANSI y rompe los acentos).
+# =============================================================================
 
 param(
     [switch]$Stop,
     [switch]$Reset,
+    [switch]$Yes,
     [switch]$Status,
     [switch]$Logs,
     [switch]$WebOnly
 )
 
 Set-Location $PSScriptRoot
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"   # los nativos (docker) escriben progreso en stderr; se mira $LASTEXITCODE
+$WorkVolume = "ux_postgres_data"
 
-# â”€â”€ Colores â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function Write-Header  { Write-Host "`n$args" -ForegroundColor Cyan }
-function Write-OK      { Write-Host "  [OK] $args" -ForegroundColor Green }
-function Write-WARN    { Write-Host "  [!]  $args" -ForegroundColor Yellow }
-function Write-ERR     { Write-Host "  [X]  $args" -ForegroundColor Red }
-function Write-INFO    { Write-Host "  [-]  $args" -ForegroundColor Gray }
-function Write-Step    { Write-Host "`n  >>> $args" -ForegroundColor Magenta }
+function Write-Header { Write-Host "`n$args" -ForegroundColor Cyan }
+function Write-OK     { Write-Host "  [OK] $args" -ForegroundColor Green }
+function Write-WARN   { Write-Host "  [!]  $args" -ForegroundColor Yellow }
+function Write-ERR    { Write-Host "  [X]  $args" -ForegroundColor Red }
 
-# â”€â”€ Banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function Show-Banner {
-    Write-Host ""
-    Write-Host "  â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—" -ForegroundColor Blue
-    Write-Host "  â•‘         U N I V E R S I D A D   X               â•‘" -ForegroundColor Blue
-    Write-Host "  â•‘         Plataforma Educativa â€” Dev Stack         â•‘" -ForegroundColor Blue
-    Write-Host "  â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•" -ForegroundColor Blue
-    Write-Host ""
-}
-
-# â”€â”€ Modo: Status â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-if ($Status) {
-    Show-Banner
-    Write-Header "Estado de servicios:"
-    docker compose ps
-    Write-Host ""
-    exit 0
-}
-
-# â”€â”€ Modo: Logs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-if ($Logs) {
-    docker compose logs --tail=50 --follow
-    exit 0
-}
-
-# â”€â”€ Modo: Stop â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-if ($Stop) {
-    Show-Banner
-    Write-Step "Deteniendo servicios..."
-    docker compose down
-    Write-OK "Todos los servicios detenidos."
-    exit 0
-}
-
-# â”€â”€ Modo: Reset (borra volÃºmenes) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-if ($Reset) {
-    Show-Banner
-    Write-WARN "ADVERTENCIA: Se eliminarÃ¡n TODOS los datos de las bases de datos."
-    $confirm = Read-Host "  Escribe RESET para confirmar"
-    if ($confirm -ne "RESET") { Write-INFO "Cancelado."; exit 0 }
-    Write-Step "Eliminando contenedores y volÃºmenes..."
-    docker compose down -v --remove-orphans
-    Write-OK "Reset completo. Ejecuta CERO.ps1 para reiniciar desde cero."
-    exit 0
-}
-
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# ARRANQUE NORMAL
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-
-Show-Banner
-
-# â”€â”€ 1. Verificar prerrequisitos â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-Write-Header "1/5  Verificando prerrequisitos..."
-
-try {
-    $dockerVer = docker --version
-    Write-OK "Docker: $dockerVer"
-} catch {
-    Write-ERR "Docker no encontrado. Instala Docker Desktop desde https://www.docker.com"
-    exit 1
-}
-
-$dockerRunning = docker info 2>$null
-if (-not $?) {
-    Write-ERR "Docker Desktop no estÃ¡ corriendo. Ãbrelo y vuelve a intentar."
-    exit 1
-}
-Write-OK "Docker Desktop: en ejecuciÃ³n"
-
-try {
-    $nodeVer = node --version
-    Write-OK "Node.js: $nodeVer"
-} catch {
-    Write-WARN "Node.js no encontrado. El frontend web no se iniciarÃ¡ automÃ¡ticamente."
-    Write-WARN "Descarga desde https://nodejs.org (versiÃ³n 18 LTS o superior)"
-}
-
-# Verificar .env
-if (-not (Test-Path ".\.env")) {
-    Write-WARN ".env no encontrado â€” usando valores por defecto del docker-compose.yml"
-} else {
-    Write-OK ".env cargado"
-}
-
-# â”€â”€ 2. Levantar infraestructura Docker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-Write-Header "2/5  Levantando infraestructura Docker..."
-Write-INFO "Servicios: PostgreSQL Â· MongoDB Â· Redis Â· pgAdmin Â· Mongo-Express"
-
-# Sin perfiles: 10 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
-# Build de a un servicio y web al final y solo, para no agotar la memoria de Docker.
-$env:COMPOSE_PARALLEL_LIMIT = '1'
-foreach ($svc in @('auth-service','lms-service','notification-service','helpdesk-service','sync-service','credentials-service','media-service','web')) {
-    docker compose build $svc
-    if (-not $?) {
-        Write-ERR "Fallo el build de $svc. Revisa la salida de arriba."
-        exit 1
+# Nombre real del volumen de Postgres según el compose resuelto (.env, UX_PREFIX, -p).
+function Get-PgVolume {
+    $lines = @(docker compose config 2>$null)
+    $top = $false; $hit = $false
+    foreach ($l in $lines) {
+        if ($l -match '^volumes:') { $top = $true; continue }
+        if ($top -and $l -match '^[^ ]') { $top = $false }
+        if ($top -and $l -match '^  ux_postgres_data:') { $hit = $true; continue }
+        if ($hit -and $l -match '^    name:\s*(\S+)') { return $Matches[1] }
     }
+    return ""
+}
+
+function Get-EnvValue([string]$Name, [string]$Default) {
+    $v = [Environment]::GetEnvironmentVariable($Name)
+    if (-not $v -and (Test-Path ".env")) {
+        $m = Select-String -Path ".env" -Pattern "^$Name=(.*)$" | Select-Object -First 1
+        if ($m) { $v = ($m.Matches[0].Groups[1].Value -replace '"', '').Split(' ')[0] }
+    }
+    if ($v) { return $v } else { return $Default }
+}
+
+if ($Status) { docker compose ps; exit 0 }
+if ($Logs)   { docker compose logs --tail=50 --follow; exit 0 }
+if ($Stop) {
+    docker compose stop
+    Write-OK "Servicios detenidos (datos conservados)."
+    exit 0
+}
+if ($Reset) {
+    $vol = Get-PgVolume
+    if (-not $vol) { Write-ERR "No se pudo resolver el volumen de Postgres (docker compose config)."; exit 1 }
+    if ($vol -eq $WorkVolume) {
+        Write-WARN "El volumen resuelto es ${WorkVolume}: la BD DE TRABAJO. Se borrarían todos sus datos."
+        if (-not [Environment]::UserInteractive -or [Console]::IsInputRedirected) {
+            Write-ERR "Sin consola interactiva no se borra la BD de trabajo. Cancelado."; exit 1
+        }
+        $confirm = Read-Host "  Escribe $WorkVolume para confirmar"
+        if ($confirm -ne $WorkVolume) { Write-Host "  Cancelado."; exit 1 }
+    } elseif (-not $Yes) {
+        Write-WARN "Se eliminarán los contenedores y volúmenes del proyecto (Postgres: $vol)."
+        $confirm = Read-Host "  Escribe RESET para confirmar"
+        if ($confirm -ne "RESET") { Write-Host "  Cancelado."; exit 0 }
+    }
+    docker compose --profile ia --profile tools down -v --remove-orphans
+    Write-OK "Reset completo ($vol). Ejecuta .\CERO.ps1 para arrancar de cero."
+    exit 0
+}
+
+Write-Header "1/4  Prerrequisitos"
+if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
+    Write-ERR "Docker no encontrado. Instala Docker Desktop."; exit 1
+}
+docker info *> $null
+if ($LASTEXITCODE -ne 0) { Write-ERR "El daemon de Docker no está corriendo."; exit 1 }
+Write-OK (docker --version)
+if (Get-Command node -ErrorAction SilentlyContinue) { Write-OK "Node $(node --version)" }
+else { Write-WARN "Node.js no encontrado (solo afecta al dev local de la web)." }
+if (Test-Path ".env") { Write-OK ".env presente" }
+else { Write-WARN ".env no encontrado: se usan los defaults de docker-compose.yml (copy .env.example .env)" }
+if (-not (Test-Path ".\services\auth-service\.env")) {
+    Write-ERR "Faltan services/*/.env (clon limpio): bash e2e/ci-env.sh"; exit 1
+}
+
+Write-Header "2/4  Infraestructura Docker (build de a un servicio, web al final y solo)"
+# Sin perfiles: 10 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
+$env:COMPOSE_PARALLEL_LIMIT = "1"
+foreach ($svc in "auth-service","lms-service","notification-service","helpdesk-service","sync-service","credentials-service","media-service","web") {
+    docker compose build $svc
+    if ($LASTEXITCODE -ne 0) { Write-ERR "Falló el build de $svc."; exit 1 }
 }
 docker compose up -d
-if (-not $?) {
-    Write-ERR "Error al iniciar Docker Compose. Revisa los logs: docker compose logs"
-    exit 1
-}
+if ($LASTEXITCODE -ne 0) { Write-ERR "Error al iniciar Docker Compose (docker compose logs)."; exit 1 }
 
-# â”€â”€ 3. Esperar que PostgreSQL estÃ© saludable â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-Write-Header "3/5  Esperando que las bases de datos estÃ©n listas..."
-
-$maxWait = 60
-$waited  = 0
-Write-INFO "Esperando PostgreSQL..."
-do {
-    Start-Sleep -Seconds 3
-    $waited += 3
-    $pgStatus = docker inspect --format='{{.State.Health.Status}}' ux_postgres 2>$null
-    if ($waited -ge $maxWait) {
-        Write-ERR "PostgreSQL no respondiÃ³ en $maxWait segundos."
-        Write-ERR "Revisa: docker logs ux_postgres"
-        exit 1
-    }
-} while ($pgStatus -ne "healthy")
-Write-OK "PostgreSQL: saludable (tardÃ³ ${waited}s)"
-
-# MongoDB es opcional (perfil ia): solo se espera si su contenedor existe.
-$mgStatus = $null
-if (docker ps -aq --filter "name=^ux_mongo$") {
-Write-INFO "Esperando MongoDB..."
+Write-Header "3/4  Esperando PostgreSQL"
 $waited = 0
-do {
-    Start-Sleep -Seconds 3
-    $waited += 3
-    $mgStatus = docker inspect --format='{{.State.Health.Status}}' ux_mongo 2>$null
-    if ($waited -ge $maxWait) {
-        Write-WARN "MongoDB no alcanzÃ³ estado healthy â€” puede seguir iniciando en background"
-        break
-    }
-} while ($mgStatus -ne "healthy")
-if ($mgStatus -eq "healthy") { Write-OK "MongoDB: saludable (tardÃ³ ${waited}s)" }
+while ((docker compose ps --format '{{.Health}}' postgres 2>$null) -ne "healthy") {
+    Start-Sleep -Seconds 3; $waited += 3
+    if ($waited -ge 240) { Write-ERR "PostgreSQL no respondió en 240 s (docker compose logs postgres)."; exit 1 }
+}
+Write-OK "PostgreSQL saludable (${waited}s, volumen $(Get-PgVolume))"
+
+Write-Header "4/4  Dependencias de la web (dev local)"
+if (-not $WebOnly -and (Test-Path ".\web\package.json") -and -not (Test-Path ".\web\node_modules") -and (Get-Command npm -ErrorAction SilentlyContinue)) {
+    Push-Location .\web
+    npm install --silent
+    Pop-Location
+    Write-OK "npm install de web/"
+} else {
+    Write-OK "Sin cambios"
 }
 
-# â”€â”€ 4. Instalar dependencias del frontend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-if (-not $WebOnly) {
-    Write-Header "4/5  Frontend Web (Next.js)..."
-    if (Test-Path ".\web\package.json") {
-        if (-not (Test-Path ".\web\node_modules")) {
-            Write-INFO "Instalando dependencias npm del frontend..."
-            Push-Location .\web
-            npm install --silent
-            Pop-Location
-            Write-OK "Dependencias instaladas"
-        } else {
-            Write-OK "Dependencias ya instaladas (node_modules existe)"
-        }
-    } else {
-        Write-WARN "web/package.json no encontrado â€” omitiendo instalaciÃ³n"
-    }
-}
-
-# â”€â”€ 5. Resumen de servicios â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-Write-Header "5/5  Infraestructura lista:"
+$pgport  = Get-EnvValue "POSTGRES_PORT" "5432"
+$webport = Get-EnvValue "WEB_PORT" "3300"
 Write-Host ""
-Write-Host "  BASES DE DATOS:" -ForegroundColor White
-Write-Host "  â”œâ”€ PostgreSQL  â†’ localhost:5436   (DB: universidadx)" -ForegroundColor Green
-Write-Host "  â”œâ”€ MongoDB     â†’ localhost:27017  (DB: universidadx)" -ForegroundColor Green
-Write-Host "  â””â”€ Redis       â†’ localhost:6379" -ForegroundColor Green
-Write-Host ""
-Write-Host "  INTERFACES WEB:" -ForegroundColor White
-Write-Host "  â”œâ”€ pgAdmin      â†’ http://localhost:5050  (admin@universidadx.com / admin1234)" -ForegroundColor Cyan
-Write-Host "  â””â”€ MongoExpress â†’ http://localhost:8082  (admin / admin1234)" -ForegroundColor Cyan
-Write-Host ""
-Write-Host "  FRONTEND (iniciar manualmente):" -ForegroundColor White
-Write-Host "  â””â”€ cd web && npm run dev  â†’ http://localhost:3000" -ForegroundColor Yellow
-Write-Host ""
-Write-Host "  MCP SERVERS (Claude Code â€” .mcp.json):" -ForegroundColor White
-Write-Host "  â”œâ”€ postgres    â†’ consultas directas a PostgreSQL" -ForegroundColor Blue
-Write-Host "  â”œâ”€ context7    â†’ documentaciÃ³n actualizada de librerÃ­as" -ForegroundColor Blue
-Write-Host "  â”œâ”€ memory      â†’ grafo de conocimiento del proyecto" -ForegroundColor Blue
-Write-Host "  â””â”€ filesystem  â†’ operaciones avanzadas de archivos" -ForegroundColor Blue
-Write-Host ""
-Write-Host "  COMANDOS ÃšTILES:" -ForegroundColor White
-Write-Host "  â”œâ”€ .\CERO.ps1 -Status  â†’ ver estado de contenedores" -ForegroundColor Gray
-Write-Host "  â”œâ”€ .\CERO.ps1 -Stop    â†’ detener todos los servicios" -ForegroundColor Gray
-Write-Host "  â”œâ”€ .\CERO.ps1 -Logs    â†’ ver logs en tiempo real" -ForegroundColor Gray
-Write-Host "  â””â”€ .\CERO.ps1 -Reset   â†’ borrar todo y empezar de cero" -ForegroundColor Gray
-Write-Host ""
-
-# Abrir pgAdmin en el navegador
-$openBrowser = Read-Host "  Â¿Abrir pgAdmin y Mongo-Express en el navegador? [s/N]"
-if ($openBrowser -eq "s" -or $openBrowser -eq "S") {
-    Start-Process "http://localhost:5050"
-    Start-Sleep -Seconds 1
-    Start-Process "http://localhost:8082"
-    Write-OK "Navegador abierto"
-}
-
-Write-Host ""
-Write-Host "  Universidad X â€” Infraestructura activa. Â¡A desarrollar!" -ForegroundColor Green
-Write-Host ""
+Write-Host "  Web         -> http://localhost:$webport"
+Write-Host "  PostgreSQL  -> localhost:$pgport"
+Write-Host "  pgAdmin     -> --profile tools   ·   Mongo-Express -> --profile ia (puertos PGADMIN_PORT / ME_PORT)"
+Write-Host "  Detener: .\CERO.ps1 -Stop"

@@ -12,6 +12,11 @@
 #                      recomendaciones vacías)
 #   --profile tools  → pgadmin
 # Build: de a un servicio y web al final y solo (ver run.bat / README).
+# Aislable (CERO / prueba aislada): sin container_name; URLs internas por nombre de servicio.
+#   UX_PREFIX (default ux) nombra volúmenes y red: con el default la BD de trabajo sigue en ux_postgres_data.
+#   Puertos del host por variable con default igual al histórico: POSTGRES_PORT, REDIS_PORT, MONGO_PORT,
+#   PGADMIN_PORT, ME_PORT, AUTH_PORT…CREDENTIALS_PORT (4001–4007), MEDIA_PORT, WEB_PORT.
+#   Otra pila en paralelo: COMPOSE_PROJECT_NAME y UX_PREFIX propios + puertos libres (docs/06-despliegue.md).
 # =============================================================================
 
 # Marca configurable (white-label): bloque BRAND_* del .env raíz, leído en runtime. Ver docs/07-marca.md.
@@ -31,7 +36,6 @@ services:
   # ── PostgreSQL 16 ────────────────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
-    container_name: ux_postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB:       ${POSTGRES_DB:-universidadx}
@@ -45,18 +49,17 @@ services:
       - ./infra/migrations:/docker-entrypoint-initdb.d/migrations:ro
       - ./infra/init-db.sh:/docker-entrypoint-initdb.d/02-run-migrations.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ux_admin} -d ${POSTGRES_DB:-universidadx}"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${POSTGRES_USER:-ux_admin} -d ${POSTGRES_DB:-universidadx}"]
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 20s
+      start_period: 180s   # primer arranque: esquema base + 002–011 (lento en discos lentos)
     networks:
       - ux_network
 
   # ── MongoDB 7 ────────────────────────────────────────────────────────────────
   mongodb:
     image: mongo:7-jammy
-    container_name: ux_mongo
     profiles: [ia]
     restart: unless-stopped
     environment:
@@ -80,7 +83,6 @@ services:
   # ── Redis 7 ──────────────────────────────────────────────────────────────────
   redis:
     image: redis:7-alpine
-    container_name: ux_redis
     restart: unless-stopped
     command: >
       redis-server
@@ -103,7 +105,6 @@ services:
   # ── pgAdmin 4 ────────────────────────────────────────────────────────────────
   pgadmin:
     image: dpage/pgadmin4:8
-    container_name: ux_pgadmin
     profiles: [tools]
     restart: unless-stopped
     environment:
@@ -125,13 +126,12 @@ services:
   # ── Mongo Express ────────────────────────────────────────────────────────────
   mongo-express:
     image: mongo-express:1.0.2-20
-    container_name: ux_mongo_express
     profiles: [ia]
     restart: unless-stopped
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_USER:-ux_admin}
       ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_PASSWORD:-ux_dev_pass_2024}
-      ME_CONFIG_MONGODB_SERVER:        ux_mongo
+      ME_CONFIG_MONGODB_SERVER:        mongodb
       ME_CONFIG_MONGODB_PORT:          "27017"
       ME_CONFIG_BASICAUTH_USERNAME:    ${ME_USER:-admin}
       ME_CONFIG_BASICAUTH_PASSWORD:    ${ME_PASSWORD:-admin1234}
@@ -149,15 +149,14 @@ services:
     build:
       context: ./services/auth-service
       dockerfile: Dockerfile
-    container_name: ux_auth
     restart: unless-stopped
     env_file: ./services/auth-service/.env
     environment:
-      DATABASE_URL:    postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
-      REDIS_URL:       redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@ux_redis:6379
+      DATABASE_URL:    postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
+      REDIS_URL:       redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@redis:6379
       WEB_BASE_URL:    ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
       ALLOWED_ORIGINS: ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
-      NOTIFICATION_SERVICE_URL: http://ux_notification:4003
+      NOTIFICATION_SERVICE_URL: http://notification-service:4003
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-ux_dev_internal_token_solo_desarrollo}   # default solo de desarrollo
       # SSO SAML (opcional — sin estas vars los endpoints devuelven 503)
       SSO_ENTRY_POINT: ${SSO_ENTRY_POINT:-}
@@ -165,7 +164,7 @@ services:
       SSO_CERT:        ${SSO_CERT:-}
       SSO_CALLBACK_URL: ${SSO_CALLBACK_URL:-}
     ports:
-      - "4001:4001"
+      - "${AUTH_PORT:-4001}:4001"
     depends_on:
       postgres:
         condition: service_healthy
@@ -185,15 +184,14 @@ services:
     build:
       context: ./services/lms-service
       dockerfile: Dockerfile
-    container_name: ux_lms
     restart: unless-stopped
     env_file: ./services/lms-service/.env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
-      REDIS_URL:    redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@ux_redis:6379
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
+      REDIS_URL:    redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@redis:6379
       ALLOWED_ORIGINS: ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
     ports:
-      - "4002:4002"
+      - "${LMS_PORT:-4002}:4002"
     depends_on:
       postgres:
         condition: service_healthy
@@ -215,17 +213,16 @@ services:
     build:
       context: ./services/notification-service
       dockerfile: Dockerfile
-    container_name: ux_notification
     restart: unless-stopped
     env_file: ./services/notification-service/.env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
-      REDIS_URL:    redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@ux_redis:6379
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
+      REDIS_URL:    redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@redis:6379
       WEB_BASE_URL: ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-ux_dev_internal_token_solo_desarrollo}   # default solo de desarrollo
       <<: *brand
     ports:
-      - "4003:4003"
+      - "${NOTIFICATION_PORT:-4003}:4003"
     depends_on:
       postgres:
         condition: service_healthy
@@ -245,15 +242,14 @@ services:
     build:
       context: ./services/helpdesk-service
       dockerfile: Dockerfile
-    container_name: ux_helpdesk
     restart: unless-stopped
     env_file: ./services/helpdesk-service/.env
     environment:
-      DATABASE_URL:             postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
-      NOTIFICATION_SERVICE_URL: http://ux_notification:4003
+      DATABASE_URL:             postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
+      NOTIFICATION_SERVICE_URL: http://notification-service:4003
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-ux_dev_internal_token_solo_desarrollo}   # default solo de desarrollo
     ports:
-      - "4004:4004"
+      - "${HELPDESK_PORT:-4004}:4004"
     depends_on:
       postgres:
         condition: service_healthy
@@ -273,13 +269,12 @@ services:
     build:
       context: ./services/sync-service
       dockerfile: Dockerfile
-    container_name: ux_sync
     restart: unless-stopped
     env_file: ./services/sync-service/.env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
     ports:
-      - "4005:4005"
+      - "${SYNC_PORT:-4005}:4005"
     depends_on:
       postgres:
         condition: service_healthy
@@ -297,15 +292,14 @@ services:
     build:
       context: ./services/ai-service
       dockerfile: Dockerfile
-    container_name: ux_ai
     profiles: [ia]
     restart: unless-stopped
     env_file: ./services/ai-service/.env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
-      MONGO_URL:    mongodb://${MONGO_USER:-ux_admin}:${MONGO_PASSWORD:-ux_dev_pass_2024}@ux_mongo:27017/${MONGO_DB:-universidadx}?authSource=admin
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
+      MONGO_URL:    mongodb://${MONGO_USER:-ux_admin}:${MONGO_PASSWORD:-ux_dev_pass_2024}@mongodb:27017/${MONGO_DB:-universidadx}?authSource=admin
     ports:
-      - "4006:4006"
+      - "${AI_PORT:-4006}:4006"
     depends_on:
       postgres:
         condition: service_healthy
@@ -325,14 +319,13 @@ services:
     build:
       context: ./services/credentials-service
       dockerfile: Dockerfile
-    container_name: ux_credentials
     restart: unless-stopped
     env_file: ./services/credentials-service/.env
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
       <<: *brand
     ports:
-      - "4007:4007"
+      - "${CREDENTIALS_PORT:-4007}:4007"
     depends_on:
       postgres:
         condition: service_healthy
@@ -350,14 +343,13 @@ services:
     build:
       context: ./services/media-service
       dockerfile: Dockerfile
-    container_name: ux_media
     restart: unless-stopped
     env_file: ./services/media-service/.env
     environment:
-      DATABASE_URL:       postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@ux_postgres:5432/${POSTGRES_DB:-universidadx}
-      REDIS_URL:          redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@ux_redis:6379
+      DATABASE_URL:       postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
+      REDIS_URL:          redis://:${REDIS_PASSWORD:-ux_dev_pass_2024}@redis:6379
       MEDIA_STORAGE_PATH: /data/media
-      MEDIA_EXTERNAL_URL: ${MEDIA_EXTERNAL_URL:-http://localhost:4008}
+      MEDIA_EXTERNAL_URL: ${MEDIA_EXTERNAL_URL:-http://localhost:${MEDIA_PORT:-4008}}
       ALLOWED_ORIGINS:    ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
     ports:
       - "${MEDIA_PORT:-4008}:4008"
@@ -387,20 +379,19 @@ services:
         NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-universidad-x-nextauth-secret-dev-2024}
         NEXTAUTH_URL:    ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
         NODE_BUILD_MEMORY_MB: ${NODE_BUILD_MEMORY_MB:-2048}
-    container_name: ux_web
     restart: unless-stopped
     environment:
       NEXTAUTH_URL:             ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
       NEXTAUTH_SECRET:          ${NEXTAUTH_SECRET:-universidad-x-nextauth-secret-dev-2024}
-      AUTH_SERVICE_URL:         http://ux_auth:4001
-      LMS_SERVICE_URL:          http://ux_lms:4002
-      NOTIFICATION_SERVICE_URL: http://ux_notification:4003
-      HELPDESK_SERVICE_URL:     http://ux_helpdesk:4004
-      SYNC_SERVICE_URL:         http://ux_sync:4005
-      AI_SERVICE_URL:           http://ux_ai:4006
-      CREDENTIALS_SERVICE_URL:  http://ux_credentials:4007
-      MEDIA_SERVICE_URL:        http://ux_media:4008
-      AUTH_EXTERNAL_URL:        ${AUTH_EXTERNAL_URL:-http://localhost:4001}
+      AUTH_SERVICE_URL:         http://auth-service:4001
+      LMS_SERVICE_URL:          http://lms-service:4002
+      NOTIFICATION_SERVICE_URL: http://notification-service:4003
+      HELPDESK_SERVICE_URL:     http://helpdesk-service:4004
+      SYNC_SERVICE_URL:         http://sync-service:4005
+      AI_SERVICE_URL:           http://ai-service:4006
+      CREDENTIALS_SERVICE_URL:  http://credentials-service:4007
+      MEDIA_SERVICE_URL:        http://media-service:4008
+      AUTH_EXTERNAL_URL:        ${AUTH_EXTERNAL_URL:-http://localhost:${AUTH_PORT:-4001}}
       HOSTNAME:                 "0.0.0.0"
       # SSO OIDC (opcional — sin estas vars los botones redirigen a /login?error=)
       GOOGLE_CLIENT_ID:         ${GOOGLE_CLIENT_ID:-}
@@ -433,18 +424,18 @@ services:
 # ── Volumes ───────────────────────────────────────────────────────────────────
 volumes:
   ux_postgres_data:
-    name: ux_postgres_data
+    name: ${UX_PREFIX:-ux}_postgres_data
   ux_mongo_data:
-    name: ux_mongo_data
+    name: ${UX_PREFIX:-ux}_mongo_data
   ux_redis_data:
-    name: ux_redis_data
+    name: ${UX_PREFIX:-ux}_redis_data
   ux_pgadmin_data:
-    name: ux_pgadmin_data
+    name: ${UX_PREFIX:-ux}_pgadmin_data
   ux_media_data:
-    name: ux_media_data
+    name: ${UX_PREFIX:-ux}_media_data
 
 # ── Network ───────────────────────────────────────────────────────────────────
 networks:
   ux_network:
-    name: ux_network
+    name: ${UX_PREFIX:-ux}_network
     driver: bridge
