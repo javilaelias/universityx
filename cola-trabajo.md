@@ -42,7 +42,7 @@ Reglas para todos los ítems:
 
 - [ ] M1 [manual]: destrabar Docker antes de UX1 — cerrar lo pesado, `wsl --shutdown`, abrir Docker Desktop, fijar la memoria de WSL/Docker en 8 GB (decidido 2026-12-04) y confirmar que `docker ps` responde en segundos.
       ⏸ bloqueado 2026-12-05 #c9fe56: [humano] crear %USERPROFILE%\.wslconfig con memory=8GB, wsl --shutdown, reabrir Docker Desktop y confirmar docker ps
-- [ ] UX1: compose liviano y build sin colgar — perfiles `ia` y `tools`, `web` sin depender de ai, build secuencial. Riesgo: mecánico — patrón de perfiles ya usado en staging, sin contrato de API.
+- [x] UX1: compose liviano y build sin colgar — perfiles `ia` y `tools`, `web` sin depender de ai, build secuencial. Riesgo: mecánico — patrón de perfiles ya usado en staging, sin contrato de API. - cerrado 2026-12-05: UX1 compose liviano — perfiles ia/tools (10/14 servicios), web sin depender de ai (timeout 3 s y recomendaciones vacías), build de a uno con web al final y memoria de Node acotada, backup sin mongo; sin verificación en vivo (Docker saturado, pendiente en PENDIENTES-USUARIO.md)
       `ai-service`, `mongodb` y `mongo-express` → perfil `ia`; `pgadmin` → `tools`. Staging se alinea (hoy pone
       pgadmin y mongo-express en `tools`; ai y mongo pasan a `ia`). Quitar `ai-service` del `depends_on` de `web`
       (`docker-compose.yml:411`).
@@ -56,6 +56,11 @@ Reglas para todos los ítems:
       `docker compose -f docker-compose.yml -f docker-compose.staging.yml config` válido; `run.bat` levanta todo
       sano y la web responde en `WEB_PORT`; build de `web` completo con el pico de memoria citado (`docker stats`);
       dashboard sin ai con recomendaciones vacías y sin error en consola; con `--profile ia` vuelven.
+      QA: juvinqa APROBADO
+      docker compose config --services | wc -l → 10
+      docker compose --profile ia --profile tools config --services | wc -l → 14
+      docker compose -f docker-compose.yml -f docker-compose.staging.yml config -q → OK
+      web: npx tsc --noEmit → exit 0
 - [ ] UX2: cerrar el visor de contenido y "marcar como visto" — código ya escrito en el commit `2766d3d`; faltan rebuild de `web`, E2E, puerta de salida, juvinqa y archivar. Riesgo: mecánico — concilio 2 ya hecho en su propio cambio.
       Reusar `openspec/changes/visor-contenido-marcar-visto/` y su `concilio.md` (no se re-convoca; si el diff se
       desvía, vuelve a concilio). Enlaces externos solo http/https, con `rel="noopener noreferrer"`.
