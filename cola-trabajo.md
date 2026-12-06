@@ -103,12 +103,17 @@ Reglas para todos los ítems:
       QA: juvinqa APROBADO
       E2E_BASE_URL=http://localhost:3399 npx playwright test tema-movimiento i18n-tema -g "sistema|toggle|reduce|pública|verify|inglés" → 7 passed
       npx tsc --noEmit (web, e2e) → 0
-- [ ] UX8: tests mínimos de helpdesk y sync — Vitest con script `test`, rutas principales y auth; CI los corre. Riesgo: mecánico — patrón de lms y auth.
+- [x] UX8: tests mínimos de helpdesk y sync — Vitest con script `test`, rutas principales y auth; CI los corre. Riesgo: mecánico — patrón de lms y auth. - cerrado 2026-12-06: UX8: tests Vitest en helpdesk (14) y sync (9), base de datos simulada; `app.ts` separado de `server.ts`; `ci.yml` corre los 7 servicios Node. Riesgo: mecánico.
       BD mockeada como en `services/lms-service` y `services/auth-service`. La matriz `unit-tests` de
       `.github/workflows/ci.yml` pasa a los 7 servicios Node (hoy corre 4 y deja fuera a notification, que ya
       tiene tests). Va antes de UX6 porque UX6 necesita el Vitest de sync.
       Aceptación: ≥ 3 tests por servicio en verde; `ci.yml` ejecuta los 7; el código de producción no cambia
       salvo lo mínimo para inyectar la BD.
+      QA: juvinqa APROBADO
+      npm test helpdesk-service → 14 passed
+      npm test sync-service → 9 passed
+      npm test notification-service → 32 passed
+      npx tsc --noEmit (helpdesk, sync, notification) → sin errores
 - [ ] UX6: JWT con algoritmo fijo y token interno — `algorithms: ['HS256']` en credentials, media, notification y sync; `/notifications/trigger` exige token. Riesgo: seguridad — auth y API interna.
       Middlewares: `services/credentials-service/src/middleware/auth.ts:14`,
       `services/media-service/src/middleware/auth.middleware.ts:21`,
