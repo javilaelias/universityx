@@ -15,3 +15,4 @@ UX2, UX3, recuperar contraseña y los 2 fallos previos de la E2E ya está cubier
 |---|---|---|---|
 | 1 | [humano] crear %USERPROFILE%\.wslconfig con memory=8GB, wsl --shutdown, reabrir Docker Desktop y confirmar docker ps (2026-12-05, rollout) | ninguno: item saltado por el driver | M1 [manual]: destrabar Docker antes de UX1 — cerrar lo pesado, `wsl --shutdown`, abrir Doc... |
 | 2 | [humano] correr git pull en la copia universityx de DESKTOP-S1F6S95 tras el push de v1.0.0 del driver (2026-12-06, rollout) | ninguno: item saltado por el driver | M2 [manual]: actualizar la copia `universityx` de la PC del cuarto (`git pull`) tras el pu... |
+| 3 | [humano] hacer a mano el smoke en navegador real (recuperar contraseña, endurecer-auth, inducción con usuario nuevo) en ES/EN y claro/oscuro sobre la BD de trabajo (2026-12-06, rollout) | ninguno: item saltado por el driver | M3 [manual]: smoke en navegador real de los pendientes ya listados en `PENDIENTES-USUARIO.... |
