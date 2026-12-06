@@ -6,6 +6,8 @@ import { useSession }                   from 'next-auth/react';
 import { ArrowLeft, Loader2, Send, User } from 'lucide-react';
 import clsx from 'clsx';
 import { useBrand } from '@/contexts/brand-context';
+import { useLang } from '@/contexts/app-context';
+import type { TranslationKey } from '@/lib/i18n';
 
 interface Message {
   id:          string;
@@ -35,9 +37,10 @@ const STATUS_STYLE: Record<string, string> = {
   closed:       'bg-gray-100 text-gray-500',
 };
 
-const STATUS_LABEL: Record<string, string> = {
-  open: 'Abierto', in_progress: 'En proceso', waiting_user: 'Esperando respuesta',
-  resolved: 'Resuelto', closed: 'Cerrado',
+const STATUS_KEY: Record<string, TranslationKey> = {
+  open: 'admin.status.open', in_progress: 'admin.status.in_progress',
+  waiting_user: 'admin.status.waiting_user', resolved: 'admin.status.resolved',
+  closed: 'admin.status.closed',
 };
 
 export default function TicketDetailPage() {
@@ -45,6 +48,7 @@ export default function TicketDetailPage() {
   const router            = useRouter();
   const { data: session } = useSession();
   const brand             = useBrand();
+  const { t, lang }       = useLang();
   const [ticket,   setTicket]   = useState<Ticket | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading,  setLoading]  = useState(true);
@@ -79,7 +83,7 @@ export default function TicketDetailPage() {
           ...prev,
           {
             ...data.message,
-            author_name: session?.user?.name ?? 'Tú',
+            author_name: session?.user?.name ?? t('ticket.you'),
             author_role: session?.user?.role ?? 'student',
           },
         ]);
@@ -97,15 +101,16 @@ export default function TicketDetailPage() {
   );
 
   if (!ticket) return (
-    <div className="py-20 text-center text-[var(--muted)]">Ticket no encontrado.</div>
+    <div className="py-20 text-center text-[var(--muted)]">{t('ticket.not_found')}</div>
   );
 
   const isClosed = ['resolved', 'closed'].includes(ticket.status);
+  const statusLabel = STATUS_KEY[ticket.status] ? t(STATUS_KEY[ticket.status]) : ticket.status;
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <button onClick={() => router.back()} className="btn-ghost -ml-1 gap-1.5 text-sm">
-        <ArrowLeft className="h-4 w-4" /> Volver a soporte
+        <ArrowLeft className="h-4 w-4" /> {t('ticket.back')}
       </button>
 
       {/* Ticket header */}
@@ -113,12 +118,12 @@ export default function TicketDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h1 className="text-lg font-bold leading-snug">{ticket.subject}</h1>
           <span className={clsx('rounded-full px-2.5 py-1 text-xs font-medium', STATUS_STYLE[ticket.status])}>
-            {STATUS_LABEL[ticket.status] ?? ticket.status}
+            {statusLabel}
           </span>
         </div>
         <p className="text-sm text-[var(--muted)] whitespace-pre-wrap">{ticket.description}</p>
         <p className="text-xs text-[var(--muted)]">
-          Creado el {new Date(ticket.created_at).toLocaleDateString('es', { day: '2-digit', month: 'long', year: 'numeric' })}
+          {t('ticket.created', { date: new Date(ticket.created_at).toLocaleDateString(lang, { day: '2-digit', month: 'long', year: 'numeric' }) })}
         </p>
       </div>
 
@@ -126,7 +131,7 @@ export default function TicketDetailPage() {
       <div className="space-y-3">
         {messages.length === 0 ? (
           <p className="text-center text-sm text-[var(--muted)] py-6">
-            Aún no hay respuestas. Nuestro equipo te responderá pronto.
+            {t('ticket.no_replies')}
           </p>
         ) : (
           messages.map(msg => {
@@ -150,12 +155,12 @@ export default function TicketDetailPage() {
                 )}>
                   {!isMe && (
                     <p className={clsx('mb-1 text-xs font-semibold', isSupport ? 'text-brand-600' : 'text-[var(--muted)]')}>
-                      {isSupport ? `Soporte ${brand.name}` : msg.author_name}
+                      {isSupport ? t('ticket.support_from', { brand: brand.name }) : msg.author_name}
                     </p>
                   )}
                   <p className="whitespace-pre-wrap leading-relaxed">{msg.body}</p>
                   <p className={clsx('mt-1 text-[10px]', isMe ? 'text-brand-200' : 'text-[var(--muted)]')}>
-                    {new Date(msg.created_at).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}
+                    {new Date(msg.created_at).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}
                   </p>
                 </div>
               </div>
@@ -168,7 +173,7 @@ export default function TicketDetailPage() {
       {/* Reply box */}
       {isClosed ? (
         <p className="rounded-lg bg-gray-50 py-3 text-center text-sm text-[var(--muted)] dark:bg-slate-800">
-          Este ticket está {STATUS_LABEL[ticket.status].toLowerCase()} — no se pueden agregar más mensajes.
+          {t('ticket.closed_note', { status: statusLabel.toLowerCase() })}
         </p>
       ) : (
         <form onSubmit={sendReply} className="card flex items-end gap-3 p-3">
@@ -176,7 +181,8 @@ export default function TicketDetailPage() {
             rows={2}
             value={reply}
             onChange={e => setReply(e.target.value)}
-            placeholder="Escribe tu respuesta…"
+            placeholder={t('ticket.reply_ph')}
+            aria-label={t('ticket.reply_ph')}
             className="input flex-1 resize-none"
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendReply(e); } }}
           />
@@ -184,6 +190,8 @@ export default function TicketDetailPage() {
             type="submit"
             disabled={sending || !reply.trim()}
             className="btn-primary h-10 w-10 shrink-0 p-0 disabled:opacity-40"
+            aria-label={t('ticket.send')}
+            title={t('ticket.send')}
           >
             {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </button>

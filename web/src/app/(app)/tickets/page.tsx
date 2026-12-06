@@ -7,6 +7,8 @@ import {
   Plus, TicketCheck,
 } from 'lucide-react';
 import clsx from 'clsx';
+import type { TranslationKey } from '@/lib/i18n';
+import { useLang } from '@/contexts/app-context';
 
 interface Ticket {
   id:         string;
@@ -26,9 +28,16 @@ const STATUS_STYLE: Record<string, string> = {
   closed:       'bg-gray-100  text-gray-500   dark:bg-slate-700     dark:text-slate-400',
 };
 
-const STATUS_LABEL: Record<string, string> = {
-  open: 'Abierto', in_progress: 'En proceso', waiting_user: 'Esperando respuesta',
-  resolved: 'Resuelto', closed: 'Cerrado',
+const STATUS_KEY: Record<string, TranslationKey> = {
+  open: 'admin.status.open', in_progress: 'admin.status.in_progress',
+  waiting_user: 'admin.status.waiting_user', resolved: 'admin.status.resolved',
+  closed: 'admin.status.closed',
+};
+
+const PRIORITIES = ['low', 'medium', 'high', 'urgent'] as const;
+const PRIORITY_KEY: Record<string, TranslationKey> = {
+  low: 'tickets.priority.low', medium: 'tickets.priority.medium',
+  high: 'tickets.priority.high', urgent: 'tickets.priority.urgent',
 };
 
 const PRIORITY_STYLE: Record<string, string> = {
@@ -39,13 +48,14 @@ const PRIORITY_STYLE: Record<string, string> = {
 };
 
 const CATEGORIES = ['technical', 'payment', 'academic', 'certificate', 'administrative'] as const;
-const CAT_LABEL:  Record<string, string> = {
-  technical: 'Técnico', payment: 'Pagos', academic: 'Académico',
-  certificate: 'Certificado', administrative: 'Administrativo',
+const CAT_KEY: Record<string, TranslationKey> = {
+  technical: 'tickets.cat.technical', payment: 'tickets.cat.payment', academic: 'tickets.cat.academic',
+  certificate: 'tickets.cat.certificate', administrative: 'tickets.cat.administrative',
 };
 
 // ── Create ticket modal ───────────────────────────────────────────────────────
 function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
+  const { t } = useLang();
   const [form, setForm]     = useState({ category: 'technical', subject: '', description: '', priority: 'medium' });
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState('');
@@ -63,7 +73,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
       if (!res.ok) { const d = await res.json(); throw new Error(d.message ?? 'Error'); }
       onCreated();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error al crear ticket');
+      setError(err instanceof Error ? err.message : t('tickets.create_err'));
     } finally {
       setLoading(false);
     }
@@ -76,55 +86,56 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
         onClick={e => e.stopPropagation()}
         className="card w-full max-w-lg space-y-4 p-6"
       >
-        <h2 className="text-lg font-semibold">Nuevo ticket de soporte</h2>
+        <h2 className="text-lg font-semibold">{t('tickets.modal_title')}</h2>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[var(--muted)]">Categoría</label>
+            <label htmlFor="ticket-category" className="mb-1 block text-xs font-medium text-[var(--muted)]">{t('tickets.category')}</label>
             <select
+              id="ticket-category"
               value={form.category}
               onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
               className="input"
             >
-              {CATEGORIES.map(c => <option key={c} value={c}>{CAT_LABEL[c]}</option>)}
+              {CATEGORIES.map(c => <option key={c} value={c}>{t(CAT_KEY[c])}</option>)}
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-[var(--muted)]">Prioridad</label>
+            <label htmlFor="ticket-priority" className="mb-1 block text-xs font-medium text-[var(--muted)]">{t('tickets.priority')}</label>
             <select
+              id="ticket-priority"
               value={form.priority}
               onChange={e => setForm(f => ({ ...f, priority: e.target.value }))}
               className="input"
             >
-              <option value="low">Baja</option>
-              <option value="medium">Media</option>
-              <option value="high">Alta</option>
-              <option value="urgent">Urgente</option>
+              {PRIORITIES.map(p => <option key={p} value={p}>{t(PRIORITY_KEY[p])}</option>)}
             </select>
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-[var(--muted)]">Asunto</label>
+          <label htmlFor="ticket-subject" className="mb-1 block text-xs font-medium text-[var(--muted)]">{t('tickets.subject')}</label>
           <input
+            id="ticket-subject"
             required
             minLength={5}
             value={form.subject}
             onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
-            placeholder="Describe brevemente el problema…"
+            placeholder={t('tickets.subject_ph')}
             className="input"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-[var(--muted)]">Descripción detallada</label>
+          <label htmlFor="ticket-description" className="mb-1 block text-xs font-medium text-[var(--muted)]">{t('tickets.description')}</label>
           <textarea
+            id="ticket-description"
             required
             minLength={10}
             rows={4}
             value={form.description}
             onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-            placeholder="Explica el problema con todos los detalles posibles…"
+            placeholder={t('tickets.description_ph')}
             className="input resize-none"
           />
         </div>
@@ -136,10 +147,10 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
         )}
 
         <div className="flex justify-end gap-3 pt-1">
-          <button type="button" onClick={onClose} className="btn-ghost border border-[var(--border)]">Cancelar</button>
+          <button type="button" onClick={onClose} className="btn-ghost border border-[var(--border)]">{t('common.cancel')}</button>
           <button type="submit" disabled={loading} className="btn-primary">
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-            {loading ? 'Enviando…' : 'Crear ticket'}
+            {loading ? t('tickets.sending') : t('tickets.create')}
           </button>
         </div>
       </form>
@@ -149,6 +160,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
 
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function TicketsPage() {
+  const { t, lang } = useLang();
   const [tickets, setTickets]   = useState<Ticket[]>([]);
   const [total,   setTotal]     = useState(0);
   const [page,    setPage]      = useState(1);
@@ -182,11 +194,11 @@ export default function TicketsPage() {
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Soporte</h1>
-          <p className="mt-1 text-sm text-[var(--muted)]">{total} tickets en total</p>
+          <h1 className="text-2xl font-bold">{t('tickets.title')}</h1>
+          <p className="mt-1 text-sm text-[var(--muted)]">{t('tickets.count', { n: total })}</p>
         </div>
         <button onClick={() => setModal(true)} className="btn-primary gap-2">
-          <Plus className="h-4 w-4" /> Nuevo ticket
+          <Plus className="h-4 w-4" /> {t('tickets.new')}
         </button>
       </div>
 
@@ -204,31 +216,31 @@ export default function TicketsPage() {
       ) : tickets.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-20 text-center text-[var(--muted)]">
           <TicketCheck className="h-10 w-10 opacity-30" />
-          <p className="font-medium">No tienes tickets de soporte</p>
-          <p className="text-sm">Crea uno si tienes algún problema</p>
+          <p className="font-medium">{t('tickets.empty')}</p>
+          <p className="text-sm">{t('tickets.empty_hint')}</p>
           <button onClick={() => setModal(true)} className="btn-primary mt-2">
-            <Plus className="h-4 w-4" /> Crear ticket
+            <Plus className="h-4 w-4" /> {t('tickets.create')}
           </button>
         </div>
       ) : (
         <div className="card divide-y divide-[var(--border)] overflow-hidden">
-          {tickets.map(t => (
+          {tickets.map(tk => (
             <Link
-              key={t.id}
-              href={`/tickets/${t.id}`}
+              key={tk.id}
+              href={`/tickets/${tk.id}`}
               className="flex items-center gap-4 px-5 py-4 hover:bg-gray-50 dark:hover:bg-slate-700/40 transition-colors"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={clsx('rounded-full px-2 py-0.5 text-xs font-medium', STATUS_STYLE[t.status])}>
-                    {STATUS_LABEL[t.status] ?? t.status}
+                  <span className={clsx('rounded-full px-2 py-0.5 text-xs font-medium', STATUS_STYLE[tk.status])}>
+                    {STATUS_KEY[tk.status] ? t(STATUS_KEY[tk.status]) : tk.status}
                   </span>
-                  <span className="text-xs text-[var(--muted)]">{CAT_LABEL[t.category] ?? t.category}</span>
-                  <span className={clsx('text-xs', PRIORITY_STYLE[t.priority])}>● {t.priority}</span>
+                  <span className="text-xs text-[var(--muted)]">{CAT_KEY[tk.category] ? t(CAT_KEY[tk.category]) : tk.category}</span>
+                  <span className={clsx('text-xs', PRIORITY_STYLE[tk.priority])}>● {PRIORITY_KEY[tk.priority] ? t(PRIORITY_KEY[tk.priority]) : tk.priority}</span>
                 </div>
-                <p className="mt-1 truncate text-sm font-medium">{t.subject}</p>
+                <p className="mt-1 truncate text-sm font-medium">{tk.subject}</p>
                 <p className="mt-0.5 text-xs text-[var(--muted)]">
-                  Actualizado {new Date(t.updated_at).toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' })}
+                  {t('tickets.updated', { date: new Date(tk.updated_at).toLocaleDateString(lang, { day: '2-digit', month: 'short', year: 'numeric' }) })}
                 </p>
               </div>
               <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
@@ -241,12 +253,12 @@ export default function TicketsPage() {
         <div className="flex justify-center gap-2">
           <button disabled={page === 1} onClick={() => setPage(p => p - 1)}
             className="btn-ghost border border-[var(--border)] px-3 py-1.5 text-sm disabled:opacity-40">
-            Anterior
+            {t('common.prev')}
           </button>
           <span className="flex items-center px-3 text-sm text-[var(--muted)]">{page} / {totalPages}</span>
           <button disabled={page === totalPages} onClick={() => setPage(p => p + 1)}
             className="btn-ghost border border-[var(--border)] px-3 py-1.5 text-sm disabled:opacity-40">
-            Siguiente
+            {t('common.next')}
           </button>
         </div>
       )}

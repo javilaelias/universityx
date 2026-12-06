@@ -5,10 +5,13 @@ import Link from 'next/link';
 import { BookOpen, GraduationCap, Search, Users } from 'lucide-react';
 import clsx from 'clsx';
 import type { CourseCard } from '@/lib/api';
+import type { TranslationKey } from '@/lib/i18n';
+import { useLang } from '@/contexts/app-context';
 
 const LEVELS = ['', 'beginner', 'intermediate', 'advanced'];
-const LEVEL_LABELS: Record<string, string> = {
-  '': 'Todos', beginner: 'Básico', intermediate: 'Intermedio', advanced: 'Avanzado',
+const LEVEL_KEYS: Record<string, TranslationKey> = {
+  '': 'catalog.level.all', beginner: 'catalog.level.beginner',
+  intermediate: 'catalog.level.intermediate', advanced: 'catalog.level.advanced',
 };
 const LEVEL_COLORS: Record<string, string> = {
   beginner:     'bg-green-100 text-green-700',
@@ -17,6 +20,7 @@ const LEVEL_COLORS: Record<string, string> = {
 };
 
 export default function CoursesPage() {
+  const { t } = useLang();
   const [courses, setCourses]   = useState<CourseCard[]>([]);
   const [total,   setTotal]     = useState(0);
   const [loading, setLoading]   = useState(true);
@@ -47,8 +51,8 @@ export default function CoursesPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold">Catálogo de Cursos</h1>
-        <p className="mt-1 text-sm text-[var(--muted)]">{total} cursos disponibles</p>
+        <h1 className="text-2xl font-bold">{t('catalog.title')}</h1>
+        <p className="mt-1 text-sm text-[var(--muted)]">{t('catalog.count', { n: total })}</p>
       </div>
 
       {/* Filters */}
@@ -59,7 +63,8 @@ export default function CoursesPage() {
             type="search"
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(1); }}
-            placeholder="Buscar cursos…"
+            placeholder={t('catalog.search_ph')}
+            aria-label={t('catalog.search_ph')}
             className="input pl-9"
           />
         </form>
@@ -76,7 +81,7 @@ export default function CoursesPage() {
                   : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] hover:bg-gray-50',
               )}
             >
-              {LEVEL_LABELS[l]}
+              {t(LEVEL_KEYS[l])}
             </button>
           ))}
         </div>
@@ -96,8 +101,8 @@ export default function CoursesPage() {
       ) : courses.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-20 text-center text-[var(--muted)]">
           <BookOpen className="h-10 w-10 opacity-30" />
-          <p className="font-medium">No se encontraron cursos</p>
-          <p className="text-sm">Intenta con otro término de búsqueda</p>
+          <p className="font-medium">{t('catalog.empty')}</p>
+          <p className="text-sm">{t('catalog.empty_hint')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -119,7 +124,7 @@ export default function CoursesPage() {
               <div className="flex flex-1 flex-col gap-2 p-4">
                 {/* Level badge */}
                 <span className={clsx('w-fit rounded-full px-2 py-0.5 text-xs font-medium', LEVEL_COLORS[course.level] ?? 'bg-gray-100 text-gray-600')}>
-                  {LEVEL_LABELS[course.level] ?? course.level}
+                  {LEVEL_KEYS[course.level] ? t(LEVEL_KEYS[course.level]) : course.level}
                 </span>
 
                 <h3 className="font-semibold leading-snug group-hover:text-brand-600 transition-colors">
@@ -148,7 +153,7 @@ export default function CoursesPage() {
             onClick={() => setPage(p => p - 1)}
             className="btn-ghost border border-[var(--border)] px-3 py-1.5 text-sm disabled:opacity-40"
           >
-            Anterior
+            {t('common.prev')}
           </button>
           <span className="flex items-center px-3 text-sm text-[var(--muted)]">
             {page} / {totalPages}
@@ -158,7 +163,7 @@ export default function CoursesPage() {
             onClick={() => setPage(p => p + 1)}
             className="btn-ghost border border-[var(--border)] px-3 py-1.5 text-sm disabled:opacity-40"
           >
-            Siguiente
+            {t('common.next')}
           </button>
         </div>
       )}

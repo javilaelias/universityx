@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import clsx from 'clsx';
 import type { QuizResponse, QuizResultResponse } from '@/lib/api';
+import { useLang } from '@/contexts/app-context';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -18,6 +19,7 @@ type Phase = 'loading' | 'answering' | 'confirming' | 'submitting' | 'results' |
 export default function QuizPage() {
   const { id: courseId, quizId } = useParams<{ id: string; quizId: string }>();
   const router = useRouter();
+  const { t } = useLang();
 
   const [phase,   setPhase]   = useState<Phase>('loading');
   const [quiz,    setQuiz]    = useState<QuizResponse | null>(null);
@@ -49,7 +51,7 @@ export default function QuizPage() {
       // Start timer
       timerRef.current = setInterval(() => setElapsed(s => s + 1), 1000);
     } catch (e) {
-      setErrMsg(e instanceof Error ? e.message : 'No se pudo cargar el cuestionario.');
+      setErrMsg(e instanceof Error ? e.message : t('quiz.load_err'));
       setPhase('error');
     }
   }
@@ -79,7 +81,7 @@ export default function QuizPage() {
       setResult(data);
       setPhase('results');
     } catch (e) {
-      setErrMsg(e instanceof Error ? e.message : 'Error al enviar el cuestionario.');
+      setErrMsg(e instanceof Error ? e.message : t('quiz.submit_err'));
       setPhase('error');
     }
   }
@@ -105,7 +107,7 @@ export default function QuizPage() {
   if (phase === 'loading') return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-[var(--muted)]">
       <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-500 border-t-transparent" />
-      <p>Cargando cuestionario…</p>
+      <p>{t('quiz.loading')}</p>
     </div>
   );
 
@@ -114,13 +116,13 @@ export default function QuizPage() {
   if (phase === 'error') return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
       <AlertCircle className="h-12 w-12 text-red-400" />
-      <p className="text-lg font-semibold">Algo salió mal</p>
+      <p className="text-lg font-semibold">{t('quiz.error_title')}</p>
       <p className="text-sm text-[var(--muted)]">{errMsg}</p>
       <div className="flex gap-3">
         <button onClick={() => router.push(`/courses/${courseId}`)} className="btn-ghost border border-[var(--border)]">
-          Volver al curso
+          {t('quiz.back_course')}
         </button>
-        <button onClick={loadQuiz} className="btn-primary">Reintentar</button>
+        <button onClick={loadQuiz} className="btn-primary">{t('common.retry')}</button>
       </div>
     </div>
   );
@@ -143,32 +145,32 @@ export default function QuizPage() {
           <div>
             <p className="text-5xl font-black">{result.score}<span className="text-2xl font-normal text-[var(--muted)]">%</span></p>
             <p className={clsx('mt-1 text-lg font-semibold', passed ? 'text-green-600' : 'text-red-500')}>
-              {passed ? '¡Aprobado!' : 'No aprobado'}
+              {passed ? t('quiz.passed') : t('quiz.failed')}
             </p>
           </div>
           <div className="flex gap-8 text-sm text-[var(--muted)]">
             <div className="text-center">
               <p className="text-xl font-bold text-[var(--text)]">{result.correct}</p>
-              <p>Correctas</p>
+              <p>{t('quiz.correct')}</p>
             </div>
             <div className="text-center">
               <p className="text-xl font-bold text-[var(--text)]">{result.total - result.correct}</p>
-              <p>Incorrectas</p>
+              <p>{t('quiz.incorrect')}</p>
             </div>
             <div className="text-center">
               <p className="text-xl font-bold text-[var(--text)]">{result.total}</p>
-              <p>Total</p>
+              <p>{t('quiz.total')}</p>
             </div>
           </div>
           <p className="text-xs text-[var(--muted)]">
-            Puntaje mínimo para aprobar: {passingScore}% · Intento {attempt}/{maxAttempts}
+            {t('quiz.result_meta', { score: passingScore, attempt, max: maxAttempts })}
           </p>
         </div>
 
         {/* Actions */}
         <div className="flex flex-col gap-3">
           <button onClick={() => router.push(`/courses/${courseId}`)} className="btn-ghost border border-[var(--border)] w-full">
-            <ArrowLeft className="h-4 w-4" /> Volver al curso
+            <ArrowLeft className="h-4 w-4" /> {t('quiz.back_course')}
           </button>
           {canRetry && (
             <button
@@ -176,12 +178,12 @@ export default function QuizPage() {
               className="btn-primary w-full"
             >
               <RotateCcw className="h-4 w-4" />
-              Intentar de nuevo ({maxAttempts - attempt} {maxAttempts - attempt === 1 ? 'intento' : 'intentos'} restantes)
+              {t(maxAttempts - attempt === 1 ? 'quiz.retry_one' : 'quiz.retry_many', { n: maxAttempts - attempt })}
             </button>
           )}
           {passed && (
             <button onClick={() => router.push('/dashboard')} className="btn-primary w-full">
-              <CheckCircle2 className="h-4 w-4" /> Ir al dashboard
+              <CheckCircle2 className="h-4 w-4" /> {t('quiz.go_dashboard')}
             </button>
           )}
         </div>
@@ -196,21 +198,21 @@ export default function QuizPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="card w-full max-w-sm space-y-5 p-6">
-          <h2 className="text-lg font-semibold">¿Enviar cuestionario?</h2>
+          <h2 className="text-lg font-semibold">{t('quiz.confirm_title')}</h2>
           {unanswered > 0 ? (
             <div className="flex gap-2 rounded-lg bg-yellow-50 p-3 text-sm text-yellow-700 dark:bg-yellow-900/20 dark:text-yellow-400">
               <AlertCircle className="h-5 w-5 shrink-0" />
-              <p>Tienes <strong>{unanswered}</strong> {unanswered === 1 ? 'pregunta sin responder' : 'preguntas sin responder'}. Las preguntas vacías se contarán como incorrectas.</p>
+              <p>{t(unanswered === 1 ? 'quiz.unanswered_one' : 'quiz.unanswered_many', { n: unanswered })}</p>
             </div>
           ) : (
-            <p className="text-sm text-[var(--muted)]">Respondiste todas las preguntas. Una vez enviado no podrás modificar tus respuestas.</p>
+            <p className="text-sm text-[var(--muted)]">{t('quiz.all_answered')}</p>
           )}
           <div className="flex gap-3">
             <button onClick={() => setPhase('answering')} className="btn-ghost flex-1 border border-[var(--border)]">
-              Revisar
+              {t('quiz.review')}
             </button>
             <button onClick={submitQuiz} className="btn-primary flex-1">
-              Enviar
+              {t('quiz.send')}
             </button>
           </div>
         </div>
@@ -223,7 +225,7 @@ export default function QuizPage() {
   if (phase === 'submitting') return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-[var(--muted)]">
       <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-500 border-t-transparent" />
-      <p>Calificando…</p>
+      <p>{t('quiz.grading')}</p>
     </div>
   );
 
@@ -236,7 +238,7 @@ export default function QuizPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <button onClick={() => router.push(`/courses/${courseId}`)} className="btn-ghost gap-1.5 text-sm">
-          <ArrowLeft className="h-4 w-4" /> Salir
+          <ArrowLeft className="h-4 w-4" /> {t('quiz.exit')}
         </button>
         <div className="flex items-center gap-1.5 text-sm text-[var(--muted)]">
           <Clock className="h-4 w-4" />
@@ -248,15 +250,15 @@ export default function QuizPage() {
       <div>
         <h1 className="text-xl font-bold">{quiz?.quiz.title}</h1>
         <p className="mt-0.5 text-sm text-[var(--muted)]">
-          Puntaje mínimo: {passingScore}% · Intento {attempt}/{maxAttempts}
+          {t('quiz.header_meta', { score: passingScore, attempt, max: maxAttempts })}
         </p>
       </div>
 
       {/* Progress bar */}
       <div>
         <div className="mb-1.5 flex justify-between text-xs text-[var(--muted)]">
-          <span>Pregunta {current + 1} de {totalQ}</span>
-          <span>{answeredCount}/{totalQ} respondidas</span>
+          <span>{t('quiz.question_of', { n: current + 1, total: totalQ })}</span>
+          <span>{t('quiz.answered', { n: answeredCount, total: totalQ })}</span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-slate-700">
           <div
@@ -312,7 +314,8 @@ export default function QuizPage() {
           <button
             key={qq.id}
             onClick={() => setCurrent(i)}
-            title={`Pregunta ${i + 1}`}
+            title={t('quiz.question_n', { n: i + 1 })}
+            aria-label={t('quiz.question_n', { n: i + 1 })}
             className={clsx(
               'h-8 w-8 rounded-full text-xs font-semibold transition-colors',
               i === current
@@ -334,12 +337,12 @@ export default function QuizPage() {
           onClick={() => setCurrent(c => c - 1)}
           className="btn-ghost border border-[var(--border)] disabled:opacity-40"
         >
-          <ArrowLeft className="h-4 w-4" /> Anterior
+          <ArrowLeft className="h-4 w-4" /> {t('common.prev')}
         </button>
 
         {current < totalQ - 1 ? (
           <button onClick={() => setCurrent(c => c + 1)} className="btn-primary">
-            Siguiente <ArrowRight className="h-4 w-4" />
+            {t('common.next')} <ArrowRight className="h-4 w-4" />
           </button>
         ) : (
           <button
@@ -350,7 +353,7 @@ export default function QuizPage() {
             )}
           >
             <CheckCircle2 className="h-4 w-4" />
-            {allAnswered ? 'Finalizar' : `Finalizar (${answeredCount}/${totalQ})`}
+            {allAnswered ? t('quiz.finish') : t('quiz.finish_partial', { n: answeredCount, total: totalQ })}
           </button>
         )}
       </div>

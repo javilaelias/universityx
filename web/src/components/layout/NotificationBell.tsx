@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, Check } from 'lucide-react';
 import clsx from 'clsx';
+import { useLang } from '@/contexts/app-context';
 
 interface Notification {
   id:         string;
@@ -14,6 +15,7 @@ interface Notification {
 }
 
 export default function NotificationBell() {
+  const { t, lang } = useLang();
   const [count,  setCount]  = useState(0);
   const [open,   setOpen]   = useState(false);
   const [items,  setItems]  = useState<Notification[]>([]);
@@ -69,7 +71,7 @@ export default function NotificationBell() {
       <button
         onClick={handleOpen}
         className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
-        aria-label="Notificaciones"
+        aria-label={t('dash.notifications')}
       >
         <Bell className="h-5 w-5" />
         {count > 0 && (
@@ -82,13 +84,13 @@ export default function NotificationBell() {
       {open && (
         <div className="absolute right-0 top-11 z-50 w-80 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xl">
           <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-            <span className="text-sm font-semibold">Notificaciones</span>
+            <span className="text-sm font-semibold">{t('dash.notifications')}</span>
             {count > 0 && (
               <button
                 onClick={markAllRead}
                 className="flex items-center gap-1 text-xs text-brand-600 hover:underline"
               >
-                <Check className="h-3 w-3" /> Marcar todas
+                <Check className="h-3 w-3" /> {t('bell.mark_all')}
               </button>
             )}
           </div>
@@ -99,7 +101,7 @@ export default function NotificationBell() {
                 <div className="h-5 w-5 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
               </div>
             ) : items.length === 0 ? (
-              <p className="py-8 text-center text-sm text-[var(--muted)]">Sin notificaciones</p>
+              <p className="py-8 text-center text-sm text-[var(--muted)]">{t('bell.empty')}</p>
             ) : (
               items.map(n => (
                 <div
@@ -115,7 +117,7 @@ export default function NotificationBell() {
                       <p className="text-sm font-medium leading-snug">{n.title}</p>
                       {n.body && <p className="mt-0.5 text-xs text-[var(--muted)]">{n.body}</p>}
                       <p className="mt-1 text-[10px] text-[var(--muted)]">
-                        {new Date(n.created_at).toLocaleDateString('es', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                        {new Date(n.created_at).toLocaleDateString(lang, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                       </p>
                     </div>
                   </div>

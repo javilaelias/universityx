@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import type { Lang, TranslationKey } from '@/lib/i18n';
+import type { Lang, TranslationKey, TranslationVars } from '@/lib/i18n';
 import { translate } from '@/lib/i18n';
 
 // ── Theme ─────────────────────────────────────────────────────────────────────
@@ -20,7 +20,7 @@ const ThemeContext = createContext<ThemeCtx>({ theme: 'light', toggle: () => {} 
 interface LangCtx {
   lang: Lang;
   toggle: () => void;
-  t: (key: TranslationKey) => string;
+  t: (key: TranslationKey, vars?: TranslationVars) => string;
 }
 
 const LangContext = createContext<LangCtx>({
@@ -63,7 +63,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const t = useCallback(
-    (key: TranslationKey) => translate(lang, key),
+    (key: TranslationKey, vars?: TranslationVars) => translate(lang, key, vars),
     [lang],
   );
 
