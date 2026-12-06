@@ -92,7 +92,7 @@ Reglas para todos los ítems:
       tsc web=0 e2e=0; i18n-dict 1 passed
       next dev :3399 → E2E login/verify/navegador-en: passed; recorrido EN 7 públicas sin ES
       páginas con sesión: solo estática, en vivo en UX10
-- [ ] UX5: tema por sistema y movimiento — default `prefers-color-scheme`, toggle que prevalece, transiciones sobrias y `prefers-reduced-motion`. Riesgo: mecánico.
+- [x] UX5: tema por sistema y movimiento — default `prefers-color-scheme`, toggle que prevalece, transiciones sobrias y `prefers-reduced-motion`. Riesgo: mecánico. - cerrado 2026-12-06: UX5 tema por sistema (script anti-parpadeo + escucha de cambios), toggle `ux-theme` prevalece; transiciones 150–250 ms, feedback en marcar visto y modal; regla global reduce-motion; E2E tema-movimiento. Commit 10e821f.
       `web/src/components/ThemeScript.tsx` y `web/src/contexts/app-context.tsx`: sin preferencia guardada siguen
       al sistema (también el script anti-parpadeo, y escuchando cambios del sistema); el toggle guarda en
       `ux-theme` y prevalece. Skill `emil-design-eng`: transiciones < 300 ms (modal o drawer ≤ 500), feedback al
@@ -100,6 +100,9 @@ Reglas para todos los ítems:
       Aceptación: sin preferencia, el tema sigue al sistema (E2E con `colorScheme` dark y light); con toggle,
       prevalece tras recargar y sin parpadeo; lista corta de transiciones con su duración en el cierre; con
       reduce-motion emulado, sin desplazamiento ni escala.
+      QA: juvinqa APROBADO
+      E2E_BASE_URL=http://localhost:3399 npx playwright test tema-movimiento i18n-tema -g "sistema|toggle|reduce|pública|verify|inglés" → 7 passed
+      npx tsc --noEmit (web, e2e) → 0
 - [ ] UX8: tests mínimos de helpdesk y sync — Vitest con script `test`, rutas principales y auth; CI los corre. Riesgo: mecánico — patrón de lms y auth.
       BD mockeada como en `services/lms-service` y `services/auth-service`. La matriz `unit-tests` de
       `.github/workflows/ci.yml` pasa a los 7 servicios Node (hoy corre 4 y deja fuera a notification, que ya
