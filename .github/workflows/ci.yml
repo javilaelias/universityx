@@ -103,7 +103,7 @@ jobs:
       - name: mypy type check
         run: python -m mypy app/ --ignore-missing-imports
 
-  # ── Unit tests (auth · lms · credentials) ─────────────────────────────────────
+  # ── Unit tests (los 7 servicios Node) ─────────────────────────────────────────
   unit-tests:
     name: ${{ matrix.service }} — unit tests
     runs-on: ubuntu-latest
@@ -113,6 +113,9 @@ jobs:
         service:
           - auth-service
           - lms-service
+          - notification-service
+          - helpdesk-service
+          - sync-service
           - credentials-service
           - media-service
     defaults:
