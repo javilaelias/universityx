@@ -124,7 +124,7 @@ test('páginas del alumno (catálogo, perfil, soporte, ticket, campana) en ES/EN
   await expect(page.getByRole('heading', { name: 'New support ticket' })).toBeVisible();
   await page.getByLabel('Subject').fill('Prueba UX3 i18n');
   await page.getByLabel('Detailed description').fill('Descripción de prueba para el ticket de i18n.');
-  await page.getByRole('button', { name: 'Create ticket' }).click();
+  await page.locator('form').getByRole('button', { name: 'Create ticket' }).click();
   await page.getByRole('link', { name: /Prueba UX3 i18n/ }).click();
   await expect(page.getByRole('button', { name: 'Back to support' })).toBeVisible();
   await expect(page.getByText('No replies yet. Our team will answer soon.')).toBeVisible();

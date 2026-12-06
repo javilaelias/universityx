@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // La pila tiene que estar arriba (docker compose up -d web). Ver README § E2E.
 export default defineConfig({
   testDir: './tests',
+  globalSetup: './global-setup.ts',
   timeout: 90_000,
   expect: { timeout: 15_000 },
   workers: 1,

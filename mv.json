@@ -8,6 +8,6 @@
     "despliegue":  "local",
     "maquina_duena":  "DESKTOP-BH05CUG",
     "replicar":  false,
-    "en_desarrollo":  true,
+    "en_desarrollo":  false,
     "actualizado":  "2026-10-26T15:57:32.6573096Z"
 }

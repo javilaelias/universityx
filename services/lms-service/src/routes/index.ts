@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { requireAuth, requireRole } from '../middleware/auth.middleware';
+import { requireAuth, requireRole, optionalAuth } from '../middleware/auth.middleware';
 import { validate } from '../middleware/validate.middleware';
 
 import * as courseCtrl     from '../controllers/course.controller';
@@ -23,7 +23,7 @@ router.get('/dashboard', requireAuth, dashboardCtrl.getDashboard);
 
 // ── Cursos (público: listado y detalle; privado: create/update) ───────────────
 router.get('/courses',     courseCtrl.listCourses);
-router.get('/courses/:id', courseCtrl.getCourse);           // JWT opcional
+router.get('/courses/:id', optionalAuth, courseCtrl.getCourse); // JWT opcional
 
 router.post('/courses',
   requireAuth,

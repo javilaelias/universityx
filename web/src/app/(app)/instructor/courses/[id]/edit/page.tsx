@@ -748,7 +748,7 @@ function EditCourseContent() {
   useEffect(() => {
     fetch(`/api/courses/${courseId}`)
       .then(r => r.json())
-      .then(data => { setCourse(data); setLoading(false); })
+      .then(data => { setCourse(data?.course ?? null); setLoading(false); }) // el BFF responde { course } (lib/lms-shape)
       .catch(() => setLoading(false));
   }, [courseId]);
 
