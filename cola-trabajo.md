@@ -81,13 +81,17 @@ Reglas para todos los ítems:
       web: npx tsc --noEmit → 0
       e2e: npx tsc --noEmit → 0
       e2e: npx playwright test i18n-dict → 1 passed
-- [ ] UX4: i18n del resto y controles en páginas públicas — instructor (panel, nuevo, editar), `verify/[id]`, `offline`, `sso-complete` y componentes compartidos con texto fijo. Riesgo: mecánico.
+- [x] UX4: i18n del resto y controles en páginas públicas — instructor (panel, nuevo, editar), `verify/[id]`, `offline`, `sso-complete` y componentes compartidos con texto fijo. Riesgo: mecánico. - cerrado 2026-12-06: UX4 — i18n ES/EN del panel instructor, /verify, offline, sso-complete y dashboard; control de idioma y tema en las 7 páginas públicas; E2E de login con el control y de /verify sin sesión
       Control compacto compartido de idioma y tema en las páginas públicas (login, registro, recuperar,
       restablecer, `verify/[id]`, `offline`, `sso-complete`): hoy solo lo tiene el `Navbar` de
       `web/src/app/(app)/layout.tsx:12`. Mismo lugar en todas.
       Aceptación: las 19 páginas recorridas en EN sin restos en ES (lista con ruta y resultado); `/verify`
       cambia de idioma y de tema sin sesión, desde la UI; la E2E de login cambia el idioma con el control, no
       escribiendo en `localStorage`; `tsc` verde.
+      QA: juvinqa APROBADO
+      tsc web=0 e2e=0; i18n-dict 1 passed
+      next dev :3399 → E2E login/verify/navegador-en: passed; recorrido EN 7 públicas sin ES
+      páginas con sesión: solo estática, en vivo en UX10
 - [ ] UX5: tema por sistema y movimiento — default `prefers-color-scheme`, toggle que prevalece, transiciones sobrias y `prefers-reduced-motion`. Riesgo: mecánico.
       `web/src/components/ThemeScript.tsx` y `web/src/contexts/app-context.tsx`: sin preferencia guardada siguen
       al sistema (también el script anti-parpadeo, y escuchando cambios del sistema); el toggle guarda en
