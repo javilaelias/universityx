@@ -131,7 +131,7 @@ Reglas para todos los ítems:
       QA: juvinqa APROBADO
       vitest: notification 40/40, auth 65/65, helpdesk 14/14, credentials 22/22, media 14/14, sync 12/12; tsc --noEmit 0 en los seis
       docker compose -f docker-compose.yml -f docker-compose.staging.yml config: rc=1 "falta INTERNAL_SERVICE_TOKEN"; con token rc=0
-- [ ] UX7: credenciales sin duplicados — migración `011` y emisión con `ON CONFLICT`. Riesgo: seguridad — emisión de credenciales verificables y cambio de esquema.
+- [x] UX7: credenciales sin duplicados — migración `011` y emisión con `ON CONFLICT`. Riesgo: seguridad — emisión de credenciales verificables y cambio de esquema. - cerrado 2026-12-06: UX7 — migración 011 (un badge por curso, credencial más antigua conservada, índice único parcial) y emisión con ON CONFLICT y 409; aplicada a la BD de trabajo con respaldo.
       Causa real: `user_badges` ya tiene `UNIQUE(user_id, badge_id)`; lo que falta es UNIQUE por curso en
       `badges`, y el `ON CONFLICT DO NOTHING` de `credential.controller.ts:47` nunca choca.
       `infra/migrations/011-…sql`, idempotente, en este orden: 1) por curso, el `badges` más antiguo es el
@@ -148,6 +148,10 @@ Reglas para todos los ítems:
       Aceptación: test de dos reclamos simultáneos → una sola credencial, contra un Postgres real descartable
       (no mockeado); 011 aplicada dos veces sin error sobre una BD con duplicados de prueba; 011 aplicada a la
       BD de trabajo con el respaldo citado; `/code-review high` + `/security-review`.
+      QA: juvinqa APROBADO
+      vitest credentials: 23 passed; pg real (UX_TEST_PG_URL): 2 passed — 4 reclamos → [201,409,409,409], 1 credencial
+      011 x2 en BD de trabajo: rc=0; antes 6 badges (5 dup), 0 credenciales dup; después 1 badge, 6 credenciales
+      respaldo: backups/ux-pg-2026-12-06_021813.dump (73303 B)
 - [ ] UX9: compose aislable y CERO real — sin `container_name`, URLs por nombre de servicio, volúmenes, red y puertos parametrizados. Riesgo: novedoso — topología de despliegue y datos de la BD de trabajo.
       URLs internas por nombre de servicio (`postgres`, `auth-service`…) en `docker-compose.yml`, staging,
       `infra/pgadmin-servers.json`, `e2e/ci-env.sh`, `docs/06-despliegue.md`, `run.bat` y `CERO.*`. Volúmenes y
