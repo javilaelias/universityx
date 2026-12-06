@@ -52,3 +52,7 @@
 
 - Presentación de portafolio mvp: omitida (2026-10-21) — el usuario la pidió para el cierre de v1.0.
 - Presentación de portafolio v1_0: https://claude.ai/artifact/9rHUcXXpFgRrdVaCnz8n6j (2026-10-22)
+
+## Cierres de rollout
+
+- 2026-12-06 cierre del lote: CIERRE PENDIENTE: posible secreto en commits sin push (services/helpdesk-service/src/__tests__/tickets.test.ts)
