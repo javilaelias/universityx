@@ -44,7 +44,7 @@ async function issueOne(userId: string, courseId: string): Promise<IssueResult> 
   const { rows: [badge] } = await pool.query(
     `INSERT INTO badges (name, description, course_id, source, criteria)
      VALUES ($1, $2, $3, 'internal', $4)
-     ON CONFLICT DO NOTHING
+     ON CONFLICT (course_id) WHERE course_id IS NOT NULL DO NOTHING
      RETURNING id`,
     [
       enrollment.title,
@@ -56,7 +56,8 @@ async function issueOne(userId: string, courseId: string): Promise<IssueResult> 
 
   const badgeId = badge?.id ?? (await pool.query(
     `SELECT id FROM badges WHERE course_id = $1`, [courseId]
-  )).rows[0].id;
+  )).rows[0]?.id;
+  if (!badgeId) return { status: 409, body: { message: 'Credencial ya emitida' } };
 
   // Build the Open Badge 3.0 credential
   const credential = buildOpenBadge({
@@ -67,13 +68,16 @@ async function issueOne(userId: string, courseId: string): Promise<IssueResult> 
     courseDesc: enrollment.description,
   });
 
-  // Persist in user_badges
+  // Persist in user_badges. UNIQUE(user_id, badge_id) + el índice único de badges(course_id)
+  // (migración 011) hacen que un reclamo simultáneo no inserte: ese pierde con 409.
   const { rows: [userBadge] } = await pool.query(
     `INSERT INTO user_badges (user_id, badge_id, is_public)
      VALUES ($1, $2, true)
+     ON CONFLICT (user_id, badge_id) DO NOTHING
      RETURNING id, issued_at`,
     [userId, badgeId],
   );
+  if (!userBadge) return { status: 409, body: { message: 'Credencial ya emitida' } };
 
   // Mark enrollment as certificate issued
   await pool.query(

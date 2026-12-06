@@ -184,3 +184,16 @@ porque está ignorado.
 **Inducción automática (010).** Aplicar `infra/migrations/010-induction-courses.sql` como arriba (agrega
 `courses.induction_since`). Luego, en `/admin` → Cursos, "Marcar inducción" en el curso de personal nuevo
 (debe estar publicado). Solo los usuarios creados después de marcarlo se matriculan solos; los existentes no.
+
+**Credenciales sin duplicados (011).** Aplicarla **antes** de actualizar credentials-service: la emisión nueva usa
+el índice que crea y, sin él, todo reclamo responde 500. Respaldar primero (`scripts/backup.sh`; comprobar que el `.dump` existe y
+no está vacío) y luego aplicar:
+
+```bash
+dcs exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'   < infra/migrations/011-badges-unique-course.sql
+```
+
+Deja un `badges` por curso (el más antiguo) y una credencial por usuario y curso (la más antigua), y crea el índice
+único `uq_badges_course_id` que usa la emisión. **Aviso:** los ids de las credenciales duplicadas que se borran dejan
+de resolver en `/verify` (404); quien haya compartido ese enlace debe usar el de la credencial conservada. Es
+idempotente: aplicarla otra vez no cambia nada.

@@ -162,6 +162,22 @@ describe('POST /credentials', () => {
     expect(mockPoolQuery.mock.calls[0][1]).toEqual([USER, COURSE]);
   });
 
+  it('returns 409 when a concurrent claim already inserted the credential (ON CONFLICT)', async () => {
+    mockPoolQuery
+      .mockResolvedValueOnce({ rows: [enrollmentRow] } as any)
+      .mockResolvedValueOnce({ rows: [] } as any)
+      .mockResolvedValueOnce({ rows: [] } as any)                    // badges: ON CONFLICT DO NOTHING
+      .mockResolvedValueOnce({ rows: [{ id: 'badge-1' }] } as any)   // SELECT del badge canónico
+      .mockResolvedValueOnce({ rows: [] } as any);                   // user_badges: ON CONFLICT DO NOTHING
+    const res = await request(app).post('/credentials')
+      .set('Authorization', `Bearer ${makeToken(USER)}`).send({ courseId: COURSE });
+    expect(res.status).toBe(409);
+    expect(res.body.message).toBe('Credencial ya emitida');
+    expect(String(mockPoolQuery.mock.calls[2][0])).toContain('ON CONFLICT (course_id) WHERE course_id IS NOT NULL');
+    expect(String(mockPoolQuery.mock.calls[4][0])).toContain('ON CONFLICT (user_id, badge_id) DO NOTHING');
+    expect(mockPoolQuery).toHaveBeenCalledTimes(5);                  // no marca certificate_issued
+  });
+
   it('forbids a non-admin from issuing to another user', async () => {
     const res = await request(app).post('/credentials')
       .set('Authorization', `Bearer ${makeToken(USER)}`).send({ userId: OTHER, courseId: COURSE });
