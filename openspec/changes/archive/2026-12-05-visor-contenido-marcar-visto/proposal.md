@@ -1,3 +1,5 @@
+Riesgo: mecánico — patrón BFF y componentes ya usados en la web, sin contrato de API nuevo; concilio 2 hecho en este cambio.
+
 # Visor de contenido y "Marcar como visto"
 
 Alcance: solo el ítem 1 de la cola v1.1. Página de curso (`web/src/app/(app)/courses/[id]/page.tsx`).

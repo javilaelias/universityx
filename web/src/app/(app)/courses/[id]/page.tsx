@@ -141,7 +141,7 @@ export default function CourseDetailPage() {
             <span data-testid="course-progress-pct">{pct}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-slate-700">
-            <div className="h-full bg-brand-600 transition-all" style={{ width: `${pct}%` }} />
+            <div className="h-full bg-brand-600 transition-all motion-reduce:transition-none" style={{ width: `${pct}%` }} />
           </div>
           {pct >= 100 && (
             <p className="flex flex-wrap items-center gap-3 text-sm text-green-600" data-testid="course-complete">
@@ -223,7 +223,7 @@ export default function CourseDetailPage() {
                             <ContentViewer
                               type={item.content_type}
                               url={item.content_url}
-                              onEnded={() => { if (!done.has(item.id)) markViewed(item.id); }}
+                              onEnded={() => { if (!done.has(item.id) && savingId !== item.id) markViewed(item.id); }}
                             />
                           </div>
                         )}
