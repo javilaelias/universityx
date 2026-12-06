@@ -174,12 +174,17 @@ Reglas para todos los ítems:
       clon limpio uxcero: ./CERO.sh rc=0, 10/10 healthy, migraciones 002–011 aplicadas
       playwright (aislada) → 13 passed, 2 failed (previos: lms enrolled, selector Create ticket)
       BD trabajo users|41 courses|5 antes = después, volumen ux_postgres_data
-- [ ] UX10: cierre v1.0.0 — CERO aislado, E2E completa y smoke de las 19 rutas; notas de versión y ESTADO compactado. Riesgo: mecánico.
+- [x] UX10: cierre v1.0.0 — CERO aislado, E2E completa y smoke de las 19 rutas; notas de versión y ESTADO compactado. Riesgo: mecánico. - cerrado 2026-12-06: UX10 cierre v1.0.0 — CERO aislado en clon limpio (rc=0, 10/10 healthy, 002–011), E2E 19/19 con smoke de 19 rutas ES/EN × claro/oscuro × reduce-motion, fix lms JWT opcional y fix «Editar curso», notas `docs/08-notas-v1.0.0.md`, ESTADO compactado, PENDIENTES depurado, mv.json v1_0 sin desarrollo, plan-v1-0-0 archivado. Riesgo: mecánico.
       Smoke ES/EN, claro/oscuro y reduce-motion en las 19 rutas. `docs/08-notas-v1.0.0.md`.
       `ESTADO_PROYECTO.md` compactado (< ~12 KB, hallazgos resueltos fuera, pendientes de Propuesta B listados).
       `PENDIENTES-USUARIO.md` depurado. Archivar `openspec/changes/plan-v1-0-0/`. `mv.json`: comercial, `v1_0`,
       `en_desarrollo: false`. La presentación de portafolio de `v1_0` ya existe (2026-10-22): no se ofrece.
       Aceptación: los tres checks de "Cierre de lote" de `ESTADO_PROYECTO.md` en `[x]` con evidencia (comando y
       resultado); Vitest, `tsc` y E2E Playwright en verde.
+      QA: juvinqa APROBADO
+      ./CERO.sh (uxcero) → rc=0, 10/10 healthy, 23 tablas
+      npx playwright test (E2E_BASE_URL=:3390) → 19 passed
+      npx vitest run (lms) → 33 passed; npx tsc --noEmit (web) → rc=0
+      ./CERO.sh --reset --yes → solo uxcero_*; ux_postgres_data intacto
 - [ ] M2 [manual]: actualizar la copia `universityx` de la PC del cuarto (`git pull`) tras el push del 2026-12-04 y otra vez al cerrar v1.0.0; si GitHub no responde allá, desde esta PC.
 - [ ] M3 [manual]: smoke en navegador real de los pendientes ya listados en `PENDIENTES-USUARIO.md` (recuperar contraseña, endurecer-auth, inducción con usuario nuevo) sobre la BD de trabajo, ES/EN y claro/oscuro.
