@@ -36,6 +36,8 @@
   body {
     @apply bg-[var(--bg)] text-[var(--text)] antialiased;
     font-family: 'Inter', system-ui, sans-serif;
+    /* Cambio de tema sin salto (200 ms). */
+    transition: background-color 200ms ease, color 200ms ease;
   }
   * { @apply border-[var(--border)]; }
 }
@@ -47,14 +49,16 @@
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-lg
            bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white
-           transition-colors hover:bg-brand-700 focus:outline-none
+           transition-[color,background-color,transform] duration-150 ease-out
+           active:scale-[0.97] hover:bg-brand-700 focus:outline-none
            focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-lg
            px-4 py-2.5 text-sm font-medium text-[var(--muted)]
-           transition-colors hover:bg-brand-50 dark:hover:bg-brand-900/30;
+           transition-[color,background-color,transform] duration-150 ease-out
+           active:scale-[0.97] hover:bg-brand-50 dark:hover:bg-brand-900/30;
   }
   .input {
     @apply block w-full rounded-lg border border-[var(--border)]
@@ -62,4 +66,25 @@
            placeholder-[var(--muted)] shadow-sm
            focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
   }
+}
+
+/* ── Movimiento (UX5): sobrio, < 300 ms; modal ≤ 500 ms ─────────────────────── */
+@keyframes ux-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ux-pop  { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+@layer utilities {
+  .ux-backdrop-in { animation: ux-fade 200ms ease-out; }
+  .ux-panel-in    { animation: ux-pop 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .ux-appear      { animation: ux-fade 200ms ease-out; }
+}
+
+/* Regla global única: con reduce-motion, sin desplazamiento ni escala. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-primary:active, .btn-ghost:active { transform: none !important; }
 }

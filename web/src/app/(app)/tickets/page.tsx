@@ -80,11 +80,11 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
+    <div className="ux-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
       <form
         onSubmit={submit}
         onClick={e => e.stopPropagation()}
-        className="card w-full max-w-lg space-y-4 p-6"
+        className="ux-panel-in card w-full max-w-lg space-y-4 p-6"
       >
         <h2 className="text-lg font-semibold">{t('tickets.modal_title')}</h2>
 

@@ -35,13 +35,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
   const [lang,  setLang]  = useState<Lang>('es');
 
-  // Inicializar desde localStorage (una sola vez en el cliente)
+  // Inicializar desde localStorage (una sola vez en el cliente). Sin tema guardado, sigue al sistema
+  // y escucha sus cambios hasta que el usuario elija con el toggle.
   useEffect(() => {
-    const savedTheme = (localStorage.getItem('ux-theme') as Theme) ?? 'light';
-    const savedLang  = (localStorage.getItem('ux-lang')  as Lang)  ?? 'es';
-    setTheme(savedTheme);
+    const savedLang = (localStorage.getItem('ux-lang') as Lang) ?? 'es';
     setLang(savedLang);
-    document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+
+    const apply = (next: Theme) => {
+      setTheme(next);
+      document.documentElement.classList.toggle('dark', next === 'dark');
+    };
+    const saved = localStorage.getItem('ux-theme');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (saved === 'dark' || saved === 'light') {
+      apply(saved);
+      return;
+    }
+    apply(mq.matches ? 'dark' : 'light');
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!localStorage.getItem('ux-theme')) apply(e.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   const toggleTheme = useCallback(() => {

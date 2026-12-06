@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
   ArrowLeft, BookOpen, CheckCircle2, ChevronRight,
-  Clock, GraduationCap, Lock, PlayCircle,
+  Clock, GraduationCap, Loader2, Lock, PlayCircle,
 } from 'lucide-react';
 import clsx from 'clsx';
 import type { CourseDetailResponse } from '@/lib/api';
@@ -203,7 +203,7 @@ export default function CourseDetailPage() {
                                 {openId === item.id ? t('viewer.close') : t('viewer.open')}
                               </button>
                               {done.has(item.id) ? (
-                                <span className="flex items-center gap-1 text-xs font-medium text-green-600">
+                                <span className="ux-appear flex items-center gap-1 text-xs font-medium text-green-600">
                                   <CheckCircle2 className="h-3.5 w-3.5" /> {t('viewer.done')}
                                 </span>
                               ) : (
@@ -212,6 +212,7 @@ export default function CourseDetailPage() {
                                   disabled={savingId === item.id}
                                   className="btn-primary text-xs"
                                 >
+                                  {savingId === item.id && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                                   {savingId === item.id ? t('viewer.marking') : t('viewer.mark')}
                                 </button>
                               )}
