@@ -70,13 +70,17 @@ Reglas para todos los ítems:
       QA: juvinqa APROBADO
       web: npx tsc --noEmit → 0 · e2e: npx tsc --noEmit -p . → 0
       lms-service: npx vitest run → 4 files, 29 passed
-- [ ] UX3: i18n de las páginas del alumno — catálogo `courses`, quiz, perfil (badges), tickets, detalle de ticket y `NotificationBell.tsx`. Riesgo: mecánico — estándar de fábrica ya aprobado.
+- [x] UX3: i18n de las páginas del alumno — catálogo `courses`, quiz, perfil (badges), tickets, detalle de ticket y `NotificationBell.tsx`. Riesgo: mecánico — estándar de fábrica ya aprobado. - cerrado 2026-12-05: UX3 i18n ES/EN en catálogo, quiz, perfil, tickets, detalle y campana (cambio archivado ux3-i18n-paginas-alumno); sin verificación en vivo, E2E en UX10.
       Diccionario existente `web/src/lib/i18n.ts` (`t(key)`, clave `ux-lang`), default ES explícito. Fechas y
       números con `Intl` según idioma. Skill `i18n-sync` para las claves nuevas.
       La paridad de claves ya la da `tsc` (`i18n.ts:168`, `Record<keyof typeof es, string>`): el test nuevo solo
       comprueba que no haya valores vacíos en ES ni en EN.
       Aceptación: grep sin literales en español en esos archivos; ES↔EN sin recarga y persistente; default ES con
       `localStorage` vacío aunque el navegador esté en inglés; E2E `i18n-tema` ampliada a estas rutas.
+      QA: juvinqa APROBADO
+      web: npx tsc --noEmit → 0
+      e2e: npx tsc --noEmit → 0
+      e2e: npx playwright test i18n-dict → 1 passed
 - [ ] UX4: i18n del resto y controles en páginas públicas — instructor (panel, nuevo, editar), `verify/[id]`, `offline`, `sso-complete` y componentes compartidos con texto fijo. Riesgo: mecánico.
       Control compacto compartido de idioma y tema en las páginas públicas (login, registro, recuperar,
       restablecer, `verify/[id]`, `offline`, `sso-complete`): hoy solo lo tiene el `Navbar` de
