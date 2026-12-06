@@ -148,9 +148,17 @@ jobs:
       - name: .env de servicios (valores descartables)
         run: bash e2e/ci-env.sh
 
+      - name: Build de la pila (de a un servicio, web al final y solo)
+        env:
+          COMPOSE_PARALLEL_LIMIT: "1"
+        run: |
+          for svc in auth-service lms-service notification-service helpdesk-service sync-service credentials-service media-service web; do
+            docker compose build "$svc"
+          done
+
       - name: Levantar la pila
-        # Un healthcheck lento corta el primer intento: se reintenta una vez.
-        run: docker compose up -d --build --wait --wait-timeout 600 web || docker compose up -d --wait --wait-timeout 300 web
+        # Sin perfiles (10 servicios: la web no depende de ai). Un healthcheck lento corta el primer intento: se reintenta una vez.
+        run: docker compose up -d --wait --wait-timeout 600 web || docker compose up -d --wait --wait-timeout 300 web
 
       - uses: actions/setup-node@v4
         with:

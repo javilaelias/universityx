@@ -2,7 +2,7 @@
 # CERO.sh — Universidad X | arranque completo (equivalente POSIX de CERO.ps1)
 #
 # Uso:
-#   ./CERO.sh            arranque normal (docker compose up -d --build + espera de BD)
+#   ./CERO.sh            arranque normal (build de a un servicio, web al final; up -d + espera de BD)
 #   ./CERO.sh --status   estado de los contenedores
 #   ./CERO.sh --logs     logs en vivo
 #   ./CERO.sh --stop     detiene los servicios (conserva datos)
@@ -43,8 +43,13 @@ ok "Docker $(docker --version | awk '{print $3}' | tr -d ,)"
 command -v node >/dev/null && ok "Node $(node --version)" || warn "Node.js no encontrado (solo afecta al dev local de la web)."
 if [ -f .env ]; then ok ".env presente"; else warn ".env no encontrado: se usan los defaults de docker-compose.yml (cp .env.example .env)"; fi
 
-echo "2/4  Infraestructura Docker"
-docker compose up -d --build
+echo "2/4  Infraestructura Docker (build de a un servicio, web al final y solo)"
+# Sin perfiles: 10 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
+export COMPOSE_PARALLEL_LIMIT=1
+for svc in auth-service lms-service notification-service helpdesk-service sync-service credentials-service media-service web; do
+  docker compose build "$svc" || { err "Falló el build de $svc."; exit 1; }
+done
+docker compose up -d
 
 echo "3/4  Esperando PostgreSQL"
 waited=0
@@ -66,4 +71,4 @@ webport=$(grep -E '^WEB_PORT=' .env 2>/dev/null | cut -d= -f2 || true)
 echo
 echo "  Web         → http://localhost:${webport:-3300}"
 echo "  PostgreSQL  → localhost:${pgport:-5432}"
-echo "  pgAdmin     → http://localhost:5050   ·   Mongo-Express → http://localhost:8082"
+echo "  pgAdmin     → http://localhost:5050 (--profile tools)   ·   Mongo-Express → http://localhost:8082 (--profile ia)"

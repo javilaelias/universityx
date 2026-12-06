@@ -13,7 +13,8 @@ en GHCR (las publica `.github/workflows/cd.yml` en cada push a `main`). Los secr
 - PostgreSQL, MongoDB y Redis **no** publican puertos (solo red interna `ux_network`).
 - La web (`3000`) y los microservicios (`4001`–`4008`) escuchan solo en `127.0.0.1`: se llega a ellos por el
   reverse proxy del mismo VPS. (Docker publica puertos saltándose UFW, así que el firewall solo no alcanza.)
-- pgAdmin y Mongo Express no arrancan salvo con `--profile tools`, y solo escuchan en `127.0.0.1`.
+- pgAdmin arranca solo con `--profile tools` y Mongo Express con `--profile ia` (junto con `ai-service` y `mongodb`);
+  ambos solo escuchan en `127.0.0.1`. Sin `--profile ia` la web funciona con las recomendaciones vacías.
 
 ## 1. Requisitos del VPS
 
@@ -113,7 +114,7 @@ reset se revocan los refresh tokens; un access token ya emitido sigue válido ha
 
 ## 7. Respaldos y restauración
 
-`scripts/backup.sh` respalda PostgreSQL (`pg_dump -Fc`) y MongoDB (`mongodump --archive --gzip`) en `backups/`
+`scripts/backup.sh` respalda PostgreSQL (`pg_dump -Fc`) y, si está levantado (perfil `ia`), MongoDB (`mongodump --archive --gzip`) en `backups/`
 (ignorada por git, permisos `600`) y borra los de más de `BACKUP_RETENTION_DAYS` días (default 7). Usa las
 credenciales de cada contenedor: el `.env` no se exporta ni queda en el crontab. Si falla un paso, sale con
 código 1 y no rota; ese sello queda incompleto (sin el archivo de Mongo) y `restore.sh` lo rechaza.

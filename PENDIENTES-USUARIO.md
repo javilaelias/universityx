@@ -13,3 +13,4 @@
 | # | Pendiente | Valor provisional con el que sigue la cola | Bloquea |
 |---|---|---|---|
 | 1 | [humano] crear %USERPROFILE%\.wslconfig con memory=8GB, wsl --shutdown, reabrir Docker Desktop y confirmar docker ps (2026-12-05, rollout) | ninguno: item saltado por el driver | M1 [manual]: destrabar Docker antes de UX1 — cerrar lo pesado, `wsl --shutdown`, abrir Doc... |
+- [ ] UX1 sin verificación en vivo (2026-12-05): tras resolver M1 (memoria WSL 8 GB), correr `run.bat` (build de a un servicio, web al final), citar el pico de memoria del build de `web` (`docker stats` / VmmemWSL), ver la web en `WEB_PORT` con el dashboard sin ai (recomendaciones vacías, sin error en consola) y luego `docker compose --profile ia up -d` para ver que vuelven. Probar `scripts/backup.sh` sin mongodb (sale 0).

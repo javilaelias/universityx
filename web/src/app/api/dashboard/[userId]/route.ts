@@ -6,6 +6,8 @@ import type { DashboardApiResponse, CourseProgressItem } from '@/lib/api';
 
 const LMS = process.env.LMS_SERVICE_URL ?? 'http://localhost:4002';
 const AI  = process.env.AI_SERVICE_URL  ?? 'http://localhost:4006';
+// ai-service es opcional (perfil `ia`): sin él, o si tarda, recomendaciones vacías.
+const AI_TIMEOUT_MS = 3000;
 
 interface AiRec {
   content_item_id: string;
@@ -33,7 +35,11 @@ export async function GET(
   // Fetch LMS data and AI recommendations in parallel
   const [lmsRes, aiRes] = await Promise.allSettled([
     fetch(`${LMS}/api/dashboard`, { headers: authHeader, next: { revalidate: 60 } }),
-    fetch(`${AI}/recommendations/${params.userId}`, { headers: authHeader, next: { revalidate: 300 } }),
+    fetch(`${AI}/recommendations/${params.userId}`, {
+      headers: authHeader,
+      next:    { revalidate: 300 },
+      signal:  AbortSignal.timeout(AI_TIMEOUT_MS),
+    }),
   ]);
 
   if (lmsRes.status === 'rejected' || !lmsRes.value.ok) {
@@ -48,7 +54,7 @@ export async function GET(
   let aiRecommendations: AIRecommendation[] = [];
   if (aiRes.status === 'fulfilled' && aiRes.value.ok) {
     const aiData = await aiRes.value.json().catch(() => ({ recommendations: [] }));
-    aiRecommendations = (aiData.recommendations as AiRec[]).map((r) => ({
+    aiRecommendations = ((aiData.recommendations ?? []) as AiRec[]).map((r) => ({
       id:              r.content_item_id,
       contentTitle:    r.item_title,
       courseName:      r.course_title,

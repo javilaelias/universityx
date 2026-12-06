@@ -7,7 +7,9 @@ ARG NEXTAUTH_SECRET
 ARG NEXTAUTH_URL
 ENV NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
 ENV NEXTAUTH_URL=${NEXTAUTH_URL}
-RUN npm run build
+# Heap de Node acotado: el build no debe agotar la memoria de Docker/WSL (ver README).
+ARG NODE_BUILD_MEMORY_MB=2048
+RUN NODE_OPTIONS=--max-old-space-size=${NODE_BUILD_MEMORY_MB} npm run build
 
 FROM node:22-alpine AS runner
 WORKDIR /app

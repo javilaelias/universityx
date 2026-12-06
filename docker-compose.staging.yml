@@ -6,7 +6,9 @@
 # - ${VAR:?} hace fallar `docker compose config/up` si falta un secreto, en vez de arrancar con los
 #   valores de desarrollo que trae docker-compose.yml.
 # - Bases de datos sin puertos publicados; web y microservicios solo en 127.0.0.1 (detrás del reverse proxy;
-#   Docker publica puertos saltándose UFW); pgAdmin y Mongo Express solo con `--profile tools` y en 127.0.0.1.
+#   Docker publica puertos saltándose UFW); pgAdmin y Mongo Express en 127.0.0.1.
+# - Perfiles heredados del compose base: ai-service, mongodb y mongo-express con `--profile ia`;
+#   pgAdmin con `--profile tools`.
 
 x-pg-url:    &pg_url    "postgresql://${POSTGRES_USER:?falta POSTGRES_USER}:${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD}@ux_postgres:5432/${POSTGRES_DB:?falta POSTGRES_DB}"
 x-redis-url: &redis_url "redis://:${REDIS_PASSWORD:?falta REDIS_PASSWORD}@ux_redis:6379"
@@ -41,11 +43,9 @@ services:
     ports: !reset []
 
   pgadmin:
-    profiles: [tools]
     ports: !override ["127.0.0.1:${PGADMIN_PORT:-5050}:80"]
 
   mongo-express:
-    profiles: [tools]
     ports: !override ["127.0.0.1:${ME_PORT:-8082}:8081"]
 
   # ── Microservicios ──────────────────────────────────────────────────────────

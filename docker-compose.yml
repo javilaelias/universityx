@@ -6,6 +6,12 @@
 #                   helpdesk(4004) · sync(4005) · ai(4006) · credentials(4007)
 #                   media(4008)
 # Frontend:         web(3300; WEB_PORT)
+#
+# Perfiles: sin perfil levantan 10 servicios (BD, redis, microservicios y web).
+#   --profile ia     → ai-service, mongodb, mongo-express (la web funciona sin ellos:
+#                      recomendaciones vacías)
+#   --profile tools  → pgadmin
+# Build: de a un servicio y web al final y solo (ver run.bat / README).
 # =============================================================================
 
 # Marca configurable (white-label): bloque BRAND_* del .env raíz, leído en runtime. Ver docs/07-marca.md.
@@ -51,6 +57,7 @@ services:
   mongodb:
     image: mongo:7-jammy
     container_name: ux_mongo
+    profiles: [ia]
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-ux_admin}
@@ -97,6 +104,7 @@ services:
   pgadmin:
     image: dpage/pgadmin4:8
     container_name: ux_pgadmin
+    profiles: [tools]
     restart: unless-stopped
     environment:
       PGADMIN_DEFAULT_EMAIL:               ${PGADMIN_EMAIL:-admin@universidadx.com}
@@ -118,6 +126,7 @@ services:
   mongo-express:
     image: mongo-express:1.0.2-20
     container_name: ux_mongo_express
+    profiles: [ia]
     restart: unless-stopped
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_USER:-ux_admin}
@@ -286,6 +295,7 @@ services:
       context: ./services/ai-service
       dockerfile: Dockerfile
     container_name: ux_ai
+    profiles: [ia]
     restart: unless-stopped
     env_file: ./services/ai-service/.env
     environment:
@@ -373,6 +383,7 @@ services:
       args:
         NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-universidad-x-nextauth-secret-dev-2024}
         NEXTAUTH_URL:    ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
+        NODE_BUILD_MEMORY_MB: ${NODE_BUILD_MEMORY_MB:-2048}
     container_name: ux_web
     restart: unless-stopped
     environment:
@@ -408,8 +419,7 @@ services:
         condition: service_healthy
       sync-service:
         condition: service_healthy
-      ai-service:
-        condition: service_healthy
+      # ai-service (perfil ia) no: la web responde sin él, con recomendaciones vacías.
       credentials-service:
         condition: service_healthy
       media-service:

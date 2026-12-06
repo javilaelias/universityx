@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Respaldo de PostgreSQL + MongoDB con rotación — ver docs/06-despliegue.md §7
+# Respaldo de PostgreSQL (+ MongoDB si está levantado) con rotación — ver docs/06-despliegue.md §7
 # Uso (desde cualquier carpeta):  scripts/backup.sh
 #   BACKUP_DIR              carpeta de destino            (default: <repo>/backups)
 #   BACKUP_RETENTION_DAYS   días que se conservan         (default: 7)
@@ -27,9 +27,14 @@ echo "[backup] PostgreSQL → $PG_FILE"
 docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$PG_FILE.tmp"
 mv "$PG_FILE.tmp" "$PG_FILE"
 
-echo "[backup] MongoDB → $MONGO_FILE"
-docker compose exec -T mongodb sh -c 'mongodump --quiet --archive --gzip -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin' > "$MONGO_FILE.tmp"
-mv "$MONGO_FILE.tmp" "$MONGO_FILE"
+# MongoDB es opcional (perfil `ia`): si no está levantado, se respalda solo Postgres.
+if [ -n "$(docker compose ps -q --status running mongodb 2>/dev/null)" ]; then
+  echo "[backup] MongoDB → $MONGO_FILE"
+  docker compose exec -T mongodb sh -c 'mongodump --quiet --archive --gzip -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin' > "$MONGO_FILE.tmp"
+  mv "$MONGO_FILE.tmp" "$MONGO_FILE"
+else
+  echo "[backup] MongoDB no está levantado (perfil ia): se omite"
+fi
 
 # Rotación solo tras un respaldo completo.
 find "$BACKUP_DIR" -maxdepth 1 -type f \( -name 'ux-pg-*.dump' -o -name 'ux-mongo-*.archive.gz' \) \

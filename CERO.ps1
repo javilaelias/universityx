@@ -213,7 +213,17 @@ if (-not (Test-Path ".\.env")) {
 Write-Header "2/5  Levantando infraestructura Docker..."
 Write-INFO "Servicios: PostgreSQL Â· MongoDB Â· Redis Â· pgAdmin Â· Mongo-Express"
 
-docker compose up -d --build
+# Sin perfiles: 10 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
+# Build de a un servicio y web al final y solo, para no agotar la memoria de Docker.
+$env:COMPOSE_PARALLEL_LIMIT = '1'
+foreach ($svc in @('auth-service','lms-service','notification-service','helpdesk-service','sync-service','credentials-service','media-service','web')) {
+    docker compose build $svc
+    if (-not $?) {
+        Write-ERR "Fallo el build de $svc. Revisa la salida de arriba."
+        exit 1
+    }
+}
+docker compose up -d
 if (-not $?) {
     Write-ERR "Error al iniciar Docker Compose. Revisa los logs: docker compose logs"
     exit 1
@@ -237,6 +247,9 @@ do {
 } while ($pgStatus -ne "healthy")
 Write-OK "PostgreSQL: saludable (tardÃ³ ${waited}s)"
 
+# MongoDB es opcional (perfil ia): solo se espera si su contenedor existe.
+$mgStatus = $null
+if (docker ps -aq --filter "name=^ux_mongo$") {
 Write-INFO "Esperando MongoDB..."
 $waited = 0
 do {
@@ -249,6 +262,7 @@ do {
     }
 } while ($mgStatus -ne "healthy")
 if ($mgStatus -eq "healthy") { Write-OK "MongoDB: saludable (tardÃ³ ${waited}s)" }
+}
 
 # â”€â”€ 4. Instalar dependencias del frontend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 if (-not $WebOnly) {
