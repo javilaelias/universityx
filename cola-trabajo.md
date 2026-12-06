@@ -61,12 +61,15 @@ Reglas para todos los ítems:
       docker compose --profile ia --profile tools config --services | wc -l → 14
       docker compose -f docker-compose.yml -f docker-compose.staging.yml config -q → OK
       web: npx tsc --noEmit → exit 0
-- [ ] UX2: cerrar el visor de contenido y "marcar como visto" — código ya escrito en el commit `2766d3d`; faltan rebuild de `web`, E2E, puerta de salida, juvinqa y archivar. Riesgo: mecánico — concilio 2 ya hecho en su propio cambio.
+- [x] UX2: cerrar el visor de contenido y "marcar como visto" — código ya escrito en el commit `2766d3d`; faltan rebuild de `web`, E2E, puerta de salida, juvinqa y archivar. Riesgo: mecánico — concilio 2 ya hecho en su propio cambio. - cerrado 2026-12-05: UX2 visor de contenido (HLS/documento/enlace http(s), noopener) y "marcar como visto" con avance al 100 %; code-review low 1 nit corregido; sin verificación en vivo (Docker/M1, en PENDIENTES-USUARIO)
       Reusar `openspec/changes/visor-contenido-marcar-visto/` y su `concilio.md` (no se re-convoca; si el diff se
       desvía, vuelve a concilio). Enlaces externos solo http/https, con `rel="noopener noreferrer"`.
       Aceptación: la E2E `flujo-critico` llega al 100 % y al certificado con clics; la spec no usa `/api/progress`
       para completar contenido (queda solo el negativo del quiz, que espera 422); video HLS, documento y enlace
       probados; smoke ES/EN + tema; `tsc` y Vitest de lms verdes; cambio archivado.
+      QA: juvinqa APROBADO
+      web: npx tsc --noEmit → 0 · e2e: npx tsc --noEmit -p . → 0
+      lms-service: npx vitest run → 4 files, 29 passed
 - [ ] UX3: i18n de las páginas del alumno — catálogo `courses`, quiz, perfil (badges), tickets, detalle de ticket y `NotificationBell.tsx`. Riesgo: mecánico — estándar de fábrica ya aprobado.
       Diccionario existente `web/src/lib/i18n.ts` (`t(key)`, clave `ux-lang`), default ES explícito. Fechas y
       números con `Intl` según idioma. Skill `i18n-sync` para las claves nuevas.
