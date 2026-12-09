@@ -4,10 +4,10 @@
     "descripcion":  "LMS EdTech offline-first: web Next.js, Android Kotlin y 8 microservicios (cursos, quizzes, certificados, soporte).",
     "ambito":  "comercial",
     "fabrica":  "JuvinFactory",
-    "estado_desarrollo":  "v1_0",
+    "estado_desarrollo":  "mvp",
     "despliegue":  "local",
     "maquina_duena":  "DESKTOP-BH05CUG",
     "replicar":  false,
     "en_desarrollo":  false,
-    "actualizado":  "2026-10-26T15:57:32.6573096Z"
+    "actualizado":  "2026-12-09T23:40:21.9017213Z"
 }
