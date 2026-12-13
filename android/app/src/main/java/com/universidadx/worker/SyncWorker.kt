@@ -4,14 +4,15 @@ import android.content.Context
 import android.util.Log
 import androidx.hilt.work.HiltWorker
 import androidx.work.*
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
+import com.universidadx.auth.TokenManager
 import com.universidadx.data.local.db.dao.SyncQueueDao
 import com.universidadx.data.remote.api.SyncApi
 import com.universidadx.data.remote.api.SyncBatchBody
-import com.universidadx.data.remote.api.SyncEventDto
+import com.universidadx.data.remote.api.acceptedKeys
+import com.universidadx.data.remote.api.toDto
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 @HiltWorker
@@ -20,44 +21,47 @@ class SyncWorker @AssistedInject constructor(
     @Assisted params: WorkerParameters,
     private val syncQueueDao: SyncQueueDao,
     private val syncApi:      SyncApi,
+    private val tokenManager: TokenManager,
 ) : CoroutineWorker(ctx, params) {
 
-    private val gson = Gson()
-    private val mapType = object : TypeToken<Map<String, Any>>() {}.type
-
     override suspend fun doWork(): Result {
-        val pending = syncQueueDao.getPending()
+        // El servidor atribuye el lote al usuario del token: solo se envía lo suyo.
+        val userId = tokenManager.userId ?: return Result.success()
+        val pending = syncQueueDao.getPending(userId)
         if (pending.isEmpty()) return Result.success()
 
-        Log.d(TAG, "Syncing ${pending.size} events")
+        // Las filas que no cumplen el contrato no se envían y quedan pendientes.
+        val sent = pending.mapNotNull { entity -> entity.toDto()?.let { entity.id to it } }
+        syncQueueDao.incrementRetry(pending.map { it.id } - sent.map { it.first }.toSet())
+        if (sent.isEmpty()) return Result.success()
 
-        val events = pending.map { entity ->
-            val payload: Map<String, Any> = gson.fromJson(entity.payloadJson, mapType)
-            SyncEventDto(
-                idempotency_key = entity.idempotencyKey,
-                type            = entity.eventType,
-                user_id         = entity.userId,
-                content_item_id = entity.contentItemId,
-                payload         = payload,
-            )
-        }
+        Log.d(TAG, "Syncing ${sent.size} events")
 
         return try {
-            val result = syncApi.syncBatch(SyncBatchBody(events = events))
-            Log.d(TAG, "Sync done — applied=${result.applied} skipped=${result.skipped} failed=${result.failed}")
+            val result = syncApi.syncBatch(SyncBatchBody(deviceId(), sent.map { it.second }))
+            Log.d(TAG, "Sync done — applied=${result.applied} skipped=${result.skipped} errors=${result.errors}")
 
-            // Mark all as synced (even skipped ones — they're already on server)
-            syncQueueDao.markSynced(pending.map { it.id })
+            val accepted = result.acceptedKeys()
+            val (done, failed) = sent.partition { it.second.idempotencyKey in accepted }
+            syncQueueDao.markSynced(done.map { it.first })
+            syncQueueDao.incrementRetry(failed.map { it.first })
 
             // Prune old synced events older than 7 days
             syncQueueDao.pruneSynced(System.currentTimeMillis() - 7 * 24 * 3600 * 1000L)
 
-            Result.success()
+            if (failed.isNotEmpty() && runAttemptCount < 3) Result.retry() else Result.success()
         } catch (e: Exception) {
             Log.w(TAG, "Sync failed: ${e.message}")
-            syncQueueDao.incrementRetry(pending.map { it.id })
+            syncQueueDao.incrementRetry(sent.map { it.first })
             if (runAttemptCount < 3) Result.retry() else Result.failure()
         }
+    }
+
+    // Identificador de instalación, sin datos del equipo.
+    private fun deviceId(): String {
+        val prefs = applicationContext.getSharedPreferences("ux_sync", Context.MODE_PRIVATE)
+        return prefs.getString("device_id", null)
+            ?: UUID.randomUUID().toString().also { prefs.edit().putString("device_id", it).apply() }
     }
 
     companion object {

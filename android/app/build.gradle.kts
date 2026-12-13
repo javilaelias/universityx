@@ -165,3 +165,6 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     testImplementation("androidx.room:room-testing:$roomVersion")
 }
+
+// El test de contrato lee las fixtures de sync-service: si solo cambian ellas, debe volver a correr.
+tasks.withType<Test>().configureEach { inputs.dir(rootProject.file("../services/sync-service/src/__tests__/contract")) }

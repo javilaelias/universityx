@@ -1,0 +1,10 @@
+{
+  "applied": 1,
+  "skipped": 1,
+  "errors": 1,
+  "results": [
+    { "idempotencyKey": "00000000-0000-4000-8000-000000000001", "status": "applied" },
+    { "idempotencyKey": "00000000-0000-4000-8000-000000000002", "status": "skipped" },
+    { "idempotencyKey": "00000000-0000-4000-8000-000000000003", "status": "error", "error": "db down" }
+  ]
+}

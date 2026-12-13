@@ -10,11 +10,12 @@ interface SyncQueueDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun enqueue(entity: SyncQueueEntity): Long
 
-    @Query("SELECT * FROM sync_queue WHERE syncedAt IS NULL ORDER BY createdAt ASC LIMIT 200")
-    suspend fun getPending(): List<SyncQueueEntity>
+    // retryCount primero: los eventos que fallan siempre no tapan a los nuevos (tope de 200 por lote).
+    @Query("SELECT * FROM sync_queue WHERE syncedAt IS NULL AND userId = :userId ORDER BY retryCount ASC, createdAt ASC LIMIT 200")
+    suspend fun getPending(userId: String): List<SyncQueueEntity>
 
-    @Query("SELECT COUNT(*) FROM sync_queue WHERE syncedAt IS NULL")
-    fun observePendingCount(): Flow<Int>
+    @Query("SELECT COUNT(*) FROM sync_queue WHERE syncedAt IS NULL AND userId = :userId")
+    fun observePendingCount(userId: String): Flow<Int>
 
     @Query("UPDATE sync_queue SET syncedAt = :now WHERE id IN (:ids)")
     suspend fun markSynced(ids: List<Long>, now: Long = System.currentTimeMillis())

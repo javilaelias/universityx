@@ -1,0 +1,26 @@
+{
+  "deviceId": "device-contract-1",
+  "events": [
+    {
+      "type": "progress_update",
+      "idempotencyKey": "00000000-0000-4000-8000-000000000001",
+      "contentItemId": "00000000-0000-0000-0000-000000000020",
+      "isCompleted": false,
+      "progressSeconds": 30,
+      "occurredAt": "2026-12-06T10:00:00Z"
+    },
+    {
+      "type": "content_complete",
+      "idempotencyKey": "00000000-0000-4000-8000-000000000002",
+      "contentItemId": "00000000-0000-0000-0000-000000000020",
+      "occurredAt": "2026-12-06T10:00:01Z"
+    },
+    {
+      "type": "quiz_submit",
+      "idempotencyKey": "00000000-0000-4000-8000-000000000003",
+      "contentItemId": "00000000-0000-0000-0000-000000000021",
+      "score": 80,
+      "occurredAt": "2026-12-06T10:00:02Z"
+    }
+  ]
+}

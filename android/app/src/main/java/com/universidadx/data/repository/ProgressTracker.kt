@@ -63,7 +63,7 @@ class ProgressTracker @Inject constructor(
         enqueueQuizSubmit(userId, contentItemId, score, answers)
     }
 
-    fun observePendingCount(): Flow<Int> = syncQueueDao.observePendingCount()
+    fun observePendingCount(userId: String): Flow<Int> = syncQueueDao.observePendingCount(userId)
 
     private suspend fun enqueueProgressUpdate(userId: String, contentItemId: String, seconds: Int, completed: Boolean) {
         val key = "progress_${userId}_${contentItemId}_${seconds / 30}" // bucket per 30s to reduce noise

@@ -3,21 +3,31 @@ package com.universidadx.data.remote.api
 import retrofit2.http.Body
 import retrofit2.http.POST
 
+// Contrato de POST /sync/batch: manda services/sync-service; fixtures en su src/__tests__/contract/.
+// Los campos null no se serializan (Gson), así cada tipo de evento envía solo los suyos.
 data class SyncEventDto(
-    val idempotency_key:  String,
-    val type:             String,
-    val user_id:          String,
-    val content_item_id:  String,
-    val payload:          Map<String, Any>,
+    val type:            String,
+    val idempotencyKey:  String,
+    val contentItemId:   String,
+    val occurredAt:      String,
+    val isCompleted:     Boolean? = null,
+    val progressSeconds: Int?     = null,
+    val score:           Float?   = null,
 )
 
-data class SyncBatchBody(val events: List<SyncEventDto>)
+data class SyncBatchBody(val deviceId: String, val events: List<SyncEventDto>)
+
+data class SyncEventResultDto(
+    val idempotencyKey: String,
+    val status:         String,   // applied | skipped | error
+    val error:          String? = null,
+)
 
 data class SyncResultDto(
-    val applied:  Int,
-    val skipped:  Int,
-    val failed:   Int,
-    val results:  List<Map<String, Any>>,
+    val applied: Int,
+    val skipped: Int,
+    val errors:  Int,
+    val results: List<SyncEventResultDto>,
 )
 
 interface SyncApi {

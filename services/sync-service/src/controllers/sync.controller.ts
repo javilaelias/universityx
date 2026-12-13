@@ -127,29 +127,30 @@ async function processContentComplete(
 }
 
 async function recalcEnrollmentProgress(userId: string, contentItemId: string) {
-  // Find the enrollment for this content item and recalculate progress %
+  // Porcentaje sobre TODOS los contenidos del curso (misma fórmula que updateProgressPct de lms-service).
   await pool.query(
     `UPDATE enrollments e
      SET    progress_pct    = sub.pct,
             last_accessed_at = NOW()
      FROM (
        SELECT
-         en.id AS enrollment_id,
+         m.course_id,
          ROUND(
            COUNT(p.id) FILTER (WHERE p.completed = true) * 100.0
            / NULLIF(COUNT(ci.id), 0),
            2
          ) AS pct
-       FROM   enrollments en
-       JOIN   courses      co ON co.id = en.course_id
-       JOIN   modules       m  ON m.course_id = co.id
+       FROM   modules m
        JOIN   content_items ci ON ci.module_id = m.id
-       LEFT   JOIN progress p  ON p.content_item_id = ci.id AND p.user_id = en.user_id
-       WHERE  en.user_id = $1
-         AND  ci.id = $2
-       GROUP  BY en.id
+       LEFT   JOIN progress p  ON p.content_item_id = ci.id AND p.user_id = $1
+       WHERE  m.course_id = (
+         SELECT m2.course_id FROM content_items c2
+         JOIN   modules m2 ON m2.id = c2.module_id
+         WHERE  c2.id = $2
+       )
+       GROUP  BY m.course_id
      ) sub
-     WHERE e.id = sub.enrollment_id`,
+     WHERE e.user_id = $1 AND e.course_id = sub.course_id`,
     [userId, contentItemId],
   );
 }

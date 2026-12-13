@@ -2,6 +2,7 @@ package com.universidadx.ui.downloads
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.universidadx.auth.TokenManager
 import com.universidadx.data.local.db.dao.DownloadDao
 import com.universidadx.data.local.db.dao.SyncQueueDao
 import com.universidadx.data.local.entity.DownloadEntity
@@ -24,13 +25,14 @@ class CourseDownloadViewModel @Inject constructor(
     private val downloadDao:     DownloadDao,
     private val syncQueueDao:    SyncQueueDao,
     private val courseRepo:      CourseRepository,
+    tokenManager:                TokenManager,
 ) : ViewModel() {
 
     private val _courseId = MutableStateFlow("")
     private val _uiState  = MutableStateFlow<CourseDownloadUiState>(CourseDownloadUiState.Loading)
 
     val uiState: StateFlow<CourseDownloadUiState> = _uiState.asStateFlow()
-    val pendingCount: StateFlow<Int> = syncQueueDao.observePendingCount()
+    val pendingCount: StateFlow<Int> = syncQueueDao.observePendingCount(tokenManager.userId.orEmpty())
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     fun load(courseId: String) {
