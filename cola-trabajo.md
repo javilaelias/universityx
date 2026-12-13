@@ -105,6 +105,7 @@ Reglas para todos los ítems:
 - [ ] M2 [manual]: actualizar la copia `universityx` de la PC del cuarto (`git pull`) tras el push del driver; si GitHub no responde allá, desde esta PC.
       ⏸ bloqueado 2026-12-13 #c3d260: [humano] correr `git pull` en la copia universityx de DESKTOP-S1F6S95 después de que el driver haga el push (hoy main está 29 commits por delante de origin)
 - [ ] UM3 [manual]: teléfono físico o emulador: push FCM y sync tras UC9a y otra vez tras UC9.
+      ⏸ bloqueado 2026-12-13 #ba8c7d: [humano] conectar un teléfono o crear un emulador y poner android/app/google-services.json (proyecto Firebase) para probar a mano el push FCM y la sincronización
 - [ ] UM5 [manual]: capturas Android ES/EN × día/noche tras UC1b/UC2.
 - [ ] UM6 [manual]: SMTP real en el `.env` del dueño y un correo de matrícula y de certificado recibidos tras UC3.
 - [ ] UM1 [manual]: primer cliente (academia): contrato, dominio y datos de marca; sin él no se encolan los lotes 2–3.
