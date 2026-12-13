@@ -68,8 +68,13 @@ Reglas para todos los ítems:
 - [x] UC4a: auditoría admin — migración `012-admin-audit.sql` (tabla `admin_audit_log`: actor, acción, objetivo, antes/después, IP, fecha), escritura desde `auth-service/src/controllers/admin.controller.ts` (alta, cambio de rol, activar/desactivar) en la misma transacción, `GET /admin/audit` paginado solo admin, y vista en `/admin` (ES/EN, tema, reduce-motion). Riesgo: seguridad. - cerrado 2026-12-13: UC4a auditoría admin (migración 012, escritura transaccional, `GET /auth/admin/audit` y pestaña en `/admin` ES/EN); falta aplicar 012 a la BD de trabajo (`bae62d8`).
       Aceptación: Vitest (cada acción deja fila; no admin → 403), smoke de la vista. Aplicar 012 a la BD de trabajo queda documentado en `docs/06-despliegue.md`.
       QA: juvinqa APROBADO
-- [ ] UC5: PWA `/offline` precacheada y `cd.yml` sin `.env` muerto — (a) `navigateFallback: '/offline'` ya existe (`web/next.config.mjs:11`) y la página también, pero el SW no precachea `/offline` (hallazgo del ESTADO): agregarla al precache (`fallbacks.document` de `@ducanh2912/next-pwa` o `additionalManifestEntries`); (b) quitar el paso `Write .env.staging` (`.github/workflows/cd.yml:92-106`, se escribe en el runner y nunca llega al VPS; staging lee el `.env` del servidor) y anotarlo en `docs/06-despliegue.md`. Riesgo: mecánico.
+- [x] UC5: PWA `/offline` precacheada y `cd.yml` sin `.env` muerto — (a) `navigateFallback: '/offline'` ya existe (`web/next.config.mjs:11`) y la página también, pero el SW no precachea `/offline` (hallazgo del ESTADO): agregarla al precache (`fallbacks.document` de `@ducanh2912/next-pwa` o `additionalManifestEntries`); (b) quitar el paso `Write .env.staging` (`.github/workflows/cd.yml:92-106`, se escribe en el runner y nunca llega al VPS; staging lee el `.env` del servidor) y anotarlo en `docs/06-despliegue.md`. Riesgo: mecánico. - cerrado 2026-12-13: UC5: `/offline` precacheada y servida solo sin red (`fallbacks.document` en lugar de `navigateFallback`), sin caché de `/api/`, y `cd.yml` sin el paso `Write .env.staging` (anotado en `docs/06-despliegue.md`); cambio `uc5-pwa-offline-cd`. Riesgo: mecánico.
       Aceptación: build de `web` y `sw.js` generado contiene `/offline`; navegar sin red (DevTools offline) muestra `/offline` en ES/EN; `actionlint` limpio, sin disparar el workflow.
+      QA: juvinqa APROBADO
+      `npm run build` → ok; `sw.js` contiene `{url:"/offline",revision:…}`
+      `npx tsc --noEmit` → rc=0
+      `actionlint .github/workflows/cd.yml` (docker `rhysd/actionlint`) → rc=0
+      Navegador con el servidor apagado: `/login`, `/dashboard`, `/admin`, `/courses/abc`, `/` → «Sin conexión» / «Offline»
 
 ## Lote 1 — consolidación (de 8 a 4 servicios: auth, lms, credentials, media)
 
