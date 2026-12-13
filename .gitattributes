@@ -1,2 +1,6 @@
 # Scripts que corren dentro de contenedores Linux (init-db.sh) o en CI: siempre LF.
 *.sh text eol=lf
+# Wrapper de Gradle
+android/gradlew text eol=lf
+android/gradlew.bat text eol=crlf
+*.jar binary

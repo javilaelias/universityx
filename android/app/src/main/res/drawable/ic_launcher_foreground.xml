@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Birrete genérico (icono provisional; la marca del cliente lo reemplaza). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M54,36 L82,49 L54,62 L26,49 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M39,60 L54,67 L69,60 L69,70 C65,75 43,75 39,70 Z" />
+</vector>
