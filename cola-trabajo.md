@@ -107,5 +107,6 @@ Reglas para todos los ítems:
 - [ ] UM3 [manual]: teléfono físico o emulador: push FCM y sync tras UC9a y otra vez tras UC9.
       ⏸ bloqueado 2026-12-13 #ba8c7d: [humano] conectar un teléfono o crear un emulador y poner android/app/google-services.json (proyecto Firebase) para probar a mano el push FCM y la sincronización
 - [ ] UM5 [manual]: capturas Android ES/EN × día/noche tras UC1b/UC2.
+      ⏸ bloqueado 2026-12-13 #1a9d9e: [humano] conectar un teléfono o crear un emulador Android y capturar la app en ES/EN × claro/oscuro
 - [ ] UM6 [manual]: SMTP real en el `.env` del dueño y un correo de matrícula y de certificado recibidos tras UC3.
 - [ ] UM1 [manual]: primer cliente (academia): contrato, dominio y datos de marca; sin él no se encolan los lotes 2–3.
