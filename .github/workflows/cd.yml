@@ -29,9 +29,6 @@ jobs:
           - name: lms-service
             context: services/lms-service
             target: production
-          - name: helpdesk-service
-            context: services/helpdesk-service
-            target: production
           - name: sync-service
             context: services/sync-service
             target: production

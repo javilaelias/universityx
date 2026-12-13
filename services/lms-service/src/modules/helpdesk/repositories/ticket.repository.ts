@@ -1,4 +1,4 @@
-import { pool } from '../db/postgres';
+import { pool } from '../../../db/postgres';
 
 export interface Ticket {
   id:          string;
@@ -121,9 +121,9 @@ export const ticketRepo = {
   async updateStatus(id: string, status: string, assignedTo?: string) {
     const { rows } = await pool.query<Ticket>(
       `UPDATE support_tickets
-       SET    status      = $2,
+       SET    status      = $2::ticket_status,
               assigned_to = COALESCE($3, assigned_to),
-              resolved_at = CASE WHEN $2 IN ('resolved','closed') THEN NOW() ELSE resolved_at END,
+              resolved_at = CASE WHEN $2::ticket_status IN ('resolved','closed') THEN NOW() ELSE resolved_at END,
               updated_at  = NOW()
        WHERE  id = $1
        RETURNING *`,

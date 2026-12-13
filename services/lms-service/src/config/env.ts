@@ -20,7 +20,7 @@ const schema = z.object({
   WEB_BASE_URL:   z.string().url().default('http://localhost:3000'),
   // Push FCM — ruta al JSON de la cuenta de servicio de Firebase. Vacío = sin push (solo in-app + email)
   FCM_CREDENTIALS_FILE: z.string().default(''),
-  // Token compartido con auth y helpdesk para POST /notifications/trigger. Vacío = /trigger rechaza todo.
+  // Token compartido con auth para POST /notifications/trigger. Vacío = /trigger rechaza todo.
   INTERNAL_SERVICE_TOKEN: z.string().default(''),
 }).refine((e) => e.NODE_ENV !== 'production' || e.INTERNAL_SERVICE_TOKEN.length > 0, {
   message: 'INTERNAL_SERVICE_TOKEN es obligatoria en production',

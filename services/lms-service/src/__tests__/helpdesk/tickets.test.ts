@@ -2,9 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 
-vi.mock('../db/postgres', () => ({ pool: { query: vi.fn() } }));
+vi.mock('../../db/postgres', () => ({ pool: { query: vi.fn() } }));
 
-vi.mock('../repositories/ticket.repository', () => ({
+const queue = vi.hoisted(() => ({ add: vi.fn() }));
+vi.mock('../../modules/notification/queues', () => ({ notificationQueue: queue }));
+
+vi.mock('../../modules/helpdesk/repositories/ticket.repository', () => ({
   ticketRepo: {
     findByUser:   vi.fn(),
     findAll:      vi.fn(),
@@ -16,8 +19,8 @@ vi.mock('../repositories/ticket.repository', () => ({
   },
 }));
 
-import { app } from '../app';
-import { ticketRepo } from '../repositories/ticket.repository';
+import { app } from '../../app';
+import { ticketRepo } from '../../modules/helpdesk/repositories/ticket.repository';
 
 const JWT_SECRET = 'test-jwt-secret-that-is-long-enough-here-ok';
 const USER_ID    = '00000000-0000-0000-0000-000000000002';
@@ -38,14 +41,14 @@ const sampleTicket = {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+  queue.add.mockResolvedValue(undefined);
 });
 
 describe('GET /health', () => {
   it('responde ok sin token', async () => {
     const res = await request(app).get('/health');
     expect(res.status).toBe(200);
-    expect(res.body.status).toBe('ok');
+    expect(res.body.service).toBe('lms-service');
   });
 });
 
@@ -74,7 +77,7 @@ describe('GET /api/tickets', () => {
 });
 
 describe('POST /api/tickets', () => {
-  it('crea un ticket válido (201) y avisa a notification', async () => {
+  it('crea un ticket válido (201) y encola la notificación', async () => {
     repo.create.mockResolvedValue(sampleTicket as never);
     const res = await request(app).post('/api/tickets').set('Authorization', token()).send({
       category: 'technical', subject: 'No carga el video', description: 'El video del módulo 1 no carga',
@@ -82,9 +85,9 @@ describe('POST /api/tickets', () => {
     expect(res.status).toBe(201);
     expect(res.body.ticket.id).toBe(TICKET_ID);
     expect(repo.create).toHaveBeenCalledWith(expect.objectContaining({ userId: USER_ID, category: 'technical' }));
-    expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/notifications/trigger'), expect.objectContaining({
-      headers: expect.objectContaining({ 'X-Internal-Token': 'qa-tok' }),
-    }));
+    expect(queue.add).toHaveBeenCalledWith('send', expect.objectContaining({
+      event: 'ticket.created', userId: USER_ID, email: 'alumno@example.com', locale: 'es',
+    }), {});
   });
 
   it('400 con datos inválidos', async () => {

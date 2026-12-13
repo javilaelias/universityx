@@ -47,7 +47,7 @@ Completar en `.env`, con valores distintos entre sí:
 
 - `POSTGRES_PASSWORD`, `MONGO_PASSWORD`, `REDIS_PASSWORD`.
 - `JWT_SECRET`, `JWT_REFRESH_SECRET`, `NEXTAUTH_SECRET` (mínimo 32 caracteres).
-- `INTERNAL_SERVICE_TOKEN` (`openssl rand -hex 32`): token que auth y helpdesk mandan a `/notifications/trigger` (módulo de lms-service).
+- `INTERNAL_SERVICE_TOKEN` (`openssl rand -hex 32`): token que auth manda a `/notifications/trigger` (módulo de lms-service).
 - `NEXTAUTH_URL` (`https://<dominio>`), `AUTH_EXTERNAL_URL` y `MEDIA_EXTERNAL_URL` (URLs públicas vía proxy).
 - `REGISTRY` (`ghcr.io/<owner>`) e `IMAGE_TAG` (`latest` o el SHA de un commit).
 - Email real: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (con `SMTP_HOST=console` no se envía).
@@ -90,6 +90,9 @@ de levantar la versión nueva: `COMPOSE_REMOVE_ORPHANS=true` en el `.env` raíz 
 universidadx-notification-service-1`; no toca volúmenes). `run.bat`, `CERO` y `START.bat` ya pasan
 `--remove-orphans`. Si no, el contenedor viejo sigue ocupando el 4003 y consumiendo la cola. Las variables
 `SMTP_*` y `FCM_CREDENTIALS_FILE` de desarrollo van ahora en `services/lms-service/.env`.
+
+**helpdesk-service también pasó a lms-service (ADR-001).** Misma limpieza de huérfanos (`universidadx-helpdesk-service-1`
+ocupa el 4004). No suma variables: `/api/tickets*` sigue en el 4004 (`HELPDESK_PORT`), ahora publicado por lms.
 
 ```bash
 git pull

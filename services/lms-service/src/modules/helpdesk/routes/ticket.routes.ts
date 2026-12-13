@@ -1,5 +1,5 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import { requireAuth }  from '../middleware/auth';
+import { requireAuth }  from '../../notification/middleware/auth';
 import { ticketCtrl }   from '../controllers/ticket.controller';
 
 const router = Router();

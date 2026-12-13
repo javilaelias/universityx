@@ -1,18 +1,14 @@
 import { Response }      from 'express';
 import { z }             from 'zod';
 import { ticketRepo }    from '../repositories/ticket.repository';
-import { env }           from '../config/env';
-import type { AuthRequest } from '../middleware/auth';
+import { notificationQueue } from '../../notification/queues';
+import { jobOptionsFor } from '../../notification/queues/events';
+import type { AuthRequest } from '../../notification/middleware/auth';
 
-const NOTIF_URL = env.NOTIFICATION_SERVICE_URL;
-
-async function notifyAsync(event: string, userId: string, email: string, data: Record<string, unknown>) {
-  fetch(`${NOTIF_URL}/notifications/trigger`, {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Internal-Token': env.INTERNAL_SERVICE_TOKEN },
-    body:    JSON.stringify({ event, userId, email, data }),
-  }).then(res => { if (!res.ok) console.error('[notify]', event, 'lms-service respondió', res.status); })
-    .catch(err => console.error('[notify]', err.message));
+// Encola en proceso (antes: POST /notifications/trigger). Sin await: un Redis caído no frena la respuesta.
+function notifyAsync(event: string, userId: string, email: string, data: Record<string, unknown>) {
+  notificationQueue.add('send', { event, userId, email, data, locale: 'es' }, jobOptionsFor(event))
+    .catch((err: Error) => console.error('[notify]', event, err.message));
 }
 
 const STATUSES = ['open', 'in_progress', 'waiting_user', 'resolved', 'closed'] as const;

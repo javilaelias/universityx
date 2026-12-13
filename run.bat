@@ -49,7 +49,7 @@ if not defined PGUP (
 
 echo  [2/4] Construyendo imagenes de a una (web al final y sola)...
 set "COMPOSE_PARALLEL_LIMIT=1"
-for %%S in (auth-service lms-service helpdesk-service sync-service credentials-service media-service web) do (
+for %%S in (auth-service lms-service sync-service credentials-service media-service web) do (
     echo        - %%S
     docker compose build %%S
     if errorlevel 1 (

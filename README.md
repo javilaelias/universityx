@@ -27,13 +27,13 @@ Estado vigente y pendientes: [`ESTADO_PROYECTO.md`](ESTADO_PROYECTO.md). Plan co
      de Docker/WSL):
      ```bash
      export COMPOSE_PARALLEL_LIMIT=1
-     for s in auth-service lms-service helpdesk-service sync-service credentials-service media-service web; do
+     for s in auth-service lms-service sync-service credentials-service media-service web; do
        docker compose build "$s"
      done
      docker compose up -d --wait
      ```
      El build de `web` acota el heap de Node con `NODE_BUILD_MEMORY_MB` (default 2048; se cambia en `.env`).
-   - **Perfiles:** sin perfiles levantan 9 servicios (BD, Redis, microservicios y web). `--profile ia` suma
+   - **Perfiles:** sin perfiles levantan 8 servicios (BD, Redis, microservicios y web). `--profile ia` suma
      `ai-service`, `mongodb` y `mongo-express`; `--profile tools`, `pgadmin` (o `COMPOSE_PROFILES=ia,tools` en
      `.env`). Sin `ia`, el dashboard muestra las recomendaciones vacías.
 3. Abrir http://localhost:3300 (puerto `WEB_PORT`; el 3000 queda libre para otros proyectos).
@@ -48,8 +48,8 @@ Puertos por defecto de `docker-compose.yml`; los marcados con `*` se cambian en 
 - `web` — Next.js — **3000**\*
 - `auth-service` — login, JWT, refresh tokens, SSO SAML (opcional) — **4001**
 - `lms-service` — cursos, módulos, matrículas, progreso, quizzes, dashboard — **4002**; notificaciones
-  (`/notifications/*`: cola BullMQ, in-app, email y push) publicadas además en **4003**
-- `helpdesk-service` — tickets y mensajes — **4004**
+  (`/notifications/*`: cola BullMQ, in-app, email y push) publicadas además en **4003**; tickets y mensajes
+  (`/api/tickets*`) en **4004**
 - `sync-service` — reconciliación offline con idempotency keys — **4005**
 - `ai-service` — perfiles y recomendaciones (Python/FastAPI) — **4006** (perfil `ia`)
 - `credentials-service` — Open Badges 3.0 y PDF — **4007**

@@ -1,0 +1,259 @@
+{
+  "lista sin JWT": {
+    "status": 401,
+    "body": {
+      "message": "Token requerido"
+    }
+  },
+  "lista con JWT inválido": {
+    "status": 401,
+    "body": {
+      "message": "Token inválido"
+    }
+  },
+  "lista": {
+    "status": 200,
+    "body": {
+      "tickets": [
+        {
+          "id": "string",
+          "user_id": "string",
+          "category": "string",
+          "subject": "string",
+          "description": "string",
+          "status": "string",
+          "priority": "string",
+          "assigned_to": "null",
+          "resolved_at": "null",
+          "created_at": "string",
+          "updated_at": "string",
+          "user_name": "string",
+          "user_email": "string"
+        }
+      ],
+      "total": "number",
+      "page": "number",
+      "totalPages": "number"
+    }
+  },
+  "alta inválida": {
+    "status": 400,
+    "body": {
+      "message": "Datos inválidos",
+      "errors": {
+        "formErrors": [],
+        "fieldErrors": {
+          "category": [
+            "string"
+          ],
+          "subject": [
+            "string"
+          ],
+          "description": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "alta": {
+    "status": 201,
+    "body": {
+      "ticket": {
+        "id": "string",
+        "user_id": "string",
+        "category": "string",
+        "subject": "string",
+        "description": "string",
+        "status": "string",
+        "priority": "string",
+        "assigned_to": "null",
+        "resolved_at": "null",
+        "created_at": "string",
+        "updated_at": "string",
+        "user_name": "string",
+        "user_email": "string"
+      }
+    }
+  },
+  "cola de alumno": {
+    "status": 403,
+    "body": {
+      "message": "Solo soporte"
+    }
+  },
+  "cola con estado inválido": {
+    "status": 400,
+    "body": {
+      "message": "Parámetros inválidos"
+    }
+  },
+  "cola": {
+    "status": 200,
+    "body": {
+      "tickets": [
+        {
+          "id": "string",
+          "user_id": "string",
+          "category": "string",
+          "subject": "string",
+          "description": "string",
+          "status": "string",
+          "priority": "string",
+          "assigned_to": "null",
+          "resolved_at": "null",
+          "created_at": "string",
+          "updated_at": "string",
+          "user_name": "string",
+          "user_email": "string"
+        }
+      ],
+      "total": "number",
+      "page": "number",
+      "totalPages": "number"
+    }
+  },
+  "id no UUID": {
+    "status": 400,
+    "body": {
+      "message": "Id inválido"
+    }
+  },
+  "detalle inexistente": {
+    "status": 404,
+    "body": {
+      "message": "Ticket no encontrado"
+    }
+  },
+  "detalle": {
+    "status": 200,
+    "body": {
+      "ticket": {
+        "id": "string",
+        "user_id": "string",
+        "category": "string",
+        "subject": "string",
+        "description": "string",
+        "status": "string",
+        "priority": "string",
+        "assigned_to": "null",
+        "resolved_at": "null",
+        "created_at": "string",
+        "updated_at": "string",
+        "user_name": "string",
+        "user_email": "string"
+      },
+      "messages": [
+        {
+          "id": "string",
+          "ticket_id": "string",
+          "author_id": "string",
+          "author_name": "string",
+          "author_role": "string",
+          "body": "string",
+          "is_internal": "boolean",
+          "created_at": "string"
+        }
+      ]
+    }
+  },
+  "mensaje inválido": {
+    "status": 400,
+    "body": {
+      "message": "Datos inválidos",
+      "errors": {
+        "formErrors": [],
+        "fieldErrors": {
+          "body": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "mensaje de soporte": {
+    "status": 201,
+    "body": {
+      "message": {
+        "id": "string",
+        "ticket_id": "string",
+        "author_id": "string",
+        "author_name": "string",
+        "author_role": "string",
+        "body": "string",
+        "is_internal": "boolean",
+        "created_at": "string"
+      }
+    }
+  },
+  "mensaje a ticket inexistente": {
+    "status": 404,
+    "body": {
+      "message": "Ticket no encontrado"
+    }
+  },
+  "estado por alumno": {
+    "status": 403,
+    "body": {
+      "message": "Solo soporte puede cambiar el estado"
+    }
+  },
+  "estado inválido": {
+    "status": 400,
+    "body": {
+      "message": "Datos inválidos",
+      "errors": {
+        "formErrors": [],
+        "fieldErrors": {
+          "status": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "estado inexistente": {
+    "status": 404,
+    "body": {
+      "message": "Ticket no encontrado"
+    }
+  },
+  "estado": {
+    "status": 200,
+    "body": {
+      "ticket": {
+        "id": "string",
+        "user_id": "string",
+        "category": "string",
+        "subject": "string",
+        "description": "string",
+        "status": "string",
+        "priority": "string",
+        "assigned_to": "null",
+        "resolved_at": "null",
+        "created_at": "string",
+        "updated_at": "string",
+        "user_name": "string",
+        "user_email": "string"
+      }
+    }
+  },
+  "ruta desconocida sin JWT": {
+    "status": 401,
+    "body": {
+      "message": "Token requerido"
+    }
+  },
+  "ruta desconocida": {
+    "status": 404,
+    "body": {
+      "message": "Not found"
+    }
+  },
+  "cuerpo demasiado grande": {
+    "status": 413,
+    "body": {
+      "message": "Solicitud inválida"
+    }
+  }
+}

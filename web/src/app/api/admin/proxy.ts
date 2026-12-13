@@ -6,7 +6,7 @@ import { forwardedForHeader }        from '@/lib/client-ip';
 export const SERVICES = {
   auth:     process.env.AUTH_SERVICE_URL     ?? 'http://localhost:4001',
   lms:      process.env.LMS_SERVICE_URL      ?? 'http://localhost:4002',
-  helpdesk: process.env.HELPDESK_SERVICE_URL ?? 'http://localhost:4004',
+  helpdesk: process.env.HELPDESK_SERVICE_URL ?? 'http://localhost:4002',
 } as const;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

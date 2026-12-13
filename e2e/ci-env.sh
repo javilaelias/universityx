@@ -32,7 +32,6 @@ write auth-service         4001 "JWT_EXPIRES_IN=15m" "JWT_REFRESH_SECRET=$JWT_RE
                                 "JWT_REFRESH_EXPIRES_IN=7d" "ALLOWED_ORIGINS=$ORIGIN" "$INTERNAL"
 write lms-service          4002 "ALLOWED_ORIGINS=$ORIGIN" "CDN_BASE_URL=$MEDIA_URL" "CACHE_TTL_SEC=60" \
                                 "SMTP_HOST=console" "SMTP_FROM=e2e@localhost" "$INTERNAL"
-write helpdesk-service     4004 "NOTIFICATION_SERVICE_URL=http://lms-service:4002" "$INTERNAL"
 write sync-service         4005
 write ai-service           4006
 write credentials-service  4007 "ISSUER_URL=$ORIGIN"

@@ -7,7 +7,7 @@
 ## Estado (2026-12-06)
 
 - **Versión:** **v1.0.0** cerrada (2026-12-06, Propuesta A; ámbito comercial, white-label). Notas: `docs/08-notas-v1.0.0.md`.
-- **Backend:** 7 servicios — auth `4001`, lms `4002` (+ notificaciones en `4003`), helpdesk `4004`, sync `4005`,
+- **Backend:** 6 servicios — auth `4001`, lms `4002` (+ notificaciones `4003` y tickets `4004`), sync `4005`,
   ai `4006` (FastAPI, perfil `ia`), credentials `4007` (Open Badges 3.0 + PDF), media `4008` (FFmpeg/HLS).
   JWT solo HS256 en todos; `/notifications/trigger` exige `INTERNAL_SERVICE_TOKEN`.
 - **Web (Next.js 14):** 19 rutas en ES/EN (default ES) con selector y tema claro/oscuro (sigue al sistema, el toggle
@@ -20,13 +20,14 @@
 - **Auth:** recuperar contraseña, política de contraseñas, bloqueo tras 5 fallos, renovación del JWT en la web, headers de seguridad.
 - **Marca:** bloque `BRAND_*` del `.env` en web, emails, certificado PDF y PWA (`docs/07-marca.md`).
 - **Despliegue/respaldo:** `docs/06-despliegue.md` (VPS, staging con secretos solo del `.env`); `scripts/backup.sh` / `restore.sh` probados.
-- **Calidad:** Vitest en auth, lms, credentials, media, helpdesk y sync (CI corre los 6); E2E Playwright
+- **Calidad:** Vitest en auth, lms, credentials, media y sync (CI corre los 5); E2E Playwright
   (flujo crítico con clics hasta el certificado, recuperar contraseña, admin, i18n/tema, tema-movimiento, smoke de 19 rutas).
 - **Inducción (v1.1):** curso marcado como inducción con matrícula automática de usuarios nuevos (migración 010).
 - UC5 (`uc5-pwa-offline-cd`): la PWA muestra `/offline` sin red y no cachea `/api/`; `cd.yml` ya no escribe `.env`.
 - **UC4a (2026-12-13):** auditoría admin en `/admin`; falta aplicar la migración 012. Ver `uc4a-auditoria-admin`.
 - UC6 (`uc6-adr-consolidacion`): `adr/ADR-001-consolidacion-servicios.md` fija la consolidación a 4 servicios.
 - UC7 (`uc7-notification-en-lms`): notification es módulo de lms-service (4003 → lms); push FCM real sin probar.
+- UC8 (`uc8-helpdesk-en-lms`): helpdesk es módulo de lms (4004 → lms); cambiar estado de ticket ya no da 500.
 
 ## Pendientes
 

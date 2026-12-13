@@ -68,7 +68,7 @@ services:
 
   lms-service:
     build: !reset null
-    ports: !override ["127.0.0.1:${LMS_PORT:-4002}:4002", "127.0.0.1:${NOTIFICATION_PORT:-4003}:4002"]
+    ports: !override ["127.0.0.1:${LMS_PORT:-4002}:4002", "127.0.0.1:${NOTIFICATION_PORT:-4003}:4002", "127.0.0.1:${HELPDESK_PORT:-4004}:4002"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-lms-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
@@ -84,17 +84,6 @@ services:
       SMTP_FROM:    ${SMTP_FROM:-}    # vacío = BRAND_NAME <no-reply@universidadx.com>
       WEB_BASE_URL: *origin
       FCM_CREDENTIALS_FILE: ${FCM_CREDENTIALS_FILE:-}   # vacío = sin push (ver docs/06-despliegue.md)
-      INTERNAL_SERVICE_TOKEN: *internal
-
-  helpdesk-service:
-    build: !reset null
-    ports: !override ["127.0.0.1:${HELPDESK_PORT:-4004}:4004"]
-    image: "${REGISTRY:-ghcr.io/universidad-x}/ux-helpdesk-service:${IMAGE_TAG:-latest}"
-    env_file: !reset []
-    environment:
-      NODE_ENV:     production
-      DATABASE_URL: *pg_url
-      JWT_SECRET:   *jwt
       INTERNAL_SERVICE_TOKEN: *internal
 
   sync-service:

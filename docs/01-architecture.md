@@ -19,7 +19,7 @@ graph TB
         LMS["lms-service\nCursos · Módulos · Contenido\nDrip Release · Quizzes"]
         SYNC["sync-service\nReconciliación Offline\nMerge de Conflictos\nIdempotency Keys"]
         NOTIF["lms-service · módulo notification\nFCM Push · Email\nSMS · Scheduling"]
-        HELPDESK["helpdesk-service\nTickets · Chat en Vivo\nChatbot con IA (RAG)"]
+        HELPDESK["lms-service · módulo helpdesk\nTickets · Chat en Vivo\nChatbot con IA (RAG)"]
         CREDS["credentials-service\nBadges · Certificados\nEmisión Blockchain"]
         AI["ai-service\nPerfil de Aprendizaje\nRutas Adaptativas\nAnálisis de Desempeño"]
         MEDIA["media-service\nUpload · Transcoding HLS\nSubtítulos Automáticos"]

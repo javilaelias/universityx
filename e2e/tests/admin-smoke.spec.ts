@@ -46,3 +46,16 @@ test('admin: un estudiante no entra y la API responde 403', async ({ page }) => 
   const res = await page.request.get('/api/admin/users');
   expect(res.status()).toBe(403);
 });
+
+test('admin: cambiar el estado de un ticket', async ({ page }) => {
+  await login(page, ADMIN.email, ADMIN.password);
+  await expect(page).toHaveURL(/\/dashboard/);
+  const created = await page.request.post('/api/tickets', {
+    data: { category: 'technical', subject: 'E2E estado de ticket', description: 'Descripción del ticket de estado.' },
+  });
+  expect(created.status()).toBe(201);
+  const { id } = (await created.json()).ticket;
+  const res = await page.request.put(`/api/admin/tickets/${id}/status`, { data: { status: 'resolved' } });
+  expect(res.status()).toBe(200);
+  expect((await res.json()).ticket.resolved_at).toBeTruthy();
+});

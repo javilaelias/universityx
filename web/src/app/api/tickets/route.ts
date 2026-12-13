@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession }          from 'next-auth';
 import { authOptions }               from '@/lib/auth';
 
-const HELPDESK = process.env.HELPDESK_SERVICE_URL ?? 'http://localhost:4004';
+const HELPDESK = process.env.HELPDESK_SERVICE_URL ?? 'http://localhost:4002';
 
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
