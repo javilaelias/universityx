@@ -43,6 +43,7 @@
 - UC2 hecho (`uc2-android-configurable`): URLs y marca del APK por propiedades de Gradle (`docs/07-marca.md`); release exige HTTPS.
 - UC9a hecho (`uc9a-contrato-sync`): Android sincroniza con el contrato del servidor y el % del curso ya es correcto; sin probar en teléfono.
 - UC10 hecho (`uc10-ai-fuera`): sin ai-service ni MongoDB; dashboard solo con lms. Export en `backups/`, volumen intacto.
+- UC4b (`uc4b-revocacion-jwt`): desactivar o cambiar rol corta el access JWT (≤10 s) y la sesión web; auth crea la columna 013 al arrancar.
 - Acciones manuales: `PENDIENTES-USUARIO.md` (M2 `git pull` en la PC del cuarto sigue abierto).
 
 ## Cierre de lote v1.0.0 (2026-12-06)

@@ -13,6 +13,7 @@ export interface MediaJob {
 }
 
 export interface JwtPayload {
+  tv?:   number;
   sub:  string;
   role: string;
   [key: string]: unknown;

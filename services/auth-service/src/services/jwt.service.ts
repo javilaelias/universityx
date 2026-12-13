@@ -12,11 +12,12 @@ const REFRESH_SECRET    = env.JWT_REFRESH_SECRET ?? env.JWT_SECRET + '_refresh';
 export function generateTokenPair(
   userId: string,
   email:  string,
-  role:   UserRole
+  role:   UserRole,
+  tokenVersion = 0
 ): TokenPair & { tokenId: string } {
   const tokenId = randomUUID();
 
-  const accessPayload: JwtPayload = { sub: userId, email, role };
+  const accessPayload: JwtPayload = { sub: userId, email, role, tv: tokenVersion };
   const refreshPayload: RefreshTokenPayload = { sub: userId, tokenId };
 
   const accessToken = jwt.sign(accessPayload, env.JWT_SECRET, {

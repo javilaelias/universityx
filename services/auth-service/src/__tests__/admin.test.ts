@@ -164,6 +164,8 @@ describe('PATCH /auth/admin/users/:id', () => {
     expect(res.status).toBe(200);
     expect(res.body.user.role).toBe('support');
     expect(revokeAllUserTokens).toHaveBeenCalledWith(TARGET_ID);
+    // token_version sube en el mismo UPDATE: los access JWT ya emitidos dejan de valer.
+    expect(clientQuery.mock.calls[2][1]).toEqual([TARGET_ID, 'support', null, 1]);
   });
 
   it('400 al modificarse a sí mismo', async () => {
@@ -286,6 +288,8 @@ describe('auditoría de administración', () => {
   it('sin cambio real no deja fila', async () => {
     await patch({ role: 'student', isActive: true });
     expect(auditCalls()).toHaveLength(0);
+    const update = clientQuery.mock.calls.find(([sql]) => String(sql).includes('token_version'));
+    expect(update?.[1]).toEqual([TARGET_ID, 'student', true, 0]);
   });
 
   it('si falla el rastro, la petición falla (500) y no se revocan sesiones', async () => {

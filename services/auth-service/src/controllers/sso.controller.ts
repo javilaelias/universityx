@@ -25,7 +25,7 @@ export const exchangeCodeSchema = z.object({
 
 function sanitize(user: User) {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { sso_subject_id: _sid, ...safe } = user as User & { password_hash?: string };
+  const { sso_subject_id: _sid, token_version: _tv, ...safe } = user as User & { password_hash?: string };
   return safe;
 }
 
@@ -104,7 +104,7 @@ export async function provision(req: Request, res: Response, next: NextFunction)
     }
 
     const { accessToken, refreshToken, expiresIn, tokenId } =
-      generateTokenPair(user.id, user.email, user.role);
+      generateTokenPair(user.id, user.email, user.role, user.token_version);
     await storeRefreshToken(user.id, tokenId);
 
     res.json({ user: sanitize(user), accessToken, refreshToken, expiresIn });
@@ -206,7 +206,7 @@ export async function samlCallback(req: Request, res: Response, next: NextFuncti
     }
 
     const { accessToken, refreshToken, tokenId } =
-      generateTokenPair(user.id, user.email, user.role);
+      generateTokenPair(user.id, user.email, user.role, user.token_version);
     await storeRefreshToken(user.id, tokenId);
 
     // Código de un solo uso (TTL 2 min) para que el front lo canjee por sesión NextAuth

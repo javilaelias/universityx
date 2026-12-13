@@ -34,6 +34,29 @@ export default function SessionKeeper() {
   const error = session?.error;
   const triedWithoutExpiry = useRef(false);
 
+  // Cuenta desactivada o rol cambiado: el backend responde 401 y la sesión web se cierra.
+  useEffect(() => {
+    if (status !== 'authenticated') return;
+    let closing = false;
+    const check = async () => {
+      try {
+        const res = await fetch('/api/session-check', { cache: 'no-store' });
+        const { revoked } = await res.json();
+        if (revoked && !closing) {
+          closing = true;
+          await signOut({ callbackUrl: '/login?error=SessionRevoked' });
+        }
+      } catch { /* sin red: se reintenta en el próximo chequeo */ }
+    };
+    void check();
+    const timer = setInterval(() => void check(), CHECK_EVERY_MS);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, [status]);
+
   useEffect(() => {
     if (status !== 'authenticated') return;
     if (error) {

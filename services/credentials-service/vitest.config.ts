@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     globals:     true,
     environment: 'node',
+    setupFiles:  ['./src/__tests__/setup.ts'],
     env: {
       NODE_ENV:     'test',
       DATABASE_URL: 'postgresql://test:test@localhost:5432/test_db',

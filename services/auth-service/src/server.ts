@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { app } from './app';
-import { connectPostgres } from './db/postgres';
+import { connectPostgres, query } from './db/postgres';
 import { connectRedis } from './db/redis';
 import { env } from './config/env';
 
@@ -9,6 +9,8 @@ async function start() {
 
   await connectPostgres();
   await connectRedis();
+  // Migración 013: initdb no corre sobre un volumen con datos. Sin la columna no hay login.
+  await query('ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 0');
 
   app.listen(env.PORT, () => {
     console.log(`✓  Escuchando en http://localhost:${env.PORT}`);

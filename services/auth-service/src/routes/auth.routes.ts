@@ -80,6 +80,8 @@ authRoutes.post('/sso/callback',
 
 // ── Rutas autenticadas ────────────────────────────────────────────────────────
 authRoutes.get('/me',          apiLimiter, requireAuth, me);
+// Lo consulta la web por cada sesión abierta (una sola IP): sin limitador, como /refresh.
+authRoutes.get('/session',     requireAuth, (_req, res) => { res.status(204).end(); });
 authRoutes.post('/logout-all', apiLimiter, requireAuth, logoutAll);
 
 // ── Administración (solo rol admin) ───────────────────────────────────────────

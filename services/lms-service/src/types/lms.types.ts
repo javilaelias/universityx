@@ -99,6 +99,7 @@ export interface QuizAttempt {
 
 // ── JwtPayload (compartido con auth-service) ──────────────────────────────────
 export interface JwtPayload {
+  tv?:   number;
   sub:   string;
   email: string;
   role:  UserRole;

@@ -11,6 +11,7 @@ export interface User {
   sso_provider:          string | null;
   sso_subject_id:        string | null;
   is_active:             boolean;
+  token_version:         number;
   timezone:              string;
   language:              string;
   dark_mode_enabled:     boolean;
@@ -28,6 +29,7 @@ export interface JwtPayload {
   sub:   string;  // user id
   email: string;
   role:  UserRole;
+  tv?:   number;
   iat?:  number;
   exp?:  number;
 }

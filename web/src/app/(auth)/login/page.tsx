@@ -162,6 +162,12 @@ function LoginContent() {
             </Link>
           </div>
 
+          {!error && params.get('error') === 'SessionRevoked' && (
+            <p role="alert" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+              {t('login.session_revoked')}
+            </p>
+          )}
+
           {error && (
             <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">
               {error}

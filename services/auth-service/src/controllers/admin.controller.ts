@@ -171,20 +171,24 @@ export async function updateUser(req: Request, res: Response, next: NextFunction
       );
       if (!prev) return null;
 
+      const roleChanged   = role !== undefined && role !== prev.role;
+      const activeChanged = isActive !== undefined && isActive !== prev.is_active;
+      // Subir token_version revoca los access JWT ya emitidos.
       const { rows } = await client.query<User>(
         `UPDATE users
          SET    role      = COALESCE($2, role),
                 is_active = COALESCE($3, is_active),
+                token_version = token_version + $4::int,
                 updated_at = NOW()
          WHERE  id = $1
          RETURNING ${USER_COLUMNS}`,
-        [id, role ?? null, isActive ?? null]
+        [id, role ?? null, isActive ?? null, roleChanged || activeChanged ? 1 : 0]
       );
       // Una fila por cambio efectivo.
-      if (role !== undefined && role !== prev.role) {
+      if (roleChanged) {
         await writeAudit(client, req, 'user.role_change', id, { role: prev.role }, { role });
       }
-      if (isActive !== undefined && isActive !== prev.is_active) {
+      if (activeChanged) {
         await writeAudit(client, req, isActive ? 'user.activate' : 'user.deactivate', id,
           { isActive: prev.is_active }, { isActive });
       }

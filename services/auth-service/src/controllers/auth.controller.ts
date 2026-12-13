@@ -42,7 +42,7 @@ const LOCKED_MESSAGE =
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function sanitizeUser(user: User & { password_hash?: string }) {
-  const { password_hash: _, ...safe } = user;
+  const { password_hash: _, token_version: _tv, ...safe } = user;
   return safe;
 }
 
@@ -66,7 +66,7 @@ export async function register(req: Request, res: Response, next: NextFunction) 
     const { rows } = await query<User>(
       `INSERT INTO users (email, full_name, role, is_active)
        VALUES ($1, $2, 'student', true)
-       RETURNING id, email, full_name, role, avatar_url, is_active, created_at`,
+       RETURNING id, email, full_name, role, avatar_url, is_active, token_version, created_at`,
       [email, fullName]
     );
     const user = rows[0];
@@ -78,7 +78,7 @@ export async function register(req: Request, res: Response, next: NextFunction) 
     );
 
     const { accessToken, refreshToken, expiresIn, tokenId } =
-      generateTokenPair(user.id, user.email, user.role);
+      generateTokenPair(user.id, user.email, user.role, user.token_version);
 
     await storeRefreshToken(user.id, tokenId);
 
@@ -106,7 +106,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     }
 
     const { rows } = await query<User & { password_hash: string }>(
-      `SELECT u.id, u.email, u.full_name, u.role, u.avatar_url, u.is_active, u.created_at,
+      `SELECT u.id, u.email, u.full_name, u.role, u.avatar_url, u.is_active, u.token_version, u.created_at,
               uc.password_hash
        FROM   users u
        LEFT   JOIN user_credentials uc ON uc.user_id = u.id
@@ -139,7 +139,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     await query('UPDATE users SET last_login_at = NOW() WHERE id = $1', [user.id]);
 
     const { accessToken, refreshToken, expiresIn, tokenId } =
-      generateTokenPair(user.id, user.email, user.role);
+      generateTokenPair(user.id, user.email, user.role, user.token_version);
 
     await storeRefreshToken(user.id, tokenId);
 
@@ -176,7 +176,7 @@ export async function refresh(req: Request, res: Response, next: NextFunction) {
     await revokeRefreshToken(payload.sub, payload.tokenId);
 
     const { rows } = await query<User>(
-      `SELECT id, email, role FROM users WHERE id = $1 AND is_active = true`,
+      `SELECT id, email, role, token_version FROM users WHERE id = $1 AND is_active = true`,
       [payload.sub]
     );
 
@@ -187,7 +187,7 @@ export async function refresh(req: Request, res: Response, next: NextFunction) {
 
     const user = rows[0];
     const { accessToken, refreshToken: newRefreshToken, expiresIn, tokenId } =
-      generateTokenPair(user.id, user.email, user.role);
+      generateTokenPair(user.id, user.email, user.role, user.token_version);
 
     await storeRefreshToken(user.id, tokenId);
 
