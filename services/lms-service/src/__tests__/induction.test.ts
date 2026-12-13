@@ -16,7 +16,10 @@ vi.mock('../db/redis', () => ({
   cacheInvalidate: vi.fn().mockResolvedValue(undefined),
 }));
 
+vi.mock('../modules/notification/notify', () => ({ notifyEnrollment: vi.fn() }));
+
 import { app } from '../app';
+import { notifyEnrollment } from '../modules/notification/notify';
 import { query } from '../db/postgres';
 import { cacheInvalidate } from '../db/redis';
 import { ensureInductionEnrollments } from '../repositories/enrollment.repository';
@@ -32,8 +35,8 @@ beforeEach(() => vi.resetAllMocks());
 
 describe('ensureInductionEnrollments', () => {
   it('solo matricula usuarios creados desde induction_since, idempotente y en cursos publicados', async () => {
-    q.mockResolvedValueOnce({ rowCount: 1, rows: [] } as any);
-    expect(await ensureInductionEnrollments(USER_ID)).toBe(1);
+    q.mockResolvedValueOnce({ rows: [{ course_id: COURSE_ID }] } as any);
+    expect(await ensureInductionEnrollments(USER_ID)).toEqual([COURSE_ID]);
     const sql = q.mock.calls[0][0] as string;
     expect(sql).toContain('u.created_at >= c.induction_since');
     expect(sql).toContain('c.is_published = true');
@@ -44,13 +47,14 @@ describe('ensureInductionEnrollments', () => {
 
 describe('GET /api/enrollments', () => {
   it('matricula en inducción antes de listar e invalida el dashboard', async () => {
-    q.mockResolvedValueOnce({ rowCount: 1, rows: [] } as any)   // ensure
+    q.mockResolvedValueOnce({ rows: [{ course_id: COURSE_ID }] } as any) // ensure
      .mockResolvedValueOnce({ rows: [{ course_id: COURSE_ID }] } as any); // list
     const res = await request(app).get('/api/enrollments').set('Authorization', auth('student'));
     expect(res.status).toBe(200);
     expect(res.body.enrollments).toHaveLength(1);
     expect((q.mock.calls[0][0] as string)).toContain('INSERT INTO enrollments');
     expect(cacheInvalidate).toHaveBeenCalledWith(`dashboard:${USER_ID}`);
+    expect(notifyEnrollment).toHaveBeenCalledWith(USER_ID, COURSE_ID);
   });
 
   it('si la auto-matrícula falla, igual lista', async () => {
@@ -62,7 +66,7 @@ describe('GET /api/enrollments', () => {
 
 describe('GET /api/dashboard', () => {
   it('matricula la inducción antes de consultar el dashboard', async () => {
-    q.mockResolvedValueOnce({ rowCount: 1, rows: [] } as any)
+    q.mockResolvedValueOnce({ rows: [{ course_id: COURSE_ID }] } as any)
      .mockResolvedValue({ rows: [{ full_name: 'Nuevo', avatar_url: null, streak_days: 0, total_badges: 0 }] } as any);
     const res = await request(app).get('/api/dashboard').set('Authorization', auth('student'));
     expect(res.status).toBe(200);

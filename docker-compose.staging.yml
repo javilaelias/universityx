@@ -118,6 +118,9 @@ services:
       JWT_SECRET:   *jwt
       ISSUER_URL:   ${ISSUER_URL:-https://universidadx.com}
       ISSUER_NAME:  ${ISSUER_NAME:-}  # vacío = BRAND_NAME
+      NOTIFICATION_SERVICE_URL: http://lms-service:4002
+      INTERNAL_SERVICE_TOKEN: *internal
+      WEB_BASE_URL: *origin
 
   media-service:
     build: !reset null

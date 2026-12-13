@@ -62,12 +62,13 @@ export async function findUserEnrollments(userId: string) {
   return rows;
 }
 
+// `created` distingue la matrícula nueva de la repetida (xmax = 0 solo en filas recién insertadas).
 export async function enroll(userId: string, courseId: string) {
-  const { rows } = await query<Enrollment>(
+  const { rows } = await query<Enrollment & { created: boolean }>(
     `INSERT INTO enrollments (user_id, course_id)
      VALUES ($1, $2)
      ON CONFLICT (user_id, course_id) DO UPDATE SET last_accessed_at = NOW()
-     RETURNING *`,
+     RETURNING *, (xmax = 0) AS created`,
     [userId, courseId]
   );
   return rows[0];
@@ -103,9 +104,9 @@ export async function updateProgressPct(userId: string, courseId: string) {
 }
 
 // Matricula al usuario en los cursos de inducción publicados creados para usuarios nuevos
-// (users.created_at >= induction_since: sin barrido retroactivo). Idempotente. Devuelve cuántas matrículas creó.
+// (users.created_at >= induction_since: sin barrido retroactivo). Idempotente. Devuelve los cursos en los que lo matriculó.
 export async function ensureInductionEnrollments(userId: string) {
-  const { rowCount } = await query(
+  const { rows } = await query<{ course_id: string }>(
     `INSERT INTO enrollments (user_id, course_id)
      SELECT u.id, c.id
      FROM   users u
@@ -113,8 +114,9 @@ export async function ensureInductionEnrollments(userId: string) {
                      AND c.induction_since IS NOT NULL
                      AND u.created_at >= c.induction_since
      WHERE  u.id = $1
-     ON CONFLICT (user_id, course_id) DO NOTHING`,
+     ON CONFLICT (user_id, course_id) DO NOTHING
+     RETURNING course_id`,
     [userId]
   );
-  return rowCount ?? 0;
+  return rows.map((r) => r.course_id);
 }

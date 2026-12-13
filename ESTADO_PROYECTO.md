@@ -28,6 +28,7 @@
 - UC6 (`uc6-adr-consolidacion`): `adr/ADR-001-consolidacion-servicios.md` fija la consolidación a 4 servicios.
 - UC7 (`uc7-notification-en-lms`): notification es módulo de lms-service (4003 → lms); push FCM real sin probar.
 - UC8 (`uc8-helpdesk-en-lms`): helpdesk es módulo de lms (4004 → lms); cambiar estado de ticket ya no da 500.
+- UC3 (`uc3-correos-reales`): correos ES/EN de matrícula y certificado según `users.language`; SMTP real sin probar (UM6).
 
 ## Pendientes
 

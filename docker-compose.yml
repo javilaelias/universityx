@@ -272,6 +272,9 @@ services:
     env_file: ./services/credentials-service/.env
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
+      NOTIFICATION_SERVICE_URL: http://lms-service:4002
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-ux_dev_internal_token_solo_desarrollo}   # default solo de desarrollo
+      WEB_BASE_URL: ${NEXTAUTH_URL:-http://localhost:${WEB_PORT:-3300}}
       <<: *brand
     ports:
       - "${CREDENTIALS_PORT:-4007}:4007"

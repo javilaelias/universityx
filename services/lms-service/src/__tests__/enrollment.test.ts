@@ -40,7 +40,10 @@ vi.mock('../repositories/course.repository', () => ({
   deleteContentItemById:    vi.fn(),
 }));
 
+vi.mock('../modules/notification/notify', () => ({ notifyEnrollment: vi.fn() }));
+
 import { app } from '../app';
+import { notifyEnrollment } from '../modules/notification/notify';
 import * as enrollRepo from '../repositories/enrollment.repository';
 import * as courseRepo from '../repositories/course.repository';
 
@@ -126,6 +129,20 @@ describe('POST /api/enrollments', () => {
 
     expect(res.status).toBe(201);
     expect(res.body.enrollment.course_id).toBe(COURSE_ID);
+  });
+
+  it.each([[true, 1], [false, 0]])('matrícula created=%s → %i correo(s), sin exponer `created`', async (created, calls) => {
+    mockCourseRepo.findCourseById.mockResolvedValueOnce(sampleCourse as any);
+    mockEnrollRepo.enroll.mockResolvedValueOnce({ ...sampleEnrollment, created } as any);
+
+    const res = await request(app)
+      .post('/api/enrollments')
+      .set('Authorization', `Bearer ${makeToken()}`)
+      .send({ courseId: COURSE_ID });
+
+    expect(res.status).toBe(201);
+    expect(res.body.enrollment).not.toHaveProperty('created');
+    expect(notifyEnrollment).toHaveBeenCalledTimes(calls);
   });
 
   it('returns 400 for invalid courseId (not a UUID)', async () => {

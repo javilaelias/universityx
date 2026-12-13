@@ -4,6 +4,7 @@ import { pool }                  from '../db/postgres';
 import { buildOpenBadge }        from '../lib/openbadges';
 import { streamCertificatePDF }  from '../lib/certificate-pdf';
 import { env }                   from '../config/env';
+import { notifyCertificateIssued } from '../lib/notify';
 import type { AuthRequest }      from '../middleware/auth';
 
 // userId solo lo indica un admin (por defecto, el del token); sin courseId se emiten todas las
@@ -18,7 +19,7 @@ type IssueResult = { status: number; body: Record<string, unknown> };
 async function issueOne(userId: string, courseId: string): Promise<IssueResult> {
   // Check enrollment progress
   const { rows: [enrollment] } = await pool.query(
-    `SELECT e.progress_pct, u.email, u.full_name, c.title, c.description
+    `SELECT e.progress_pct, u.email, u.full_name, u.language, c.title, c.description
      FROM   enrollments e
      JOIN   users   u ON u.id = e.user_id
      JOIN   courses c ON c.id = e.course_id
@@ -84,6 +85,15 @@ async function issueOne(userId: string, courseId: string): Promise<IssueResult> 
     `UPDATE enrollments SET certificate_issued = true WHERE user_id = $1 AND course_id = $2`,
     [userId, courseId],
   );
+
+  void notifyCertificateIssued({
+    userId,
+    email:       enrollment.email,
+    userName:    enrollment.full_name,
+    language:    enrollment.language,
+    courseTitle: enrollment.title,
+    userBadgeId: userBadge.id,
+  });
 
   return { status: 201, body: { userBadgeId: userBadge.id, issuedAt: userBadge.issued_at, credential } };
 }

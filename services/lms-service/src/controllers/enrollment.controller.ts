@@ -3,13 +3,16 @@ import { z } from 'zod';
 import * as enrollRepo from '../repositories/enrollment.repository';
 import { cacheGet, cacheSet, cacheInvalidate } from '../db/redis';
 import * as courseRepo  from '../repositories/course.repository';
+import { notifyEnrollment } from '../modules/notification/notify';
 
 // Matrícula automática de inducción. Un fallo se registra y no tumba la consulta.
 export async function autoEnrollInduction(userId: string) {
   try {
     const flag = `induction:checked:${userId}`;
     if (await cacheGet(flag)) return; // revisado hace poco: evita un INSERT por cada consulta
-    if (await enrollRepo.ensureInductionEnrollments(userId) > 0) await cacheInvalidate(`dashboard:${userId}`);
+    const enrolled = await enrollRepo.ensureInductionEnrollments(userId);
+    if (enrolled.length > 0) await cacheInvalidate(`dashboard:${userId}`);
+    for (const courseId of enrolled) void notifyEnrollment(userId, courseId);
     await cacheSet(flag, 1, 60);
   } catch (err) { console.error('[induction] auto-matrícula falló:', err); }
 }
@@ -38,7 +41,8 @@ export async function enrollInCourse(req: Request, res: Response, next: NextFunc
       return;
     }
 
-    const enrollment = await enrollRepo.enroll(req.user!.sub, courseId);
+    const { created, ...enrollment } = await enrollRepo.enroll(req.user!.sub, courseId);
+    if (created) void notifyEnrollment(req.user!.sub, courseId);
     res.status(201).json({ enrollment });
   } catch (err) { next(err); }
 }
