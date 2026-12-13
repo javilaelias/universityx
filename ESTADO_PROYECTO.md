@@ -25,6 +25,7 @@
 - **Inducción (v1.1):** curso marcado como inducción con matrícula automática de usuarios nuevos (migración 010).
 - UC5 (`uc5-pwa-offline-cd`): la PWA muestra `/offline` sin red y no cachea `/api/`; `cd.yml` ya no escribe `.env`.
 - **UC4a (2026-12-13):** auditoría admin en `/admin`; falta aplicar la migración 012. Ver `uc4a-auditoria-admin`.
+- UC6 (`uc6-adr-consolidacion`): `adr/ADR-001-consolidacion-servicios.md` fija la consolidación a 4 servicios.
 
 ## Pendientes
 
