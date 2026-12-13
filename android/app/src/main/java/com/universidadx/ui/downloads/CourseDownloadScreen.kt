@@ -1,5 +1,7 @@
 package com.universidadx.ui.downloads
 
+import androidx.compose.ui.res.stringResource
+import com.universidadx.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -34,9 +36,9 @@ fun CourseDownloadScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Contenido descargado") },
+                title = { Text(stringResource(R.string.downloads_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, "Volver") }
+                    IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, stringResource(R.string.back)) }
                 },
                 actions = {
                     if (pendingCount > 0) {
@@ -70,7 +72,7 @@ fun CourseDownloadScreen(
                     if (state.items.isEmpty()) {
                         item {
                             Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                                Text("No hay contenido disponible para descarga.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(stringResource(R.string.downloads_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -117,11 +119,11 @@ private fun DownloadItemRow(
                 Text(item.title, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp)
                 Text(
                     text     = when (item.status) {
-                        DownloadStatus.COMPLETED   -> "Disponible offline · ${item.sizeBytes / 1024 / 1024} MB"
-                        DownloadStatus.DOWNLOADING -> "${item.downloadedBytes / 1024 / 1024} / ${item.sizeBytes / 1024 / 1024} MB"
-                        DownloadStatus.FAILED      -> "Error — toca para reintentar"
-                        DownloadStatus.PENDING     -> "En cola..."
-                        DownloadStatus.PAUSED      -> "Pausado"
+                        DownloadStatus.COMPLETED   -> stringResource(R.string.download_completed, item.sizeBytes / 1024 / 1024)
+                        DownloadStatus.DOWNLOADING -> stringResource(R.string.download_progress, item.downloadedBytes / 1024 / 1024, item.sizeBytes / 1024 / 1024)
+                        DownloadStatus.FAILED      -> stringResource(R.string.download_failed)
+                        DownloadStatus.PENDING     -> stringResource(R.string.download_pending)
+                        DownloadStatus.PAUSED      -> stringResource(R.string.download_paused)
                     },
                     fontSize = 12.sp,
                     color    = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -131,13 +133,13 @@ private fun DownloadItemRow(
             // Action button
             when (item.status) {
                 DownloadStatus.COMPLETED   ->
-                    IconButton(onClick = { onDelete(item) }) { Icon(Icons.Default.DeleteOutline, "Eliminar") }
+                    IconButton(onClick = { onDelete(item) }) { Icon(Icons.Default.DeleteOutline, stringResource(R.string.delete)) }
                 DownloadStatus.DOWNLOADING ->
-                    IconButton(onClick = { onCancel(item) }) { Icon(Icons.Default.Close, "Cancelar") }
+                    IconButton(onClick = { onCancel(item) }) { Icon(Icons.Default.Close, stringResource(R.string.cancel)) }
                 DownloadStatus.FAILED,
                 DownloadStatus.PENDING,
                 DownloadStatus.PAUSED      ->
-                    IconButton(onClick = { onDownload(item) }) { Icon(Icons.Default.FileDownload, "Descargar") }
+                    IconButton(onClick = { onDownload(item) }) { Icon(Icons.Default.FileDownload, stringResource(R.string.download)) }
             }
         }
     }

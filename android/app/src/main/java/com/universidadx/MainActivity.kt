@@ -3,7 +3,7 @@ package com.universidadx
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
+import com.universidadx.ui.theme.UniversidadXTheme
 import androidx.navigation.compose.rememberNavController
 import com.universidadx.auth.TokenManager
 import com.universidadx.ui.navigation.NavGraph
@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            UniversidadXTheme {
                 val navController     = rememberNavController()
                 val startDestination  = if (tokenManager.isLoggedIn) Screen.Courses.route else Screen.Login.route
                 NavGraph(navController = navController, startDestination = startDestination)

@@ -32,6 +32,7 @@
   Lotes 2 (multi-tenant) y 3 (SSO, SCORM/xAPI, reportes) pospuestos hasta el primer cliente (UM1). Cola v1.0.0: `docs/cola-v1-0-0.md`.
 - UC0 hecho (`uc0-dashboard-fechas`): dashboard sin crash con tareas pendientes. `due_date` sigue NULL: la web muestra «Hoy».
 - UC1a hecho (`uc1a-gradle-wrapper`): `./gradlew assembleDebug` compila; en esta PC exige `JAVA_HOME` y `ANDROID_HOME` explícitos.
+- UC1b hecho (`uc1b-android-i18n-tema`): Android en ES/EN y claro/oscuro según el dispositivo; sin probar en pantalla.
 - Acciones manuales: `PENDIENTES-USUARIO.md` (M2 `git pull` en la PC del cuarto sigue abierto).
 
 ## Cierre de lote v1.0.0 (2026-12-06)

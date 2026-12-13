@@ -1,5 +1,7 @@
 package com.universidadx.ui.login
 
+import androidx.compose.ui.res.stringResource
+import com.universidadx.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -44,13 +46,13 @@ fun LoginScreen(
                 verticalArrangement   = Arrangement.spacedBy(16.dp),
                 horizontalAlignment   = Alignment.CenterHorizontally,
             ) {
-                Text("Universidad X", fontWeight = FontWeight.Bold, fontSize = 24.sp)
-                Text("Inicia sesión para continuar", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+                Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold, fontSize = 24.sp)
+                Text(stringResource(R.string.login_subtitle), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
 
                 OutlinedTextField(
                     value         = email,
                     onValueChange = { email = it },
-                    label         = { Text("Correo electrónico") },
+                    label         = { Text(stringResource(R.string.login_email)) },
                     singleLine    = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     modifier      = Modifier.fillMaxWidth(),
@@ -60,7 +62,7 @@ fun LoginScreen(
                 OutlinedTextField(
                     value               = password,
                     onValueChange       = { password = it },
-                    label               = { Text("Contraseña") },
+                    label               = { Text(stringResource(R.string.login_password)) },
                     singleLine          = true,
                     visualTransformation = if (showPass) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions     = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -75,7 +77,7 @@ fun LoginScreen(
 
                 if (uiState is LoginUiState.Error) {
                     Text(
-                        text  = (uiState as LoginUiState.Error).message,
+                        text  = (uiState as LoginUiState.Error).let { it.message ?: stringResource(it.fallbackRes) },
                         color = MaterialTheme.colorScheme.error,
                         fontSize = 13.sp,
                     )
@@ -90,7 +92,7 @@ fun LoginScreen(
                     if (uiState is LoginUiState.Loading) {
                         CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
                     } else {
-                        Text("Iniciar sesión", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.login_submit), fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

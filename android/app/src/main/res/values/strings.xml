@@ -1,7 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Universidad X</string>
-    <string name="biometric_prompt_title">Autenticación biométrica</string>
-    <string name="biometric_prompt_subtitle">Verifica tu identidad para continuar</string>
+    <string name="app_name" translatable="false">Universidad X</string>
+    <string name="biometric_prompt_title">Acceso biométrico</string>
+    <string name="biometric_prompt_subtitle">Confirma tu identidad para ingresar</string>
+    <string name="biometric_prompt_description">Usa tu huella dactilar o reconocimiento facial</string>
     <string name="biometric_prompt_cancel">Cancelar</string>
+    <string name="login_subtitle">Inicia sesión para continuar</string>
+    <string name="login_email">Correo electrónico</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_submit">Iniciar sesión</string>
+    <string name="login_error_empty_fields">Completa todos los campos</string>
+    <string name="login_error_credentials">Credenciales incorrectas</string>
+    <string name="courses_title">Mis Cursos</string>
+    <string name="courses_search">Buscar cursos…</string>
+    <string name="courses_enroll">Matricularse</string>
+    <string name="level_all">Todos</string>
+    <string name="level_beginner">Básico</string>
+    <string name="level_intermediate">Intermedio</string>
+    <string name="level_advanced">Avanzado</string>
+    <string name="error_with_message">Error: %1$s</string>
+    <string name="error_network">Error de red</string>
+    <string name="error_unknown">Error desconocido</string>
+    <string name="retry">Reintentar</string>
+    <string name="back">Volver</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Eliminar</string>
+    <string name="download">Descargar</string>
+    <string name="downloads_title">Contenido descargado</string>
+    <string name="downloads_empty">No hay contenido disponible para descarga.</string>
+    <string name="download_completed">Disponible offline · %1$d MB</string>
+    <string name="download_progress">%1$d / %2$d MB</string>
+    <string name="download_failed">Error: toca para reintentar</string>
+    <string name="download_pending">En cola…</string>
+    <string name="download_paused">Pausado</string>
+    <string name="video_error_no_source">Sin fuente de video</string>
 </resources>

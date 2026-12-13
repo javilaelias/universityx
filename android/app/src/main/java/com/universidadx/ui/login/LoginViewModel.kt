@@ -1,5 +1,7 @@
 package com.universidadx.ui.login
 
+import androidx.annotation.StringRes
+import com.universidadx.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.universidadx.auth.TokenManager
@@ -16,7 +18,7 @@ sealed class LoginUiState {
     object Idle    : LoginUiState()
     object Loading : LoginUiState()
     object Success : LoginUiState()
-    data class Error(val message: String) : LoginUiState()
+    data class Error(@StringRes val fallbackRes: Int, val message: String? = null) : LoginUiState()
 }
 
 @HiltViewModel
@@ -33,7 +35,7 @@ class LoginViewModel @Inject constructor(
 
     fun login(email: String, password: String) {
         if (email.isBlank() || password.isBlank()) {
-            _uiState.value = LoginUiState.Error("Completa todos los campos")
+            _uiState.value = LoginUiState.Error(R.string.login_error_empty_fields)
             return
         }
         viewModelScope.launch {
@@ -47,7 +49,7 @@ class LoginViewModel @Inject constructor(
                 pushRegistrar.registerCurrent()
                 LoginUiState.Success
             } catch (e: Exception) {
-                LoginUiState.Error(e.message ?: "Credenciales incorrectas")
+                LoginUiState.Error(R.string.login_error_credentials, e.message)
             }
         }
     }

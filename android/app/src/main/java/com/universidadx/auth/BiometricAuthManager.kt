@@ -1,5 +1,6 @@
 package com.universidadx.auth
 
+import com.universidadx.R
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -92,9 +93,9 @@ class BiometricAuthManager(
         )
 
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Acceso biométrico")
-            .setSubtitle("Confirma tu identidad para ingresar")
-            .setDescription("Usa tu huella dactilar o reconocimiento facial")
+            .setTitle(context.getString(R.string.biometric_prompt_title))
+            .setSubtitle(context.getString(R.string.biometric_prompt_subtitle))
+            .setDescription(context.getString(R.string.biometric_prompt_description))
             .setAllowedAuthenticators(BIOMETRIC_STRONG or DEVICE_CREDENTIAL)
             .build()
 

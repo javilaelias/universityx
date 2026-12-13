@@ -1,5 +1,7 @@
 package com.universidadx.ui.video
 
+import androidx.annotation.StringRes
+import com.universidadx.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.universidadx.auth.TokenManager
@@ -14,7 +16,7 @@ import javax.inject.Inject
 sealed class VideoUiState {
     object Loading : VideoUiState()
     data class Ready(val uri: String, val startPosition: Long) : VideoUiState()
-    data class Error(val message: String) : VideoUiState()
+    data class Error(@StringRes val fallbackRes: Int, val message: String? = null) : VideoUiState()
 }
 
 @HiltViewModel
@@ -35,7 +37,7 @@ class VideoPlayerViewModel @Inject constructor(
                 val uri = when {
                     localPath != null -> "file://$localPath"
                     remoteUrl != null -> remoteUrl
-                    else              -> { _uiState.value = VideoUiState.Error("Sin fuente de video"); return@launch }
+                    else              -> { _uiState.value = VideoUiState.Error(R.string.video_error_no_source); return@launch }
                 }
 
                 // Restore previous playback position
@@ -44,7 +46,7 @@ class VideoPlayerViewModel @Inject constructor(
 
                 _uiState.value = VideoUiState.Ready(uri, startMs)
             } catch (e: Exception) {
-                _uiState.value = VideoUiState.Error(e.message ?: "Error desconocido")
+                _uiState.value = VideoUiState.Error(R.string.error_unknown, e.message)
             }
         }
     }

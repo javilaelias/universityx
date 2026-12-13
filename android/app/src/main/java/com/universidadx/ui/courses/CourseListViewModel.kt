@@ -13,7 +13,7 @@ import javax.inject.Inject
 sealed class CourseListUiState {
     object Loading : CourseListUiState()
     data class Success(val courses: List<Course>) : CourseListUiState()
-    data class Error(val message: String) : CourseListUiState()
+    data class Error(val message: String?) : CourseListUiState()
 }
 
 @OptIn(FlowPreview::class)
@@ -48,7 +48,7 @@ class CourseListViewModel @Inject constructor(
             _uiState.value = try {
                 CourseListUiState.Success(repo.getCourses(search = search, level = level))
             } catch (e: Exception) {
-                CourseListUiState.Error(e.message ?: "Error de red")
+                CourseListUiState.Error(e.message)
             }
         }
     }

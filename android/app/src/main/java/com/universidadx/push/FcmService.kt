@@ -1,5 +1,6 @@
 package com.universidadx.push
 
+import com.universidadx.R
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -30,7 +31,7 @@ class FcmService : FirebaseMessagingService() {
     private fun showNotification(title: String, body: String) {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        val channel = NotificationChannel(CHANNEL_ID, "Universidad X", NotificationManager.IMPORTANCE_DEFAULT)
+        val channel = NotificationChannel(CHANNEL_ID, getString(R.string.app_name), NotificationManager.IMPORTANCE_DEFAULT)
         nm.createNotificationChannel(channel)
 
         val intent = Intent(this, MainActivity::class.java).apply {

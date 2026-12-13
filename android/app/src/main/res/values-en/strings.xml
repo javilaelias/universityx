@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="biometric_prompt_title">Biometric sign-in</string>
+    <string name="biometric_prompt_subtitle">Confirm your identity to sign in</string>
+    <string name="biometric_prompt_description">Use your fingerprint or face recognition</string>
+    <string name="biometric_prompt_cancel">Cancel</string>
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_submit">Sign in</string>
+    <string name="login_error_empty_fields">Fill in all fields</string>
+    <string name="login_error_credentials">Invalid credentials</string>
+    <string name="courses_title">My Courses</string>
+    <string name="courses_search">Search courses…</string>
+    <string name="courses_enroll">Enroll</string>
+    <string name="level_all">All</string>
+    <string name="level_beginner">Beginner</string>
+    <string name="level_intermediate">Intermediate</string>
+    <string name="level_advanced">Advanced</string>
+    <string name="error_with_message">Error: %1$s</string>
+    <string name="error_network">Network error</string>
+    <string name="error_unknown">Unknown error</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="download">Download</string>
+    <string name="downloads_title">Downloaded content</string>
+    <string name="downloads_empty">No content available to download.</string>
+    <string name="download_completed">Available offline · %1$d MB</string>
+    <string name="download_progress">%1$d / %2$d MB</string>
+    <string name="download_failed">Error: tap to retry</string>
+    <string name="download_pending">Queued…</string>
+    <string name="download_paused">Paused</string>
+    <string name="video_error_no_source">No video source</string>
+</resources>

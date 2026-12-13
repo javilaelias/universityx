@@ -1,5 +1,7 @@
 package com.universidadx.ui.courses
 
+import androidx.compose.ui.res.stringResource
+import com.universidadx.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -24,6 +26,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.universidadx.domain.model.Course
 
+private val levelLabels = mapOf(
+    "beginner"     to R.string.level_beginner,
+    "intermediate" to R.string.level_intermediate,
+    "advanced"     to R.string.level_advanced,
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CourseListScreen(
@@ -35,7 +43,7 @@ fun CourseListScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Mis Cursos", fontWeight = FontWeight.Bold) })
+            TopAppBar(title = { Text(stringResource(R.string.courses_title), fontWeight = FontWeight.Bold) })
         }
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize()) {
@@ -43,7 +51,7 @@ fun CourseListScreen(
             OutlinedTextField(
                 value         = search,
                 onValueChange = viewModel::onSearch,
-                placeholder   = { Text("Buscar cursos...") },
+                placeholder   = { Text(stringResource(R.string.courses_search)) },
                 leadingIcon   = { Icon(Icons.Default.Search, contentDescription = null) },
                 modifier      = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 shape         = RoundedCornerShape(12.dp),
@@ -51,16 +59,16 @@ fun CourseListScreen(
             )
 
             // Level filter chips
-            val levels = listOf("" to "Todos", "beginner" to "Básico", "intermediate" to "Intermedio", "advanced" to "Avanzado")
+            val levels = listOf("" to R.string.level_all) + levelLabels.toList()
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                levels.forEach { (value, label) ->
+                levels.forEach { (value, labelRes) ->
                     FilterChip(
                         selected = false,
                         onClick  = { viewModel.onLevel(value) },
-                        label    = { Text(label, fontSize = 12.sp) },
+                        label    = { Text(stringResource(labelRes), fontSize = 12.sp) },
                     )
                 }
             }
@@ -74,8 +82,8 @@ fun CourseListScreen(
                 is CourseListUiState.Error ->
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Text("Error: ${state.message}", color = MaterialTheme.colorScheme.error)
-                            Button(onClick = viewModel::refresh) { Text("Reintentar") }
+                            Text(stringResource(R.string.error_with_message, state.message ?: stringResource(R.string.error_network)), color = MaterialTheme.colorScheme.error)
+                            Button(onClick = viewModel::refresh) { Text(stringResource(R.string.retry)) }
                         }
                     }
 
@@ -132,7 +140,8 @@ private fun CourseCard(
                         fontSize   = 14.sp,
                     )
                     Text(
-                        text     = course.level.replaceFirstChar { it.uppercase() },
+                        text     = levelLabels[course.level]?.let { stringResource(it) }
+                            ?: course.level.replaceFirstChar { it.uppercase() },
                         fontSize = 12.sp,
                         color    = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -153,7 +162,7 @@ private fun CourseCard(
                     } else {
                         Spacer(Modifier.weight(1f))
                         TextButton(onClick = onEnroll, contentPadding = PaddingValues(0.dp)) {
-                            Text("Matricularse", fontSize = 12.sp)
+                            Text(stringResource(R.string.courses_enroll), fontSize = 12.sp)
                         }
                     }
                 }
