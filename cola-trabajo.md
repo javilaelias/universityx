@@ -111,3 +111,4 @@ Reglas para todos los ítems:
 - [ ] UM6 [manual]: SMTP real en el `.env` del dueño y un correo de matrícula y de certificado recibidos tras UC3.
       ⏸ bloqueado 2026-12-13 #64309a: [humano] cargar el SMTP real en el `.env` y confirmar la recepción de un correo de matrícula y otro de certificado
 - [ ] UM1 [manual]: primer cliente (academia): contrato, dominio y datos de marca; sin él no se encolan los lotes 2–3.
+      ⏸ bloqueado 2026-12-13 #7995a4: [humano] conseguir del primer cliente (academia) el contrato, el dominio y los datos de marca, y anotarlos en UM1
