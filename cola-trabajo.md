@@ -109,4 +109,5 @@ Reglas para todos los ítems:
 - [ ] UM5 [manual]: capturas Android ES/EN × día/noche tras UC1b/UC2.
       ⏸ bloqueado 2026-12-13 #1a9d9e: [humano] conectar un teléfono o crear un emulador Android y capturar la app en ES/EN × claro/oscuro
 - [ ] UM6 [manual]: SMTP real en el `.env` del dueño y un correo de matrícula y de certificado recibidos tras UC3.
+      ⏸ bloqueado 2026-12-13 #64309a: [humano] cargar el SMTP real en el `.env` y confirmar la recepción de un correo de matrícula y otro de certificado
 - [ ] UM1 [manual]: primer cliente (academia): contrato, dominio y datos de marca; sin él no se encolan los lotes 2–3.
