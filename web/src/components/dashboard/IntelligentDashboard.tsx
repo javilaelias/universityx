@@ -6,7 +6,6 @@ import type {
   CourseProgress,
   LiveSession,
   PendingTask,
-  AIRecommendation,
   SyncStatus,
 } from "@/types/dashboard";
 import type { Lang, TranslationKey, TranslationVars } from "@/lib/i18n";
@@ -172,31 +171,6 @@ function ProgressCard({ course }: { course: CourseProgress }) {
   );
 }
 
-// ─── Tarjeta de Recomendación IA ──────────────────────────────────────────────
-
-function AIRecommendationCard({ rec }: { rec: AIRecommendation }) {
-  return (
-    <div className="flex items-center gap-3 p-3 rounded-xl bg-gradient-to-r from-blue-50 to-violet-50 dark:from-blue-900/10 dark:to-violet-900/10 border border-blue-100 dark:border-blue-800 hover:shadow-sm transition-shadow cursor-pointer">
-      <img
-        src={rec.thumbnailUrl}
-        alt={rec.contentTitle}
-        className="w-12 h-12 rounded-lg object-cover flex-shrink-0 bg-gray-100"
-      />
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{rec.contentTitle}</p>
-        <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{rec.courseName}</p>
-        <p className="text-xs text-blue-600 dark:text-blue-400 mt-0.5 truncate">💡 {rec.reason}</p>
-      </div>
-      <div className="flex-shrink-0 text-right">
-        <span className="text-xs font-bold text-violet-600 dark:text-violet-400">
-          {Math.round(rec.confidence * 100)}%
-        </span>
-        <p className="text-xs text-gray-400">{rec.durationMinutes} min</p>
-      </div>
-    </div>
-  );
-}
-
 // ─── Skeleton de carga ────────────────────────────────────────────────────────
 
 function DashboardSkeleton() {
@@ -247,7 +221,7 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
 
   if (!data) return null;
 
-  const { student, liveSessionsToday, pendingTasks, courseProgress, aiRecommendations, pendingSyncCount } = data;
+  const { student, liveSessionsToday, pendingTasks, courseProgress, pendingSyncCount } = data;
   const hour = new Date().getHours();
   const greetingKey = hour < 12 ? 'dash.greet_morning' : hour < 18 ? 'dash.greet_afternoon' : 'dash.greet_evening';
 
@@ -318,43 +292,26 @@ export default function IntelligentDashboard({ userId }: IntelligentDashboardPro
           </div>
         </section>
 
-        {/* ── Tareas Pendientes + Recomendaciones IA ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <section>
-            <h2 className="text-base font-bold mb-3 flex items-center gap-2">
-              <span>⏰</span> {t('dash.pending_tasks')}
-              {pendingTasks.length > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400">
-                  {pendingTasks.length}
-                </span>
-              )}
-            </h2>
-            {pendingTasks.length === 0 ? (
-              <p className="text-sm text-gray-500 py-4 text-center">{t('dash.no_tasks')}</p>
-            ) : (
-              <div className="space-y-2">
-                {pendingTasks.map((task) => (
-                  <TaskCard key={task.id} task={task} />
-                ))}
-              </div>
+        {/* ── Tareas Pendientes ── */}
+        <section>
+          <h2 className="text-base font-bold mb-3 flex items-center gap-2">
+            <span>⏰</span> {t('dash.pending_tasks')}
+            {pendingTasks.length > 0 && (
+              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400">
+                {pendingTasks.length}
+              </span>
             )}
-          </section>
-
-          <section>
-            <h2 className="text-base font-bold mb-3 flex items-center gap-2">
-              <span>🤖</span> {t('dash.recommended')}
-            </h2>
-            {aiRecommendations.length === 0 ? (
-              <p className="text-sm text-gray-500 py-4 text-center">{t('dash.exploring')}</p>
-            ) : (
-              <div className="space-y-2">
-                {aiRecommendations.map((rec) => (
-                  <AIRecommendationCard key={rec.id} rec={rec} />
-                ))}
-              </div>
-            )}
-          </section>
-        </div>
+          </h2>
+          {pendingTasks.length === 0 ? (
+            <p className="text-sm text-gray-500 py-4 text-center">{t('dash.no_tasks')}</p>
+          ) : (
+            <div className="space-y-2">
+              {pendingTasks.map((task) => (
+                <TaskCard key={task.id} task={task} />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

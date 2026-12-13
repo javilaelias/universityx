@@ -378,8 +378,6 @@ const es = {
   'dash.see_all': "Ver todos →",
   'dash.pending_tasks': "Tareas pendientes",
   'dash.no_tasks': "¡Sin tareas pendientes! 🎉",
-  'dash.recommended': "Recomendado para ti",
-  'dash.exploring': "Explorando nuevas recomendaciones…",
   'public.controls': "Idioma y tema",
 } as const;
 
@@ -754,8 +752,6 @@ const en: Record<keyof typeof es, string> = {
   'dash.see_all': "See all →",
   'dash.pending_tasks': "Pending tasks",
   'dash.no_tasks': "No pending tasks! 🎉",
-  'dash.recommended': "Recommended for you",
-  'dash.exploring': "Exploring new recommendations…",
   'public.controls': "Language and theme",
 };
 

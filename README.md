@@ -1,8 +1,8 @@
 # Universidad X
 
 Plataforma educativa (LMS) white-label: web Next.js 14 + app Android (Kotlin) sobre microservicios
-Node.js/TypeScript y Python. Cursos con módulos y quizzes, progreso offline con sincronización,
-tickets de soporte, notificaciones, recomendaciones, credenciales Open Badges 3.0 y video HLS.
+Node.js/TypeScript. Cursos con módulos y quizzes, progreso offline con sincronización,
+tickets de soporte, notificaciones, credenciales Open Badges 3.0 y video HLS.
 
 Estado vigente y pendientes: [`ESTADO_PROYECTO.md`](ESTADO_PROYECTO.md). Plan comercial: [`plan_rentable.md`](plan_rentable.md).
 
@@ -33,13 +33,12 @@ Estado vigente y pendientes: [`ESTADO_PROYECTO.md`](ESTADO_PROYECTO.md). Plan co
      docker compose up -d --wait
      ```
      El build de `web` acota el heap de Node con `NODE_BUILD_MEMORY_MB` (default 2048; se cambia en `.env`).
-   - **Perfiles:** sin perfiles levantan 7 servicios (BD, Redis, microservicios y web). `--profile ia` suma
-     `ai-service`, `mongodb` y `mongo-express`; `--profile tools`, `pgadmin` (o `COMPOSE_PROFILES=ia,tools` en
-     `.env`). Sin `ia`, el dashboard muestra las recomendaciones vacías.
+   - **Perfiles:** sin perfiles levantan 7 servicios (BD, Redis, microservicios y web); `--profile tools` suma
+     `pgadmin` (o `COMPOSE_PROFILES=tools` en `.env`).
 3. Abrir http://localhost:3300 (puerto `WEB_PORT`; el 3000 queda libre para otros proyectos).
 
 > **Cuidado:** `START.bat reset` y `CERO.ps1 -Reset` hacen `docker compose down -v`: borran los volúmenes
-> (todos los datos de PostgreSQL, MongoDB y Redis).
+> (todos los datos de PostgreSQL y Redis).
 
 ## Servicios y puertos
 
@@ -51,11 +50,10 @@ Puertos por defecto de `docker-compose.yml`; los marcados con `*` se cambian en 
   (`/notifications/*`: cola BullMQ, in-app, email y push) publicadas además en **4003**; tickets y mensajes
   (`/api/tickets*`) en **4004**
 - sync offline (módulo de `lms-service`) — reconciliación con idempotency keys — **4005**
-- `ai-service` — perfiles y recomendaciones (Python/FastAPI) — **4006** (perfil `ia`)
 - `credentials-service` — Open Badges 3.0 y PDF — **4007**
 - `media-service` — transcodificación a HLS con FFmpeg — **4008**\*
-- `postgres` (PostgreSQL 16) — **5432**\* · `mongodb` (MongoDB 7, perfil `ia`) — **27017**\* · `redis` (Redis 7) — **6379**\*
-- `pgadmin` (perfil `tools`) — http://localhost:5050\* · `mongo-express` (perfil `ia`) — http://localhost:8082\*
+- `postgres` (PostgreSQL 16) — **5432**\* · `redis` (Redis 7) — **6379**\*
+- `pgadmin` (perfil `tools`) — http://localhost:5050\*
 
 Usuarios y contraseñas de las bases y paneles: ver `.env.example` (los valores por defecto son solo para
 desarrollo local; en un piloto real se cambian todos: ver [`docs/06-despliegue.md`](docs/06-despliegue.md)).

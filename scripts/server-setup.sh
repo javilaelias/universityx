@@ -69,11 +69,11 @@ fi
 # ── 5. Firewall (firewalld, NO ufw) ──────────────────────────────────────────
 log "5/6 Configurando firewall..."
 if systemctl is-active --quiet firewalld 2>/dev/null; then
-    for port in 8080 4001 4002 4003 4004 4005 4006 4007 5050 8082; do
+    for port in 8080 4001 4002 4003 4004 4005 4007 5050; do
         sudo firewall-cmd --permanent --add-port=${port}/tcp -q
     done
     sudo firewall-cmd --reload -q
-    log "   Puertos 8080,4001-4007,5050,8082 abiertos."
+    log "   Puertos 8080,4001-4005,4007,5050 abiertos."
 else
     warn "firewalld no activo — verifica firewall del proveedor."
 fi

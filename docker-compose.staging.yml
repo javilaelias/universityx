@@ -6,9 +6,8 @@
 # - ${VAR:?} hace fallar `docker compose config/up` si falta un secreto, en vez de arrancar con los
 #   valores de desarrollo que trae docker-compose.yml.
 # - Bases de datos sin puertos publicados; web y microservicios solo en 127.0.0.1 (detrás del reverse proxy;
-#   Docker publica puertos saltándose UFW); pgAdmin y Mongo Express en 127.0.0.1.
-# - Perfiles heredados del compose base: ai-service, mongodb y mongo-express con `--profile ia`;
-#   pgAdmin con `--profile tools`.
+#   Docker publica puertos saltándose UFW); pgAdmin en 127.0.0.1.
+# - Perfil heredado del compose base: pgAdmin con `--profile tools`.
 
 x-pg-url:    &pg_url    "postgresql://${POSTGRES_USER:?falta POSTGRES_USER}:${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?falta POSTGRES_DB}"
 x-redis-url: &redis_url "redis://:${REDIS_PASSWORD:?falta REDIS_PASSWORD}@redis:6379"
@@ -25,13 +24,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD}
     ports: !reset []
 
-  mongodb:
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?falta MONGO_USER}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?falta MONGO_PASSWORD}
-      MONGO_INITDB_DATABASE:      ${MONGO_DB:?falta MONGO_DB}
-    ports: !reset []
-
   redis:
     command: >
       redis-server
@@ -45,9 +37,6 @@ services:
 
   pgadmin:
     ports: !override ["127.0.0.1:${PGADMIN_PORT:-5050}:80"]
-
-  mongo-express:
-    ports: !override ["127.0.0.1:${ME_PORT:-8082}:8081"]
 
   # ── Microservicios ──────────────────────────────────────────────────────────
   auth-service:
@@ -85,17 +74,6 @@ services:
       WEB_BASE_URL: *origin
       FCM_CREDENTIALS_FILE: ${FCM_CREDENTIALS_FILE:-}   # vacío = sin push (ver docs/06-despliegue.md)
       INTERNAL_SERVICE_TOKEN: *internal
-
-  ai-service:
-    build: !reset null
-    ports: !override ["127.0.0.1:${AI_PORT:-4006}:4006"]
-    image: "${REGISTRY:-ghcr.io/universidad-x}/ux-ai-service:${IMAGE_TAG:-latest}"
-    env_file: !reset []
-    environment:
-      NODE_ENV:     production
-      DATABASE_URL: *pg_url
-      MONGO_URL:    "mongodb://${MONGO_USER:?falta MONGO_USER}:${MONGO_PASSWORD:?falta MONGO_PASSWORD}@mongodb:27017/${MONGO_DB:?falta MONGO_DB}?authSource=admin"
-      JWT_SECRET:   *jwt
 
   credentials-service:
     build: !reset null

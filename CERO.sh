@@ -55,7 +55,7 @@ case "${1:-}" in
       read -r -p "  Escribe RESET para confirmar: " confirm
       [ "$confirm" = "RESET" ] || { echo "  Cancelado."; exit 0; }
     fi
-    docker compose --profile ia --profile tools down -v --remove-orphans
+    docker compose --profile tools down -v --remove-orphans
     ok "Reset completo ($vol). Ejecuta ./CERO.sh para arrancar de cero."
     exit 0 ;;
   "") ;;
@@ -71,7 +71,7 @@ if [ -f .env ]; then ok ".env presente"; else warn ".env no encontrado: se usan 
 ls services/auth-service/.env >/dev/null 2>&1 || { err "Faltan services/*/.env (clon limpio): bash e2e/ci-env.sh"; exit 1; }
 
 echo "2/4  Infraestructura Docker (build de a un servicio, web al final y solo)"
-# Sin perfiles: 7 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
+# Sin perfiles: 7 servicios. pgAdmin: COMPOSE_PROFILES=tools en .env.
 export COMPOSE_PARALLEL_LIMIT=1
 for svc in auth-service lms-service credentials-service media-service web; do
   docker compose build "$svc" || { err "Falló el build de $svc."; exit 1; }
@@ -98,4 +98,4 @@ pgport=$(envval POSTGRES_PORT); webport=$(envval WEB_PORT)
 echo
 echo "  Web         → http://localhost:${webport:-3300}"
 echo "  PostgreSQL  → localhost:${pgport:-5432}"
-echo "  pgAdmin     → --profile tools   ·   Mongo-Express → --profile ia (puertos PGADMIN_PORT / ME_PORT)"
+echo "  pgAdmin     → --profile tools (puerto PGADMIN_PORT)"

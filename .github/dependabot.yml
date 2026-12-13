@@ -26,13 +26,6 @@ updates:
     directory: /services/credentials-service
     schedule: { interval: weekly, day: monday }
 
-  # ── pip: ai-service ──────────────────────────────────────────────────────────
-  - package-ecosystem: pip
-    directory: /services/ai-service
-    schedule:
-      interval: weekly
-      day: monday
-
   # ── gradle: Android ──────────────────────────────────────────────────────────
   - package-ecosystem: gradle
     directory: /android

@@ -21,13 +21,11 @@ graph TB
         NOTIF["lms-service · módulo notification\nFCM Push · Email\nSMS · Scheduling"]
         HELPDESK["lms-service · módulo helpdesk\nTickets · Chat en Vivo\nChatbot con IA (RAG)"]
         CREDS["credentials-service\nBadges · Certificados\nEmisión Blockchain"]
-        AI["ai-service\nPerfil de Aprendizaje\nRutas Adaptativas\nAnálisis de Desempeño"]
         MEDIA["media-service\nUpload · Transcoding HLS\nSubtítulos Automáticos"]
     end
 
     subgraph DBS["Capa de Datos"]
         PG[("PostgreSQL\nUsers · Courses · Modules\nEnrollments · Tickets\nBadges · Live Sessions")]
-        MONGO[("MongoDB\nPerfil IA por Estudiante\nLogs de Actividad\nOffline Sync Queue")]
         REDIS[("Redis\nCache de Sesiones\nQueues — BullMQ\nLeaderboards")]
     end
 
@@ -35,7 +33,7 @@ graph TB
         SSO_EXT["SSO Institucional\n(SAML 2.0 / OpenID Connect)"]
         BLOCKCHAIN_EXT["Blockchain\n(Polygon / Hyperledger Fabric)\nCertificados Verificables On-Chain"]
         CREDLY_EXT["Credly / Acreditta\nOpen Badges 3.0\nPortabilidad Laboral"]
-        AI_EXT["OpenAI / Claude API\nChatbot + RAG Administrativo\nIA Adaptativa"]
+        AI_EXT["OpenAI / Claude API\nChatbot + RAG Administrativo"]
         FCM_EXT["Firebase Cloud Messaging\nPush Notifications Android"]
         ZOOM_EXT["Zoom / BigBlueButton\nSesiones Síncronas En Vivo"]
     end
@@ -51,7 +49,6 @@ graph TB
     APIGW --> NOTIF
     APIGW --> HELPDESK
     APIGW --> CREDS
-    APIGW --> AI
     APIGW --> MEDIA
 
     AUTH --> PG
@@ -62,7 +59,6 @@ graph TB
     LMS --> REDIS
     LMS -. "Sesiones Live" .-> ZOOM_EXT
 
-    SYNC --> MONGO
     SYNC --> PG
     SYNC --> REDIS
 
@@ -76,8 +72,6 @@ graph TB
     CREDS -. "Mint Token" .-> BLOCKCHAIN_EXT
     CREDS -. "Open Badges" .-> CREDLY_EXT
 
-    AI --> MONGO
-    AI -. "Inferencia LLM" .-> AI_EXT
 
     MEDIA --> CDN
 ```
@@ -93,10 +87,8 @@ graph TB
 | **auth-service** | Node.js + Passport.js | JWT, SSO, tokens biométricos |
 | **lms-service** | Node.js / FastAPI | Lógica principal del LMS |
 | **lms-service · módulo sync** | Node.js | Reconciliación de progreso offline |
-| **ai-service** | Python FastAPI | Perfil adaptativo, recomendaciones |
 | **media-service** | Node.js + FFmpeg | Transcoding, streaming HLS |
 | **PostgreSQL** | RDS / Cloud SQL | Datos relacionales transaccionales |
-| **MongoDB** | Atlas | Perfiles IA, logs, cola de sincronización |
 | **Redis** | ElastiCache | Caché, colas BullMQ, sesiones |
 
 ## Flujo de Autenticación SSO

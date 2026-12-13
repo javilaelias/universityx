@@ -10,13 +10,12 @@ en GHCR (las publica `.github/workflows/cd.yml` en cada push a `main`). Los secr
 - Secretos obligatorios con `${VAR:?}`: si falta uno, `docker compose` falla **antes** de arrancar, en vez de
   usar las contraseñas de desarrollo que trae `docker-compose.yml`.
 - `NODE_ENV=production` en los microservicios.
-- PostgreSQL, MongoDB y Redis **no** publican puertos (solo red interna `${UX_PREFIX:-ux}_network`). Los servicios
-  se hablan por nombre de servicio (`postgres`, `redis`, `mongodb`, `auth-service`, `lms-service`…), no
+- PostgreSQL y Redis **no** publican puertos (solo red interna `${UX_PREFIX:-ux}_network`). Los servicios
+  se hablan por nombre de servicio (`postgres`, `redis`, `auth-service`, `lms-service`…), no
   por nombre de contenedor: el compose no fija `container_name`.
 - La web (`3000`) y los microservicios (`4001`–`4008`) escuchan solo en `127.0.0.1`: se llega a ellos por el
   reverse proxy del mismo VPS. (Docker publica puertos saltándose UFW, así que el firewall solo no alcanza.)
-- pgAdmin arranca solo con `--profile tools` y Mongo Express con `--profile ia` (junto con `ai-service` y `mongodb`);
-  ambos solo escuchan en `127.0.0.1`. Sin `--profile ia` la web funciona con las recomendaciones vacías.
+- pgAdmin arranca solo con `--profile tools` y escucha solo en `127.0.0.1`.
 
 ## 1. Requisitos del VPS
 
@@ -45,13 +44,13 @@ openssl rand -base64 48   # una vez por cada secreto
 
 Completar en `.env`, con valores distintos entre sí:
 
-- `POSTGRES_PASSWORD`, `MONGO_PASSWORD`, `REDIS_PASSWORD`.
+- `POSTGRES_PASSWORD`, `REDIS_PASSWORD`.
 - `JWT_SECRET`, `JWT_REFRESH_SECRET`, `NEXTAUTH_SECRET` (mínimo 32 caracteres).
 - `INTERNAL_SERVICE_TOKEN` (`openssl rand -hex 32`): token que auth (reset de contraseña) y credentials (certificado emitido) mandan a `/notifications/trigger` (módulo de lms-service).
 - `NEXTAUTH_URL` (`https://<dominio>`), `AUTH_EXTERNAL_URL` y `MEDIA_EXTERNAL_URL` (URLs públicas vía proxy).
 - `REGISTRY` (`ghcr.io/<owner>`) e `IMAGE_TAG` (`latest` o el SHA de un commit).
 - Email real: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (con `SMTP_HOST=console` no se envía).
-- Si se usan los paneles: `PGADMIN_EMAIL`, `PGADMIN_PASSWORD`, `ME_USER`, `ME_PASSWORD`.
+- Si se usan los paneles: `PGADMIN_EMAIL`, `PGADMIN_PASSWORD`.
 
 Validar sin arrancar nada (debe terminar sin error):
 
@@ -74,7 +73,7 @@ En el primer arranque PostgreSQL ejecuta `infra/migrations/` (esquema + datos de
 > prueba (`admin@universidadx.com`, `instructor@universidadx.com`, alumnos de ejemplo) con contraseñas
 > conocidas. Cambiarles la contraseña o desactivarlos (`is_active = false`) antes de dar la URL a la academia.
 
-Paneles de administración (solo por túnel SSH): `dcs --profile tools up -d pgadmin mongo-express` y luego
+Paneles de administración (solo por túnel SSH): `dcs --profile tools up -d pgadmin` y luego
 `ssh -L 5050:127.0.0.1:5050 <vps>`.
 
 ## 5. Verificación
@@ -129,14 +128,14 @@ reset se revocan los refresh tokens; un access token ya emitido sigue válido ha
 
 ## 7. Respaldos y restauración
 
-`scripts/backup.sh` respalda PostgreSQL (`pg_dump -Fc`) y, si está levantado (perfil `ia`), MongoDB (`mongodump --archive --gzip`) en `backups/`
-(ignorada por git, permisos `600`) y borra los de más de `BACKUP_RETENTION_DAYS` días (default 7). Usa las
-credenciales de cada contenedor: el `.env` no se exporta ni queda en el crontab. Si falla un paso, sale con
-código 1 y no rota; ese sello queda incompleto (sin el archivo de Mongo) y `restore.sh` lo rechaza.
+`scripts/backup.sh` respalda PostgreSQL (`pg_dump -Fc`) en `backups/` (ignorada por git, permisos `600`) y borra
+los de más de `BACKUP_RETENTION_DAYS` días (default 7). Usa las credenciales del contenedor: el `.env` no se
+exporta ni queda en el crontab. Si el volcado falla, sale con código 1 y no rota. Los `ux-mongo-*.archive.gz` de
+instalaciones que usaron el perfil `ia` (retirado) ya no se rotan: conservarlos o borrarlos a mano.
 
 ```bash
 export COMPOSE_FILE=docker-compose.yml:docker-compose.staging.yml   # en staging
-scripts/backup.sh          # → backups/ux-pg-<sello>.dump + backups/ux-mongo-<sello>.archive.gz
+scripts/backup.sh          # → backups/ux-pg-<sello>.dump
 ```
 
 Programarlo (diario a las 03:00, `crontab -e` del usuario que corre Docker):
@@ -145,8 +144,8 @@ Programarlo (diario a las 03:00, `crontab -e` del usuario que corre Docker):
 0 3 * * * cd /opt/universidadx && COMPOSE_FILE=docker-compose.yml:docker-compose.staging.yml BACKUP_RETENTION_DAYS=14 scripts/backup.sh >> "$HOME/ux-backup.log" 2>&1
 ```
 
-Restaurar (**destructivo**: reemplaza las tablas y colecciones respaldadas; lo creado después del respaldo y que
-no estaba en él queda; los usuarios de `admin` de MongoDB no se tocan). Con la app sin tráfico:
+Restaurar (**destructivo**: reemplaza las tablas respaldadas; lo creado después del respaldo y que no estaba en
+él queda). Con la app sin tráfico:
 
 ```bash
 scripts/restore.sh                         # lista los últimos respaldos
@@ -154,11 +153,10 @@ scripts/restore.sh 2026-10-21_030000       # pide escribir RESTAURAR (o agregar 
 dcs restart auth-service lms-service       # y el resto de servicios que tengan conexiones abiertas
 ```
 
-Probado en local (2026-10-21) con una pila descartable: datos sembrados → backup → tablas y colecciones borradas →
-restore → datos recuperados; restore repetido sin errores; rotación de un archivo de 10 días; backup con MongoDB
-caído → código 1 sin archivo de Mongo ni rotación. Para probar sobre `docker-compose.yml` con otro nombre de
-proyecto, cambiar **también** `UX_PREFIX`: los volúmenes se llaman `${UX_PREFIX:-ux}_…` y con el default serían
-los de trabajo (`ux_postgres_data`…).
+Probado en local (2026-10-21) con una pila descartable: datos sembrados → backup → tablas borradas → restore →
+datos recuperados; restore repetido sin errores; rotación de un archivo de 10 días. Para probar sobre
+`docker-compose.yml` con otro nombre de proyecto, cambiar **también** `UX_PREFIX`: los volúmenes se llaman
+`${UX_PREFIX:-ux}_…` y con el default serían los de trabajo (`ux_postgres_data`…).
 
 **Pila aislada (clon limpio / prueba).** Sin `container_name` y con volúmenes, red y puertos por variable, una
 segunda pila no toca la de trabajo. Con la de trabajo detenida (`docker compose stop`, nunca `down -v`), en el
@@ -212,7 +210,7 @@ tar czf /b/media-$(date +%F).tgz -C /d .`).
 ## Nota sobre el CD
 
 `cd.yml` no genera ningún `.env`: en el VPS manda el `.env` de `/opt/universidadx` (los secretos `STAGING_DB_*`,
-`STAGING_MONGO_*`, `STAGING_REDIS_PASSWORD`, `STAGING_JWT_SECRET` y `STAGING_NEXTAUTH_SECRET` de GitHub ya no se usan).
+`STAGING_REDIS_PASSWORD`, `STAGING_JWT_SECRET` y `STAGING_NEXTAUTH_SECRET` de GitHub ya no se usan).
 El paso de deploy corre `git reset --hard origin/main`, que no toca el `.env`
 porque está ignorado.
 

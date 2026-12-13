@@ -85,7 +85,7 @@ if ($Reset) {
         $confirm = Read-Host "  Escribe RESET para confirmar"
         if ($confirm -ne "RESET") { Write-Host "  Cancelado."; exit 0 }
     }
-    docker compose --profile ia --profile tools down -v --remove-orphans
+    docker compose --profile tools down -v --remove-orphans
     Write-OK "Reset completo ($vol). Ejecuta .\CERO.ps1 para arrancar de cero."
     exit 0
 }
@@ -106,7 +106,7 @@ if (-not (Test-Path ".\services\auth-service\.env")) {
 }
 
 Write-Header "2/4  Infraestructura Docker (build de a un servicio, web al final y solo)"
-# Sin perfiles: 7 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
+# Sin perfiles: 7 servicios. pgAdmin: COMPOSE_PROFILES=tools en .env.
 $env:COMPOSE_PARALLEL_LIMIT = "1"
 foreach ($svc in "auth-service","lms-service","credentials-service","media-service","web") {
     docker compose build $svc
@@ -138,5 +138,5 @@ $webport = Get-EnvValue "WEB_PORT" "3300"
 Write-Host ""
 Write-Host "  Web         -> http://localhost:$webport"
 Write-Host "  PostgreSQL  -> localhost:$pgport"
-Write-Host "  pgAdmin     -> --profile tools   ·   Mongo-Express -> --profile ia (puertos PGADMIN_PORT / ME_PORT)"
+Write-Host "  pgAdmin     -> --profile tools (puerto PGADMIN_PORT)"
 Write-Host "  Detener: .\CERO.ps1 -Stop"

@@ -43,7 +43,7 @@ echo  [OK] Docker Desktop activo
 
 echo.
 echo  [2/4] Levantando infraestructura Docker...
-echo        PostgreSQL - MongoDB - Redis - pgAdmin - MongoExpress
+echo        PostgreSQL - Redis
 docker compose up -d --remove-orphans
 if errorlevel 1 (
     echo  [X] Error en Docker Compose. Revisa: docker compose logs
@@ -62,12 +62,10 @@ echo  [4/4] URLs de acceso:
 echo.
 echo   BASES DE DATOS:
 echo     PostgreSQL  ->  localhost:5437   (universidadx)
-echo     MongoDB     ->  localhost:27017  (universidadx)
 echo     Redis       ->  localhost:6379
 echo.
 echo   INTERFACES WEB:
 echo     pgAdmin       ->  http://localhost:5050  (admin@universidadx.com / admin1234)
-echo     MongoExpress  ->  http://localhost:8082  (admin / admin1234)
 echo.
 echo   FRONTEND (ejecutar por separado):
 echo     Next.js Dev   ->  http://localhost:3000
@@ -77,8 +75,6 @@ echo.
 set /p OPEN_UI="  Abrir UIs en el navegador? [s/N]: "
 if /i "%OPEN_UI%"=="s" (
     start "" "http://localhost:5050"
-    timeout /t 1 /nobreak > nul
-    start "" "http://localhost:8082"
     echo  [OK] Navegador abierto
 )
 

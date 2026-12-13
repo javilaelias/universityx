@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # Verifica el estado del servidor de pruebas
 # Uso: .\scripts\status-test.ps1
 # =============================================================================
@@ -20,8 +20,7 @@ $endpoints = @(
     @{ name = "web";                 url = "http://${Server}:3000" },
     @{ name = "auth-service";        url = "http://${Server}:4001/health" },
     @{ name = "lms-service";         url = "http://${Server}:4002/health" },
-    @{ name = "ai-service";          url = "http://${Server}:4006/health" },
-    @{ name = "credentials-service"; url = "http://${Server}:4007/health" },
+    @{ name = "credentials-service"; url = "http://${Server}:4007/health" }
 )
 
 foreach ($ep in $endpoints) {
@@ -37,5 +36,4 @@ Write-Host ""
 Write-Host "── URLs de acceso ───────────────────────────────" -ForegroundColor DarkGray
 Write-Host "  Web:           http://${Server}:3000" -ForegroundColor Cyan
 Write-Host "  pgAdmin:       http://${Server}:5050   (admin@universidadx.com / admin1234)" -ForegroundColor Cyan
-Write-Host "  MongoExpress:  http://${Server}:8082   (admin / admin1234)" -ForegroundColor Cyan
 Write-Host ""

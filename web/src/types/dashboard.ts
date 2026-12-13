@@ -44,17 +44,6 @@ export interface CourseProgress {
   isInduction?: boolean;
 }
 
-export interface AIRecommendation {
-  id: string;
-  contentTitle: string;
-  courseName: string;
-  thumbnailUrl: string;
-  reason: string;
-  confidence: number;
-  contentType: TaskType;
-  durationMinutes: number;
-}
-
 export type SyncStatus = "synced" | "syncing" | "pending" | "offline";
 
 export interface DashboardData {
@@ -62,7 +51,6 @@ export interface DashboardData {
   liveSessionsToday: LiveSession[];
   pendingTasks: PendingTask[];
   courseProgress: CourseProgress[];
-  aiRecommendations: AIRecommendation[];
   syncStatus: SyncStatus;
   pendingSyncCount: number;
 }

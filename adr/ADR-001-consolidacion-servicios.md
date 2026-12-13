@@ -56,11 +56,14 @@ desplegable solo.
 Los 7 servicios Node suman 228 MiB. **Estimado, no medido:** lms fusionado en 45–65 MiB (58–78 menos que
 los 123 MiB de los cuatro). UC10 mide el "después". Las imágenes comparten capas: sumarlas sobrestima.
 
+**Después (UC10, `docker stats`, pila aislada tras E2E y QA):** lms 49,9 MiB · auth 39,8 · credentials 40,9 ·
+media 29,3. Imágenes: lms 442 MB · auth 347 · credentials 360 · media 538.
+
 ## Reversa
 
 Antes de UC7: `git tag pre-consolidacion` y `scripts/backup.sh`. Para volver: `git revert` de las fusiones y
-`docker compose up -d --build --remove-orphans`; no hay migraciones y nunca `down -v`. `restore.sh` hoy exige
-el archivo de MongoDB: hasta UC10, restaurar con su `pg_restore` (líneas 28-29) a mano.
+`docker compose up -d --build --remove-orphans`; no hay migraciones y nunca `down -v`. Desde UC10, `restore.sh` usa solo el volcado
+de PostgreSQL; el export de MongoDB (`backups/ux-mongo-*.archive.gz`) se restaura a mano con `mongorestore`.
 
 ## Alternativas consideradas
 

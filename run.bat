@@ -7,8 +7,8 @@ title Universidad X -- run.bat
 :: run.bat -- levanta la app completa (BD, microservicios y web) y abre el navegador.
 :: Todo corre en docker-compose.yml: "up -d --wait" espera los healthchecks
 :: (la BD queda sana antes que los servicios, por los depends_on).
-:: Sin perfiles levanta 10 servicios; IA (ai, mongo) y pgAdmin se suman con
-:: COMPOSE_PROFILES=ia,tools en .env. Las imagenes se construyen de a una y web
+:: Sin perfiles levanta 7 servicios; pgAdmin se suma con
+:: COMPOSE_PROFILES=tools en .env. Las imagenes se construyen de a una y web
 :: al final y sola, para no agotar la memoria de Docker.
 :: Nunca destructivo: sin down, -v, seeds ni reset. Para detener: START.bat stop
 :: ============================================================================

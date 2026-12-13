@@ -7,8 +7,8 @@
 ## Estado (2026-12-06)
 
 - **Versión:** **v1.0.0** cerrada (2026-12-06, Propuesta A; ámbito comercial, white-label). Notas: `docs/08-notas-v1.0.0.md`.
-- **Backend:** 5 servicios — auth `4001`, lms `4002` (+ notificaciones `4003`, tickets `4004` y sync `4005`),
-  ai `4006` (FastAPI, perfil `ia`), credentials `4007` (Open Badges 3.0 + PDF), media `4008` (FFmpeg/HLS).
+- **Backend:** 4 servicios — auth `4001`, lms `4002` (+ notificaciones `4003`, tickets `4004` y sync `4005`),
+  credentials `4007` (Open Badges 3.0 + PDF), media `4008` (FFmpeg/HLS).
   JWT solo HS256 en todos; `/notifications/trigger` exige `INTERNAL_SERVICE_TOKEN`.
 - **Web (Next.js 14):** 19 rutas en ES/EN (default ES) con selector y tema claro/oscuro (sigue al sistema, el toggle
   prevalece), reduce-motion global; visor de contenido y «marcar como visto»; panel admin e instructor; `/verify/[id]`; PWA.
@@ -42,6 +42,7 @@
 - UC1b hecho (`uc1b-android-i18n-tema`): Android en ES/EN y claro/oscuro según el dispositivo; sin probar en pantalla.
 - UC2 hecho (`uc2-android-configurable`): URLs y marca del APK por propiedades de Gradle (`docs/07-marca.md`); release exige HTTPS.
 - UC9a hecho (`uc9a-contrato-sync`): Android sincroniza con el contrato del servidor y el % del curso ya es correcto; sin probar en teléfono.
+- UC10 hecho (`uc10-ai-fuera`): sin ai-service ni MongoDB; dashboard solo con lms. Export en `backups/`, volumen intacto.
 - Acciones manuales: `PENDIENTES-USUARIO.md` (M2 `git pull` en la PC del cuarto sigue abierto).
 
 ## Cierre de lote v1.0.0 (2026-12-06)

@@ -1,21 +1,19 @@
 # =============================================================================
 # Universidad X — Infraestructura Completa (MVP)
 # =============================================================================
-# Infraestructura:  postgres · mongodb · redis · pgadmin · mongo-express
+# Infraestructura:  postgres · redis · pgadmin
 # Microservicios:   auth(4001) · lms(4002; también 4003, notificaciones,
-#                   4004 tickets y 4005 sync) · ai(4006) · credentials(4007)
+#                   4004 tickets y 4005 sync) · credentials(4007)
 #                   media(4008)
 # Frontend:         web(3300; WEB_PORT)
 #
 # Perfiles: sin perfil levantan 7 servicios (BD, redis, microservicios y web).
-#   --profile ia     → ai-service, mongodb, mongo-express (la web funciona sin ellos:
-#                      recomendaciones vacías)
 #   --profile tools  → pgadmin
 # Build: de a un servicio y web al final y solo (ver run.bat / README).
 # Aislable (CERO / prueba aislada): sin container_name; URLs internas por nombre de servicio.
 #   UX_PREFIX (default ux) nombra volúmenes y red: con el default la BD de trabajo sigue en ux_postgres_data.
-#   Puertos del host por variable con default igual al histórico: POSTGRES_PORT, REDIS_PORT, MONGO_PORT,
-#   PGADMIN_PORT, ME_PORT, AUTH_PORT…CREDENTIALS_PORT (4001–4007), MEDIA_PORT, WEB_PORT.
+#   Puertos del host por variable con default igual al histórico: POSTGRES_PORT, REDIS_PORT,
+#   PGADMIN_PORT, AUTH_PORT…CREDENTIALS_PORT (4001–4007), MEDIA_PORT, WEB_PORT.
 #   Otra pila en paralelo: COMPOSE_PROJECT_NAME y UX_PREFIX propios + puertos libres (docs/06-despliegue.md).
 # =============================================================================
 
@@ -54,29 +52,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 180s   # primer arranque: esquema base + 002–012 (lento en discos lentos)
-    networks:
-      - ux_network
-
-  # ── MongoDB 7 ────────────────────────────────────────────────────────────────
-  mongodb:
-    image: mongo:7-jammy
-    profiles: [ia]
-    restart: unless-stopped
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-ux_admin}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-ux_dev_pass_2024}
-      MONGO_INITDB_DATABASE:      ${MONGO_DB:-universidadx}
-    ports:
-      - "${MONGO_PORT:-27017}:27017"
-    volumes:
-      - ux_mongo_data:/data/db
-      - ./infra/mongo-init.js:/docker-entrypoint-initdb.d/01-init.js:ro
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
-      interval: 15s
-      timeout: 10s
-      retries: 5
-      start_period: 30s
     networks:
       - ux_network
 
@@ -119,27 +94,6 @@ services:
       - ./infra/pgadmin-servers.json:/pgadmin4/servers.json:ro
     depends_on:
       postgres:
-        condition: service_healthy
-    networks:
-      - ux_network
-
-  # ── Mongo Express ────────────────────────────────────────────────────────────
-  mongo-express:
-    image: mongo-express:1.0.2-20
-    profiles: [ia]
-    restart: unless-stopped
-    environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_USER:-ux_admin}
-      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_PASSWORD:-ux_dev_pass_2024}
-      ME_CONFIG_MONGODB_SERVER:        mongodb
-      ME_CONFIG_MONGODB_PORT:          "27017"
-      ME_CONFIG_BASICAUTH_USERNAME:    ${ME_USER:-admin}
-      ME_CONFIG_BASICAUTH_PASSWORD:    ${ME_PASSWORD:-admin1234}
-      ME_CONFIG_OPTIONS_EDITORTHEME:   "dracula"
-    ports:
-      - "${ME_PORT:-8082}:8081"
-    depends_on:
-      mongodb:
         condition: service_healthy
     networks:
       - ux_network
@@ -211,33 +165,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
-    networks:
-      - ux_network
-
-  # ── ai-service :4006 ────────────────────────────────────────────────────────
-  ai-service:
-    build:
-      context: ./services/ai-service
-      dockerfile: Dockerfile
-    profiles: [ia]
-    restart: unless-stopped
-    env_file: ./services/ai-service/.env
-    environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
-      MONGO_URL:    mongodb://${MONGO_USER:-ux_admin}:${MONGO_PASSWORD:-ux_dev_pass_2024}@mongodb:27017/${MONGO_DB:-universidadx}?authSource=admin
-    ports:
-      - "${AI_PORT:-4006}:4006"
-    depends_on:
-      postgres:
-        condition: service_healthy
-      mongodb:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:4006/health')\""]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 25s
     networks:
       - ux_network
 
@@ -318,7 +245,6 @@ services:
       NOTIFICATION_SERVICE_URL: http://lms-service:4002
       HELPDESK_SERVICE_URL:     http://lms-service:4002
       SYNC_SERVICE_URL:         http://lms-service:4002
-      AI_SERVICE_URL:           http://ai-service:4006
       CREDENTIALS_SERVICE_URL:  http://credentials-service:4007
       MEDIA_SERVICE_URL:        http://media-service:4008
       AUTH_EXTERNAL_URL:        ${AUTH_EXTERNAL_URL:-http://localhost:${AUTH_PORT:-4001}}
@@ -337,7 +263,6 @@ services:
         condition: service_healthy
       lms-service:
         condition: service_healthy
-      # ai-service (perfil ia) no: la web responde sin él, con recomendaciones vacías.
       credentials-service:
         condition: service_healthy
       media-service:
@@ -349,8 +274,6 @@ services:
 volumes:
   ux_postgres_data:
     name: ${UX_PREFIX:-ux}_postgres_data
-  ux_mongo_data:
-    name: ${UX_PREFIX:-ux}_mongo_data
   ux_redis_data:
     name: ${UX_PREFIX:-ux}_redis_data
   ux_pgadmin_data:
