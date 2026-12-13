@@ -11,6 +11,16 @@ interface UseDashboardReturn {
   refresh: () => void;
 }
 
+// JSON trae las fechas como texto ISO: se convierten aquí, el único punto de entrada.
+function reviveDates(d: DashboardData): DashboardData {
+  return {
+    ...d,
+    liveSessionsToday: d.liveSessionsToday.map((s) => ({ ...s, scheduledAt: new Date(s.scheduledAt) })),
+    pendingTasks: d.pendingTasks.map((t) => ({ ...t, dueDate: new Date(t.dueDate) })),
+    courseProgress: d.courseProgress.map((c) => ({ ...c, lastAccessedAt: new Date(c.lastAccessedAt) })),
+  };
+}
+
 export function useDashboard(userId: string): UseDashboardReturn {
   const [data, setData] = useState<DashboardData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -26,7 +36,7 @@ export function useDashboard(userId: string): UseDashboardReturn {
       });
       if (!res.ok) throw new Error(`Error ${res.status}`);
       const json: DashboardData = await res.json();
-      setData(json);
+      setData(reviveDates(json));
       setSyncStatus(json.syncStatus);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error desconocido");

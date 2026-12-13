@@ -94,17 +94,17 @@ export interface CourseProgressItem {
 }
 
 export interface LiveSessionItem {
-  id: string; title: string; starts_at: string;
+  id: string; title: string; scheduled_at: string;
   duration_minutes: number; meeting_url: string | null;
+  course_name: string; instructor_name: string | null; attendee_count: number;
 }
 
 export interface PendingTaskItem {
-  content_id:    string;
-  content_title: string;
-  content_type:  string;
-  module_title:  string;
-  course_title:  string;
-  due_date:      string | null;
+  id:          string;
+  title:       string;
+  type:        string;
+  course_name: string;
+  due_date:    string | null;
 }
 
 export interface CoursesApiResponse {

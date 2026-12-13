@@ -30,6 +30,7 @@
   configurable, contrato de sync, auditoría admin, PWA/`cd.yml`, ADR y consolidación de 8 a 4 servicios, correos reales,
   retiro de ai-service/MongoDB, revocación inmediata del JWT). Plan pre-aprobado: `openspec/changes/plan-v2-0-0/concilio.md`.
   Lotes 2 (multi-tenant) y 3 (SSO, SCORM/xAPI, reportes) pospuestos hasta el primer cliente (UM1). Cola v1.0.0: `docs/cola-v1-0-0.md`.
+- UC0 hecho (`uc0-dashboard-fechas`): dashboard sin crash con tareas pendientes. `due_date` sigue NULL: la web muestra «Hoy».
 - Acciones manuales: `PENDIENTES-USUARIO.md` (M2 `git pull` en la PC del cuarto sigue abierto).
 
 ## Cierre de lote v1.0.0 (2026-12-06)
