@@ -5,11 +5,14 @@ const withPWA = withPWAInit({
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: false,
   reloadOnOnline: true,
+  // Precachea /offline y la sirve solo cuando falla la red (no usar navigateFallback: la sirve siempre).
+  fallbacks: { document: '/offline' },
+  // '/' solo redirige: cachearla deja una página en blanco sin red.
+  cacheStartUrl: false,
+  dynamicStartUrl: false,
   disable: process.env.NODE_ENV === 'development',
   workboxOptions: {
     disableDevLogs: true,
-    navigateFallback: '/offline',
-    navigateFallbackDenylist: [/^\/api\//],
     runtimeCaching: [
       // _next/static assets (hashed filenames — immutable)
       {
@@ -31,18 +34,7 @@ const withPWA = withPWAInit({
           cacheableResponse: { statuses: [0, 200] },
         },
       },
-      // API routes — Network First (excluye /api/auth/* que maneja NextAuth)
-      {
-        urlPattern: ({ url }) =>
-          url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/auth/'),
-        handler: 'NetworkFirst',
-        options: {
-          cacheName: 'api-routes',
-          networkTimeoutSeconds: 10,
-          expiration: { maxEntries: 50, maxAgeSeconds: 60 },
-          cacheableResponse: { statuses: [0, 200] },
-        },
-      },
+      // Sin caché de /api/: son respuestas autenticadas y quedarían para otro usuario del mismo equipo.
       // Páginas de la app — StaleWhileRevalidate
       {
         urlPattern: /^\/(dashboard|courses|profile|tickets|instructor).*/i,
@@ -52,6 +44,13 @@ const withPWA = withPWAInit({
           expiration: { maxEntries: 30, maxAgeSeconds: 24 * 60 * 60 },
           cacheableResponse: { statuses: [0, 200] },
         },
+      },
+      // Resto de navegaciones: siempre red; sin ella, /offline (`options` es obligatorio para el fallback)
+      {
+        urlPattern: ({ request, url }) =>
+          request.mode === 'navigate' && !url.pathname.startsWith('/api/'),
+        handler: 'NetworkOnly',
+        options: {},
       },
     ],
   },

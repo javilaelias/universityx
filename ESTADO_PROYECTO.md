@@ -23,6 +23,7 @@
 - **Calidad:** Vitest en auth, lms, credentials, media, notification, helpdesk y sync (CI corre los 7); E2E Playwright
   (flujo crítico con clics hasta el certificado, recuperar contraseña, admin, i18n/tema, tema-movimiento, smoke de 19 rutas).
 - **Inducción (v1.1):** curso marcado como inducción con matrícula automática de usuarios nuevos (migración 010).
+- UC5 (`uc5-pwa-offline-cd`): la PWA muestra `/offline` sin red y no cachea `/api/`; `cd.yml` ya no escribe `.env`.
 - **UC4a (2026-12-13):** auditoría admin en `/admin`; falta aplicar la migración 012. Ver `uc4a-auditoria-admin`.
 
 ## Pendientes
@@ -50,8 +51,7 @@
 - Sync Android roto: `SyncApi.kt` manda snake_case sin `deviceId`/`occurredAt` y el servidor responde 400 (concilio v2.0.0; lo arregla UC9a).
 - Panel admin sin auditoría; desactivar deja vivo el access JWT ≤ 15 min (Propuesta B).
 - Push FCM sin probar en un dispositivo real; Android sin marca configurable ni gradlew (Propuesta B).
-- `navigateFallback: '/offline'` apunta a una URL que el SW no precachea (Propuesta B).
-- Email solo por consola en dev; `cd.yml` no copia `.env.staging`; SSO SAML/OIDC stub (Propuesta B).
+- Email solo por consola en dev; SSO SAML/OIDC stub (Propuesta B).
 - lms cachea `GET /courses/:id` en Redis: un cambio de `content_items` hecho directo en la BD no se ve hasta que vence la caché (la E2E siembra en `global-setup.ts`).
 
 ## Presentaciones

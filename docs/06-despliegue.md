@@ -199,8 +199,9 @@ tar czf /b/media-$(date +%F).tgz -C /d .`).
 
 ## Nota sobre el CD
 
-`cd.yml` arma un `.env.staging` en el runner de GitHub pero no lo copia al servidor: en el VPS manda el
-`.env` de `/opt/universidadx`. El paso de deploy corre `git reset --hard origin/main`, que no toca el `.env`
+`cd.yml` no genera ningún `.env`: en el VPS manda el `.env` de `/opt/universidadx` (los secretos `STAGING_DB_*`,
+`STAGING_MONGO_*`, `STAGING_REDIS_PASSWORD`, `STAGING_JWT_SECRET` y `STAGING_NEXTAUTH_SECRET` de GitHub ya no se usan).
+El paso de deploy corre `git reset --hard origin/main`, que no toca el `.env`
 porque está ignorado.
 
 **Inducción automática (010).** Aplicar `infra/migrations/010-induction-courses.sql` como arriba (agrega

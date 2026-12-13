@@ -62,6 +62,7 @@ services/media-service/.test-media/
 # ── PWA (generados por @ducanh2912/next-pwa en build time) ────────────────────
 web/public/sw.js
 web/public/sw.js.map
+web/public/fallback-*.js
 web/public/workbox-*.js
 web/public/workbox-*.js.map
 web/public/swe-worker-*.js
