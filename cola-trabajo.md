@@ -93,8 +93,12 @@ Reglas para todos los ítems:
 - [x] UC10: ai-service fuera — export previo del volumen `ux_mongo_data` (contenedor temporal `mongo:7` con `mongodump` a `backups/`, sin tocar `ux_postgres_data`); quitar `ai-service`, `mongodb`, `mongo-express` y el volumen de Mongo de `docker-compose.yml` y `docker-compose.staging.yml`, perfil `ia`, secretos `MONGO_*` de `cd.yml`, las llamadas IA de `web/src/app/api/dashboard/[userId]/route.ts` y `web/src/app/api/recommendations/[userId]/route.ts` y la parte IA de `web/src/components/dashboard/IntelligentDashboard.tsx` (el dashboard sigue con los datos de lms). `services/ai-service/` se borra del árbol (queda en git y en el tag). Riesgo: novedoso. - cerrado 2026-12-13: UC10: ai-service, MongoDB y mongo-express fuera (export en `backups/` con restauración probada, volumen intacto); dashboard solo con lms, sin recomendaciones; config sin Mongo, tsc y E2E 22/22 en verde. Riesgo: novedoso.
       Aceptación: `docker compose config` sin Mongo, dashboard ES/EN sano, E2E verde.
       QA: juvinqa APROBADO
-- [ ] UC4b: revocación inmediata del access JWT [requiere concilio] — columna `users.token_version` (migración 013), claim `tv` en el access token, verificación en los middleware de auth, lms, credentials y media con caché corta (≤ 30 s) y fail-closed si la BD no responde; desactivar un usuario o cambiar su rol incrementa la versión y escribe auditoría (UC4a). La web cierra la sesión NextAuth ante 401 del backend. Riesgo: seguridad.
+- [x] UC4b: revocación inmediata del access JWT [requiere concilio] — columna `users.token_version` (migración 013), claim `tv` en el access token, verificación en los middleware de auth, lms, credentials y media con caché corta (≤ 30 s) y fail-closed si la BD no responde; desactivar un usuario o cambiar su rol incrementa la versión y escribe auditoría (UC4a). La web cierra la sesión NextAuth ante 401 del backend. Riesgo: seguridad. - cerrado 2026-12-13: UC4b — `users.token_version` (013, auth la crea al arrancar) y claim `tv` verificados en auth, lms, credentials y media (caché 10 s, 503 sin BD); la web cierra la sesión revocada (`uc4b-revocacion-jwt`).
       Aceptación: test por servicio: usuario desactivado → 401 en el siguiente request (dentro de la ventana de caché); E2E: admin desactiva a un usuario con sesión web abierta → la sesión cae.
+      QA: juvinqa APROBADO
+      Vitest: auth 85, lms 119, credentials 32 (+2 skip), media 19, todos en verde; `tsc --noEmit` limpio en los 4 servicios, web y e2e
+      `npx playwright test` (pila aislada uxcero): 23 passed, incluido `revocacion-sesion.spec.ts`
+      `/code-review high`: sin correcciones de código; security-review: sin hallazgos
 
 ## `[manual]`
 
