@@ -6,7 +6,7 @@
       "args": [
         "-y",
         "@modelcontextprotocol/server-postgres",
-        "postgresql://ux_admin:ux_dev_pass_2024@localhost:5436/universidadx"
+        "postgresql://ux_admin:ux_dev_pass_2024@localhost:5437/universidadx"
       ],
       "description": "Acceso directo a PostgreSQL — consultas, inspección de esquema, análisis de datos"
     },

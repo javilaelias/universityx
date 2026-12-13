@@ -26,12 +26,11 @@
 
 ## Pendientes
 
-- **Propuesta B** (fuera de v1.0.0): Android (marca configurable, build verificado, push FCM en dispositivo real);
-  emails desde lms y credentials; auditoría admin y revocar JWT al desactivar; `navigateFallback` de la PWA;
-  `cd.yml` (no copia `.env.staging`); SSO real; despliegue de la instancia de inducción y videos de cursoapp;
-  quitar MongoDB.
-- Acciones manuales: `PENDIENTES-USUARIO.md`.
-- UX10 (2026-12-06): cierre v1.0.0 — E2E 19/19 en pila aislada, fix editar curso y JWT opcional de lms. Detalle: cambio ux10-cierre-v1-0-0.
+- **Fase C, v2.0.0 — en curso (2026-12-13):** solo lotes 0 y 1 en `cola-trabajo.md` (14 ítems: bug del dashboard, Android al estándar y
+  configurable, contrato de sync, auditoría admin, PWA/`cd.yml`, ADR y consolidación de 8 a 4 servicios, correos reales,
+  retiro de ai-service/MongoDB, revocación inmediata del JWT). Plan pre-aprobado: `openspec/changes/plan-v2-0-0/concilio.md`.
+  Lotes 2 (multi-tenant) y 3 (SSO, SCORM/xAPI, reportes) pospuestos hasta el primer cliente (UM1). Cola v1.0.0: `docs/cola-v1-0-0.md`.
+- Acciones manuales: `PENDIENTES-USUARIO.md` (M2 `git pull` en la PC del cuarto sigue abierto).
 
 ## Cierre de lote v1.0.0 (2026-12-06)
 
@@ -42,6 +41,7 @@
 ## Hallazgos abiertos
 
 - `.gitattributes` fuerza LF en `*.sh`: un clon viejo en Windows con `init-db.sh` en CRLF no inicializa la BD (re-checkout).
+- Sync Android roto: `SyncApi.kt` manda snake_case sin `deviceId`/`occurredAt` y el servidor responde 400 (concilio v2.0.0; lo arregla UC9a).
 - Panel admin sin auditoría; desactivar deja vivo el access JWT ≤ 15 min (Propuesta B).
 - Push FCM sin probar en un dispositivo real; Android sin marca configurable ni gradlew (Propuesta B).
 - `navigateFallback: '/offline'` apunta a una URL que el SW no precachea (Propuesta B).

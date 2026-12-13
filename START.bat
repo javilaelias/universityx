@@ -61,7 +61,7 @@ echo.
 echo  [4/4] URLs de acceso:
 echo.
 echo   BASES DE DATOS:
-echo     PostgreSQL  ->  localhost:5436   (universidadx)
+echo     PostgreSQL  ->  localhost:5437   (universidadx)
 echo     MongoDB     ->  localhost:27017  (universidadx)
 echo     Redis       ->  localhost:6379
 echo.
