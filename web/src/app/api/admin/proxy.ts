@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession }          from 'next-auth';
 import { authOptions }               from '@/lib/auth';
+import { forwardedForHeader }        from '@/lib/client-ip';
 
 export const SERVICES = {
   auth:     process.env.AUTH_SERVICE_URL     ?? 'http://localhost:4001',
@@ -49,6 +50,8 @@ export async function proxyAdmin(req: NextRequest, url: string, opts: Options = 
       cache:   'no-store',
       headers: {
         Authorization: `Bearer ${session.accessToken}`,
+        // La auditoría de auth-service registra la IP del cliente, no la del contenedor web.
+        ...forwardedForHeader(req.headers.get('x-forwarded-for')),
         ...(body ? { 'Content-Type': 'application/json' } : {}),
       },
       body,

@@ -157,7 +157,7 @@ export COMPOSE_PROJECT_NAME=uxcero UX_PREFIX=uxcero WEB_PORT=3390 POSTGRES_PORT=
        AUTH_PORT=4101 LMS_PORT=4102 NOTIFICATION_PORT=4103 HELPDESK_PORT=4104 SYNC_PORT=4105 \
        CREDENTIALS_PORT=4107 MEDIA_PORT=4108
 bash e2e/ci-env.sh            # .env de servicios descartables (no pisa existentes; origen = WEB_PORT)
-./CERO.sh                     # BD vacía: esquema base + migraciones 002–011
+./CERO.sh                     # BD vacía: esquema base + migraciones 002–012
 (cd e2e && E2E_BASE_URL=http://localhost:3390 \
   E2E_DATABASE_URL=postgresql://ux_admin:ux_dev_pass_2024@localhost:55432/universidadx npx playwright test)
 ./CERO.sh --reset --yes       # down -v solo de uxcero
@@ -219,3 +219,15 @@ Deja un `badges` por curso (el más antiguo) y una credencial por usuario y curs
 único `uq_badges_course_id` que usa la emisión. **Aviso:** los ids de las credenciales duplicadas que se borran dejan
 de resolver en `/verify` (404); quien haya compartido ese enlace debe usar el de la credencial conservada. Es
 idempotente: aplicarla otra vez no cambia nada.
+
+**Auditoría admin (012).** Aplicarla **antes** de actualizar auth-service: cada alta o cambio de usuario desde
+`/admin` escribe en `admin_audit_log` en la misma transacción y, sin la tabla, responde 500 y no cambia nada.
+Respaldar primero (`scripts/backup.sh`) y luego:
+
+```bash
+dcs exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'   < infra/migrations/012-admin-audit.sql
+```
+
+En la pila local, `docker compose` en lugar de `dcs`. Es idempotente y solo crea la tabla y su índice. La IP
+registrada es la que anota el último proxy (`X-Forwarded-For`): quien llegue directo a los puertos de la web o
+de auth-service puede falsearla, por eso en staging esos puertos escuchan solo en `127.0.0.1`.

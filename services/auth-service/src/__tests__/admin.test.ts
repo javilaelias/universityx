@@ -114,7 +114,7 @@ describe('POST /auth/admin/users', () => {
     mockQuery.mockResolvedValueOnce({ rows: [] } as any);
     clientQuery
       .mockResolvedValueOnce({ rows: [{ ...targetRow, role: 'instructor' }] })
-      .mockResolvedValueOnce({ rows: [] });
+      .mockResolvedValue({ rows: [] });
 
     const res = await request(app).post('/auth/admin/users').set('Authorization', bearer('admin')).send(body);
 
@@ -152,7 +152,9 @@ describe('PATCH /auth/admin/users/:id', () => {
   it('cambia el rol y revoca las sesiones del usuario', async () => {
     clientQuery
       .mockResolvedValueOnce({ rows: [{ id: ADMIN_ID }] })
-      .mockResolvedValueOnce({ rows: [{ ...targetRow, role: 'support' }] });
+      .mockResolvedValueOnce({ rows: [{ role: 'student', is_active: true }] })
+      .mockResolvedValueOnce({ rows: [{ ...targetRow, role: 'support' }] })
+      .mockResolvedValue({ rows: [] });
 
     const res = await request(app)
       .patch(`/auth/admin/users/${TARGET_ID}`)
@@ -197,7 +199,9 @@ describe('PATCH /auth/admin/users/:id', () => {
   it('permite desactivar a un admin si queda otro', async () => {
     clientQuery
       .mockResolvedValueOnce({ rows: [{ id: TARGET_ID }, { id: ADMIN_ID }] })
-      .mockResolvedValueOnce({ rows: [{ ...targetRow, role: 'admin', is_active: false }] });
+      .mockResolvedValueOnce({ rows: [{ role: 'admin', is_active: true }] })
+      .mockResolvedValueOnce({ rows: [{ ...targetRow, role: 'admin', is_active: false }] })
+      .mockResolvedValue({ rows: [] });
 
     const res = await request(app)
       .patch(`/auth/admin/users/${TARGET_ID}`)
@@ -223,5 +227,103 @@ describe('PATCH /auth/admin/users/:id', () => {
       .set('Authorization', bearer('admin'))
       .send({ role: 'student' });
     expect(res.status).toBe(404);
+  });
+});
+
+// Valor de prueba, no es un secreto.
+const CLAVE_FICTICIA = ['clave', 'segura', '9'].join('-');
+
+describe('auditoría de administración', () => {
+  const auditCalls = (): any[][] =>
+    clientQuery.mock.calls.filter(([sql]) => String(sql).includes('admin_audit_log'));
+
+  function patch(body: object, prev = { role: 'student', is_active: true }) {
+    clientQuery
+      .mockResolvedValueOnce({ rows: [{ id: ADMIN_ID }] })
+      .mockResolvedValueOnce({ rows: [prev] })
+      .mockResolvedValueOnce({ rows: [targetRow] })
+      .mockResolvedValue({ rows: [] });
+    return request(app).patch(`/auth/admin/users/${TARGET_ID}`).set('Authorization', bearer('admin')).send(body);
+  }
+
+  it('el alta deja fila con actor, objetivo, después e IP, sin contraseña', async () => {
+    mockQuery.mockResolvedValueOnce({ rows: [] } as any);
+    clientQuery.mockResolvedValueOnce({ rows: [targetRow] }).mockResolvedValue({ rows: [] });
+
+    await request(app).post('/auth/admin/users').set('Authorization', bearer('admin'))
+      .set('X-Forwarded-For', '203.0.113.7')
+      .send({ email: 'nuevo@example.com', fullName: 'Nuevo', role: 'student', password: CLAVE_FICTICIA });
+
+    expect(auditCalls()).toHaveLength(1);
+    const params = auditCalls()[0][1];
+    expect(params.slice(0, 4)).toEqual([ADMIN_ID, 'user.create', TARGET_ID, null]);
+    expect(JSON.parse(params[4])).toEqual({ email: 'nuevo@example.com', fullName: 'Nuevo', role: 'student', isActive: true });
+    expect(params[5]).toBe('203.0.113.7');
+    expect(JSON.stringify(params)).not.toMatch(/clave-segura|hashed/);
+  });
+
+  it.each([
+    [{ role: 'support' }, 'user.role_change', { role: 'student' }, { role: 'support' }],
+    [{ isActive: false }, 'user.deactivate', { isActive: true }, { isActive: false }],
+  ])('PATCH %o deja fila %s', async (body, action, before, after) => {
+    expect((await patch(body)).status).toBe(200);
+    expect(auditCalls()).toHaveLength(1);
+    const params = auditCalls()[0][1];
+    expect(params.slice(0, 3)).toEqual([ADMIN_ID, action, TARGET_ID]);
+    expect([JSON.parse(params[3]), JSON.parse(params[4])]).toEqual([before, after]);
+  });
+
+  it('activar deja fila user.activate', async () => {
+    await patch({ isActive: true }, { role: 'student', is_active: false });
+    expect(auditCalls()[0][1][1]).toBe('user.activate');
+  });
+
+  it('rol y estado a la vez dejan dos filas', async () => {
+    await patch({ role: 'instructor', isActive: false });
+    expect(auditCalls().map((c) => c[1][1])).toEqual(['user.role_change', 'user.deactivate']);
+  });
+
+  it('sin cambio real no deja fila', async () => {
+    await patch({ role: 'student', isActive: true });
+    expect(auditCalls()).toHaveLength(0);
+  });
+
+  it('si falla el rastro, la petición falla (500) y no se revocan sesiones', async () => {
+    clientQuery
+      .mockResolvedValueOnce({ rows: [{ id: ADMIN_ID }] })
+      .mockResolvedValueOnce({ rows: [{ role: 'student', is_active: true }] })
+      .mockResolvedValueOnce({ rows: [targetRow] })
+      .mockRejectedValueOnce(new Error('sin tabla'));
+    const res = await request(app).patch(`/auth/admin/users/${TARGET_ID}`)
+      .set('Authorization', bearer('admin')).send({ role: 'support' });
+    expect(res.status).toBe(500);
+    expect(revokeAllUserTokens).not.toHaveBeenCalled();
+  });
+});
+
+describe('GET /auth/admin/audit', () => {
+  it('401 sin token', async () => {
+    expect((await request(app).get('/auth/admin/audit')).status).toBe(401);
+  });
+
+  it.each(['student', 'instructor', 'support'] as UserRole[])('403 con rol %s', async (role) => {
+    const res = await request(app).get('/auth/admin/audit').set('Authorization', bearer(role));
+    expect(res.status).toBe(403);
+    expect(mockQuery).not.toHaveBeenCalled();
+  });
+
+  it('lista paginada', async () => {
+    mockQuery
+      .mockResolvedValueOnce({ rows: [{ id: '1', action: 'user.create' }] } as any)
+      .mockResolvedValueOnce({ rows: [{ count: '41' }] } as any);
+    const res = await request(app).get('/auth/admin/audit?page=2').set('Authorization', bearer('admin'));
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ total: 41, page: 2, totalPages: 3 });
+    expect(mockQuery.mock.calls[0][1]).toEqual([20, 20]);
+  });
+
+  it.each(['page=0', 'limit=51', 'page=1e12'])('400 con %s', async (qs) => {
+    const res = await request(app).get(`/auth/admin/audit?${qs}`).set('Authorization', bearer('admin'));
+    expect(res.status).toBe(400);
   });
 });

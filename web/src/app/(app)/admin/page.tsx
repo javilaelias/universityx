@@ -4,7 +4,7 @@ import { useSession } from 'next-auth/react';
 import { useRouter }  from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Loader2, Plus, Search, Shield, TicketCheck, Users } from 'lucide-react';
+import { BookOpen, History, Loader2, Plus, Search, Shield, TicketCheck, Users } from 'lucide-react';
 import clsx from 'clsx';
 import { useLang } from '@/contexts/app-context';
 import type { TranslationKey } from '@/lib/i18n';
@@ -26,6 +26,12 @@ type AdminTicket = {
   id: string; subject: string; status: string; priority: string;
   user_name: string; user_email: string; updated_at: string;
 };
+type AuditState = { role?: string; isActive?: boolean };
+type AuditEntry = {
+  id: string; action: 'user.create' | 'user.role_change' | 'user.activate' | 'user.deactivate';
+  actor_id: string; actor_email: string | null; target_id: string; target_email: string | null;
+  before_data: AuditState | null; after_data: AuditState | null; ip: string | null; created_at: string;
+};
 type Page<T> = { items: T[]; page: number; totalPages: number };
 
 type T = (key: TranslationKey) => string;
@@ -34,6 +40,7 @@ const TABS = [
   { key: 'users',   label: 'admin.tab.users',   icon: Users       },
   { key: 'courses', label: 'admin.tab.courses', icon: BookOpen    },
   { key: 'tickets', label: 'admin.tab.tickets', icon: TicketCheck },
+  { key: 'audit',   label: 'admin.tab.audit',   icon: History     },
 ] as const;
 type Tab = typeof TABS[number]['key'];
 
@@ -107,6 +114,7 @@ export default function AdminPage() {
       {tab === 'users'   && <UsersTab   t={t} selfId={session!.user.id} />}
       {tab === 'courses' && <CoursesTab t={t} />}
       {tab === 'tickets' && <TicketsTab t={t} />}
+      {tab === 'audit'   && <AuditTab   t={t} />}
     </div>
   );
 }
@@ -512,6 +520,77 @@ function TicketsTab({ t }: { t: T }) {
         </Table>
       )}
 
+      <Pager t={t} page={data.page} totalPages={data.totalPages} onPage={setPage} />
+    </div>
+  );
+}
+
+// ── Auditoría ─────────────────────────────────────────────────────────────────
+
+// "Estudiante → Soporte". En el alta no hay "antes": muestra cómo quedó.
+function auditChange(e: AuditEntry, t: T) {
+  const show = (s: AuditState | null) => !s ? '' : [
+    s.role && t(`admin.role.${s.role}` as TranslationKey),
+    s.isActive !== undefined && t(s.isActive ? 'admin.active' : 'admin.inactive'),
+  ].filter(Boolean).join(' · ');
+  return [show(e.before_data), show(e.after_data)].filter(Boolean).join(' → ');
+}
+
+function AuditTab({ t }: { t: T }) {
+  const { lang } = useLang();
+  const [data,    setData]    = useState<Page<AuditEntry>>({ items: [], page: 1, totalPages: 1 });
+  const [page,    setPage]    = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error,   setError]   = useState('');
+
+  useEffect(() => {
+    let stale = false;
+    (async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(`/api/admin/audit?page=${page}`);
+        if (stale) return;
+        if (res.ok) {
+          const d = await res.json();
+          setData({ items: d.entries ?? [], page: d.page ?? 1, totalPages: d.totalPages || 1 });
+          setError('');
+        } else {
+          setError(await errorText(res, t));
+        }
+      } catch {
+        if (!stale) setError(t('admin.err_generic'));
+      } finally {
+        if (!stale) setLoading(false);
+      }
+    })();
+    return () => { stale = true; };
+  }, [page, t]);
+
+  return (
+    <div className="space-y-4">
+      <ErrorBanner message={error} />
+      {loading ? (
+        <div className="flex h-32 items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-brand-600" /></div>
+      ) : (
+        <Table
+          t={t}
+          empty={!error && data.items.length === 0}
+          head={[t('admin.col.date'), t('admin.col.actor'), t('admin.col.action'), t('admin.col.user'), t('admin.col.change'), 'IP']}
+        >
+          {data.items.map(e => (
+            <tr key={e.id} className="text-[var(--text)]">
+              <td className="whitespace-nowrap px-4 py-3 text-[var(--muted)]">
+                {new Date(e.created_at).toLocaleString(lang === 'en' ? 'en-US' : 'es', { dateStyle: 'medium', timeStyle: 'short' })}
+              </td>
+              <td className="px-4 py-3">{e.actor_email ?? e.actor_id}</td>
+              <td className="px-4 py-3 font-medium">{t(`admin.audit.${e.action}`)}</td>
+              <td className="px-4 py-3">{e.target_email ?? e.target_id}</td>
+              <td className="px-4 py-3 text-[var(--muted)]">{auditChange(e, t)}</td>
+              <td className="px-4 py-3 text-[var(--muted)]">{e.ip ?? '—'}</td>
+            </tr>
+          ))}
+        </Table>
+      )}
       <Pager t={t} page={data.page} totalPages={data.totalPages} onPage={setPage} />
     </div>
   );

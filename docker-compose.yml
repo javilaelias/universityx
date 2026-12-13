@@ -53,7 +53,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 180s   # primer arranque: esquema base + 002–011 (lento en discos lentos)
+      start_period: 180s   # primer arranque: esquema base + 002–012 (lento en discos lentos)
     networks:
       - ux_network
 

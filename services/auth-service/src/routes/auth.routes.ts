@@ -25,6 +25,7 @@ import {
   listUsers,
   createUser, createUserSchema,
   updateUser, updateUserSchema,
+  listAudit,
 } from '../controllers/admin.controller';
 
 export const authRoutes = Router();
@@ -85,6 +86,7 @@ authRoutes.post('/logout-all', apiLimiter, requireAuth, logoutAll);
 const adminRoutes = Router();
 adminRoutes.use(apiLimiter, requireAuth, requireRole('admin'));
 adminRoutes.get('/users',        listUsers);
+adminRoutes.get('/audit',        listAudit);
 adminRoutes.post('/users',       validate(createUserSchema), createUser);
 adminRoutes.patch('/users/:id',  validate(updateUserSchema), updateUser);
 authRoutes.use('/admin', adminRoutes);

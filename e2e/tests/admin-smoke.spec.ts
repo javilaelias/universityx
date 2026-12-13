@@ -20,6 +20,25 @@ test('admin: usuarios, cursos y tickets cargan', async ({ page }) => {
   await expect(page.getByText('No se pudo completar la acción.')).toHaveCount(0);
 });
 
+test('admin: el alta y la desactivación quedan en la auditoría', async ({ page }) => {
+  await login(page, ADMIN.email, ADMIN.password);
+  await expect(page).toHaveURL(/\/dashboard/);
+  const user = uniqueStudent('audit');
+  const created = await page.request.post('/api/admin/users', {
+    data: { email: user.email, fullName: user.name, role: 'student', password: user.password },
+  });
+  expect(created.status()).toBe(201);
+  const { id } = (await created.json()).user;
+  expect((await page.request.patch(`/api/admin/users/${id}`, { data: { isActive: false } })).status()).toBe(200);
+
+  await page.goto('/admin');
+  await page.getByRole('tab', { name: 'Auditoría' }).click();
+  const rows = page.getByRole('row').filter({ hasText: user.email });
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText('Desactivación');
+  await expect(rows.last()).toContainText('Alta de usuario');
+});
+
 test('admin: un estudiante no entra y la API responde 403', async ({ page }) => {
   await register(page, uniqueStudent('noadmin'));
   await page.goto('/admin');
