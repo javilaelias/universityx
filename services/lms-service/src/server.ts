@@ -3,12 +3,18 @@ import { app } from './app';
 import { connectPostgres } from './db/postgres';
 import { connectRedis } from './db/redis';
 import { env } from './config/env';
+import { startNotificationWorker } from './modules/notification/queues/notification.worker';
+
+let worker: ReturnType<typeof startNotificationWorker> | undefined;
 
 async function start() {
   console.log(`\n🚀  lms-service  [${env.NODE_ENV}]`);
 
   await connectPostgres();
   await connectRedis();
+
+  worker = startNotificationWorker();
+  console.log('✓ Worker de notificaciones iniciado');
 
   app.listen(env.PORT, () => {
     console.log(`✓  Escuchando en http://localhost:${env.PORT}`);
@@ -26,7 +32,13 @@ async function start() {
   });
 }
 
-process.on('SIGTERM', () => { console.log('SIGTERM — cerrando lms-service...'); process.exit(0); });
-process.on('SIGINT',  () => { console.log('SIGINT  — cerrando lms-service...'); process.exit(0); });
+// worker.close() espera los envíos en curso; si Redis no responde, se sale igual a los 8 s.
+function shutdown(signal: string) {
+  console.log(`${signal} — cerrando lms-service...`);
+  setTimeout(() => process.exit(0), 8_000).unref();
+  Promise.resolve(worker?.close()).finally(() => process.exit(0));
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT',  () => shutdown('SIGINT'));
 
 start().catch((err) => { console.error('Error al iniciar lms-service:', err); process.exit(1); });

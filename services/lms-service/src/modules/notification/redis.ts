@@ -1,4 +1,4 @@
-import { env } from './env';
+import { env } from '../../config/env';
 
 // Parse REDIS_URL into plain options BullMQ can use directly
 // (avoids the ioredis version conflict when BullMQ bundles its own copy)

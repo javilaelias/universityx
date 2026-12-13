@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from 'crypto';
 import { Request, Response, NextFunction } from 'express';
-import { env } from '../config/env';
+import { env } from '../../../config/env';
 
 export const INTERNAL_TOKEN_HEADER = 'x-internal-token';
 

@@ -23,10 +23,6 @@ updates:
     schedule: { interval: weekly, day: monday }
 
   - package-ecosystem: npm
-    directory: /services/notification-service
-    schedule: { interval: weekly, day: monday }
-
-  - package-ecosystem: npm
     directory: /services/helpdesk-service
     schedule: { interval: weekly, day: monday }
 

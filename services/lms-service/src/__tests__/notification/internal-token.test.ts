@@ -4,17 +4,17 @@ import type { AddressInfo } from 'net';
 
 const h = vi.hoisted(() => ({ add: vi.fn() }));
 
-vi.mock('../config/env', () => ({
+vi.mock('../../config/env', () => ({
   env: {
     INTERNAL_SERVICE_TOKEN: 'qa-tok',
     WEB_BASE_URL: 'http://localhost:3000',
   },
 }));
-vi.mock('../queues', () => ({ notificationQueue: { add: h.add } }));
-vi.mock('../db/postgres', () => ({ pool: { query: vi.fn() } }));
+vi.mock('../../modules/notification/queues', () => ({ notificationQueue: { add: h.add } }));
+vi.mock('../../db/postgres', () => ({ pool: { query: vi.fn() } }));
 
-import routes from '../routes/notification.routes';
-import { isValidInternalToken } from '../middleware/internal-token';
+import routes from '../../modules/notification/routes/notification.routes';
+import { isValidInternalToken } from '../../modules/notification/middleware/internal-token';
 
 const payload = { event: 'helpdesk.ticket_created', userId: '00000000-0000-0000-0000-000000000001', email: 'a@x.test' };
 

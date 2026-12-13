@@ -11,7 +11,7 @@ async function notifyAsync(event: string, userId: string, email: string, data: R
     method:  'POST',
     headers: { 'Content-Type': 'application/json', 'X-Internal-Token': env.INTERNAL_SERVICE_TOKEN },
     body:    JSON.stringify({ event, userId, email, data }),
-  }).then(res => { if (!res.ok) console.error('[notify]', event, 'notification-service respondió', res.status); })
+  }).then(res => { if (!res.ok) console.error('[notify]', event, 'lms-service respondió', res.status); })
     .catch(err => console.error('[notify]', err.message));
 }
 

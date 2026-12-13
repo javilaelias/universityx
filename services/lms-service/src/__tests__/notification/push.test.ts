@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { BatchResponse } from 'firebase-admin/messaging';
-import { createPushSender, pushToUser, type PushSender } from '../push/fcm';
-import { registerDeviceSchema, unregisterDeviceSchema } from '../push/devices';
+import { createPushSender, pushToUser, type PushSender } from '../../modules/notification/push/fcm';
+import { registerDeviceSchema, unregisterDeviceSchema } from '../../modules/notification/push/devices';
 
 const TOKEN_A = 'a'.repeat(40);
 const TOKEN_B = 'b'.repeat(40);

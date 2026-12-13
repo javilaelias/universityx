@@ -11,7 +11,7 @@ en GHCR (las publica `.github/workflows/cd.yml` en cada push a `main`). Los secr
   usar las contraseñas de desarrollo que trae `docker-compose.yml`.
 - `NODE_ENV=production` en los microservicios.
 - PostgreSQL, MongoDB y Redis **no** publican puertos (solo red interna `${UX_PREFIX:-ux}_network`). Los servicios
-  se hablan por nombre de servicio (`postgres`, `redis`, `mongodb`, `auth-service`, `notification-service`…), no
+  se hablan por nombre de servicio (`postgres`, `redis`, `mongodb`, `auth-service`, `lms-service`…), no
   por nombre de contenedor: el compose no fija `container_name`.
 - La web (`3000`) y los microservicios (`4001`–`4008`) escuchan solo en `127.0.0.1`: se llega a ellos por el
   reverse proxy del mismo VPS. (Docker publica puertos saltándose UFW, así que el firewall solo no alcanza.)
@@ -47,7 +47,7 @@ Completar en `.env`, con valores distintos entre sí:
 
 - `POSTGRES_PASSWORD`, `MONGO_PASSWORD`, `REDIS_PASSWORD`.
 - `JWT_SECRET`, `JWT_REFRESH_SECRET`, `NEXTAUTH_SECRET` (mínimo 32 caracteres).
-- `INTERNAL_SERVICE_TOKEN` (`openssl rand -hex 32`): token que auth y helpdesk mandan a `/notifications/trigger`.
+- `INTERNAL_SERVICE_TOKEN` (`openssl rand -hex 32`): token que auth y helpdesk mandan a `/notifications/trigger` (módulo de lms-service).
 - `NEXTAUTH_URL` (`https://<dominio>`), `AUTH_EXTERNAL_URL` y `MEDIA_EXTERNAL_URL` (URLs públicas vía proxy).
 - `REGISTRY` (`ghcr.io/<owner>`) e `IMAGE_TAG` (`latest` o el SHA de un commit).
 - Email real: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (con `SMTP_HOST=console` no se envía).
@@ -81,9 +81,15 @@ Paneles de administración (solo por túnel SSH): `dcs --profile tools up -d pga
 
 - `dcs ps` sin servicios `unhealthy`; `curl -fsS http://127.0.0.1:4001/health`.
 - Abrir `https://<dominio>`, iniciar sesión y abrir un curso.
-- `dcs logs --tail 50 notification-service` al disparar un email.
+- `dcs logs --tail 50 lms-service` al disparar un email.
 
 ## 6. Actualizar y volver atrás
+
+**notification-service pasó a lms-service (ADR-001).** Una vez, en cada máquina que ya lo tenía corriendo, antes
+de levantar la versión nueva: `COMPOSE_REMOVE_ORPHANS=true` en el `.env` raíz (o `docker rm -f
+universidadx-notification-service-1`; no toca volúmenes). `run.bat`, `CERO` y `START.bat` ya pasan
+`--remove-orphans`. Si no, el contenedor viejo sigue ocupando el 4003 y consumiendo la cola. Las variables
+`SMTP_*` y `FCM_CREDENTIALS_FILE` de desarrollo van ahora en `services/lms-service/.env`.
 
 ```bash
 git pull
@@ -102,16 +108,16 @@ dcs exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POS
 ```
 
 **Push FCM (009).** Aplicar `infra/migrations/009-device-tokens.sql` como arriba. El push es opcional: sin
-`FCM_CREDENTIALS_FILE` notification-service solo guarda la notificación in-app y manda el email. Para
+`FCM_CREDENTIALS_FILE` lms-service solo guarda la notificación in-app y manda el email. Para
 activarlo: en la consola de Firebase, cuenta de servicio → generar clave privada (JSON); dejarla en el VPS
 fuera del repo (permisos `600`), montarla en el contenedor con un override de Compose
-(`volumes: ["/ruta/fcm.json:/run/secrets/fcm.json:ro"]` en `notification-service`) y poner
+(`volumes: ["/ruta/fcm.json:/run/secrets/fcm.json:ro"]` en `lms-service`) y poner
 `FCM_CREDENTIALS_FILE=/run/secrets/fcm.json` en `.env`. La app Android necesita el `google-services.json`
 del mismo proyecto Firebase en `android/app/` al compilar (no se versiona); sin él compila sin push.
 Los tokens se registran con `POST /notifications/devices` (JWT); los que FCM reporta como caducados se borran solos al enviar.
 
 **Recuperar contraseña (008).** `POST /auth/forgot-password` arma el enlace con `WEB_BASE_URL` (obligatoria
-en production; staging usa `NEXTAUTH_URL`) y lo manda por notification-service. Si notification-service está
+en production; staging usa `NEXTAUTH_URL`) y lo manda por lms-service (`/notifications/trigger`). Si lms-service está
 caído, el correo se pierde (queda solo un error en el log de auth): el usuario lo vuelve a pedir. Tras el
 reset se revocan los refresh tokens; un access token ya emitido sigue válido hasta 15 min (riesgo aceptado).
 

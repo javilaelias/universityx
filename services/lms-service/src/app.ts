@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { env } from './config/env';
 import { router } from './routes';
+import { notificationModule } from './modules/notification';
 import { errorHandler } from './middleware/error.middleware';
 
 export const app = express();
@@ -13,6 +14,7 @@ app.use(cors({
   credentials: true,
 }));
 app.set('trust proxy', 1);
+app.use('/notifications', notificationModule);
 app.use(express.json({ limit: '200kb' }));
 
 app.get('/health', (_req, res) => {

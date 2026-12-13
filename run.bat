@@ -49,7 +49,7 @@ if not defined PGUP (
 
 echo  [2/4] Construyendo imagenes de a una (web al final y sola)...
 set "COMPOSE_PARALLEL_LIMIT=1"
-for %%S in (auth-service lms-service notification-service helpdesk-service sync-service credentials-service media-service web) do (
+for %%S in (auth-service lms-service helpdesk-service sync-service credentials-service media-service web) do (
     echo        - %%S
     docker compose build %%S
     if errorlevel 1 (
@@ -63,7 +63,7 @@ echo  [3/4] Levantando BD, microservicios y web (espera a que esten sanos)...
 :: unhealthy antes de sanar y frenar a sus dependientes: se reintenta hasta 3 veces.
 set /a INTENTO=1
 :UP
-docker compose up -d --wait --wait-timeout 600
+docker compose up -d --remove-orphans --wait --wait-timeout 600
 if not errorlevel 1 goto :ABRIR
 if %INTENTO% geq 3 (
     echo  [X] Algun servicio no quedo sano. Revisa: docker compose ps / docker compose logs

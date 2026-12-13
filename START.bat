@@ -44,7 +44,7 @@ echo  [OK] Docker Desktop activo
 echo.
 echo  [2/4] Levantando infraestructura Docker...
 echo        PostgreSQL - MongoDB - Redis - pgAdmin - MongoExpress
-docker compose up -d
+docker compose up -d --remove-orphans
 if errorlevel 1 (
     echo  [X] Error en Docker Compose. Revisa: docker compose logs
     pause

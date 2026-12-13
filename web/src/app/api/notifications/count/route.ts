@@ -2,7 +2,7 @@ import { NextResponse }  from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions }      from '@/lib/auth';
 
-const NOTIF = process.env.NOTIFICATION_SERVICE_URL ?? 'http://localhost:4003';
+const NOTIF = process.env.NOTIFICATION_SERVICE_URL ?? 'http://localhost:4002';
 
 export async function GET() {
   const session = await getServerSession(authOptions);

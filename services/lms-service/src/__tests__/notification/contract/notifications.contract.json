@@ -1,0 +1,131 @@
+{
+  "trigger sin token interno": {
+    "status": 401,
+    "body": {
+      "message": "Token interno requerido"
+    }
+  },
+  "trigger payload inválido": {
+    "status": 400,
+    "body": {
+      "message": "Payload inválido",
+      "errors": {
+        "formErrors": [],
+        "fieldErrors": {
+          "event": [
+            "string"
+          ],
+          "userId": [
+            "string"
+          ],
+          "email": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "trigger resetUrl ajena": {
+    "status": 400,
+    "body": {
+      "message": "resetUrl no permitido"
+    }
+  },
+  "trigger ok": {
+    "status": 202,
+    "body": {
+      "queued": "boolean"
+    }
+  },
+  "lista sin JWT": {
+    "status": 401,
+    "body": {
+      "message": "Token requerido"
+    }
+  },
+  "lista con JWT inválido": {
+    "status": 401,
+    "body": {
+      "message": "Token inválido"
+    }
+  },
+  "lista": {
+    "status": 200,
+    "body": {
+      "notifications": [
+        {
+          "id": "string",
+          "type": "string",
+          "title": "string",
+          "body": "string",
+          "data": {},
+          "is_read": "boolean",
+          "created_at": "string"
+        }
+      ],
+      "total": "number",
+      "limit": "number",
+      "offset": "number"
+    }
+  },
+  "contador": {
+    "status": 200,
+    "body": {
+      "count": "number"
+    }
+  },
+  "marcar todas": {
+    "status": 200,
+    "body": {
+      "updated": "number"
+    }
+  },
+  "marcar una": {
+    "status": 200,
+    "body": {
+      "ok": "boolean"
+    }
+  },
+  "alta de dispositivo inválida": {
+    "status": 400,
+    "body": {
+      "message": "Payload inválido",
+      "errors": {
+        "formErrors": [],
+        "fieldErrors": {
+          "token": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "alta de dispositivo": {
+    "status": 204,
+    "body": null
+  },
+  "baja de dispositivo inválida": {
+    "status": 400,
+    "body": {
+      "message": "Payload inválido",
+      "errors": {
+        "formErrors": [],
+        "fieldErrors": {
+          "token": [
+            "string"
+          ]
+        }
+      }
+    }
+  },
+  "baja de dispositivo": {
+    "status": 204,
+    "body": null
+  },
+  "ruta desconocida": {
+    "status": 404,
+    "body": {
+      "message": "Not found"
+    }
+  }
+}

@@ -32,8 +32,8 @@ export const envSchema = z.object({
   WEB_BASE_URL:      z.string().url().optional(),
 
   // Servicio interno de notificaciones (email)
-  NOTIFICATION_SERVICE_URL: z.string().url().default('http://localhost:4003'),
-  // Token compartido con notification-service (cabecera X-Internal-Token en /notifications/trigger)
+  NOTIFICATION_SERVICE_URL: z.string().url().default('http://localhost:4002'),
+  // Token compartido con lms-service (cabecera X-Internal-Token en /notifications/trigger)
   INTERNAL_SERVICE_TOKEN:   z.string().default(''),
 }).refine((e) => e.NODE_ENV !== 'production' || e.INTERNAL_SERVICE_TOKEN.length > 0, {
   message: 'INTERNAL_SERVICE_TOKEN es obligatoria en production',

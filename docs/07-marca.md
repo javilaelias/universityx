@@ -34,7 +34,7 @@ services:
 
 ## Alcance
 
-Web (todas las pantallas por los tokens `brand-*`), emails de notification-service, certificado PDF,
+Web (todas las pantallas por los tokens `brand-*`), emails de lms-service (módulo de notificaciones), certificado PDF,
 manifest PWA y app Android (abajo). No cubre los tokens de fondo (`--bg`, `--surface`), que siguen fijos.
 
 ## App Android

@@ -63,12 +63,12 @@ services:
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?falta JWT_REFRESH_SECRET (min 32 caracteres)}
       ALLOWED_ORIGINS:    *origin
       WEB_BASE_URL:       *origin
-      NOTIFICATION_SERVICE_URL: http://notification-service:4003
+      NOTIFICATION_SERVICE_URL: http://lms-service:4002
       INTERNAL_SERVICE_TOKEN:   *internal
 
   lms-service:
     build: !reset null
-    ports: !override ["127.0.0.1:${LMS_PORT:-4002}:4002"]
+    ports: !override ["127.0.0.1:${LMS_PORT:-4002}:4002", "127.0.0.1:${NOTIFICATION_PORT:-4003}:4002"]
     image: "${REGISTRY:-ghcr.io/universidad-x}/ux-lms-service:${IMAGE_TAG:-latest}"
     env_file: !reset []
     environment:
@@ -77,17 +77,6 @@ services:
       REDIS_URL:       *redis_url
       JWT_SECRET:      *jwt
       ALLOWED_ORIGINS: *origin
-
-  notification-service:
-    build: !reset null
-    ports: !override ["127.0.0.1:${NOTIFICATION_PORT:-4003}:4003"]
-    image: "${REGISTRY:-ghcr.io/universidad-x}/ux-notification-service:${IMAGE_TAG:-latest}"
-    env_file: !reset []
-    environment:
-      NODE_ENV:     production
-      DATABASE_URL: *pg_url
-      REDIS_URL:    *redis_url
-      JWT_SECRET:   *jwt
       SMTP_HOST:    ${SMTP_HOST:-console}
       SMTP_PORT:    ${SMTP_PORT:-587}
       SMTP_USER:    ${SMTP_USER:-}

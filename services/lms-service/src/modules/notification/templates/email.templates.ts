@@ -1,4 +1,4 @@
-import { brand as defaultBrand, type Brand } from '../config/brand';
+import { brand as defaultBrand, type Brand } from '../brand';
 
 export type NotificationEvent =
   | 'enrollment.confirmed'

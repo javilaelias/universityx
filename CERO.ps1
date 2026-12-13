@@ -106,13 +106,13 @@ if (-not (Test-Path ".\services\auth-service\.env")) {
 }
 
 Write-Header "2/4  Infraestructura Docker (build de a un servicio, web al final y solo)"
-# Sin perfiles: 10 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
+# Sin perfiles: 9 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
 $env:COMPOSE_PARALLEL_LIMIT = "1"
-foreach ($svc in "auth-service","lms-service","notification-service","helpdesk-service","sync-service","credentials-service","media-service","web") {
+foreach ($svc in "auth-service","lms-service","helpdesk-service","sync-service","credentials-service","media-service","web") {
     docker compose build $svc
     if ($LASTEXITCODE -ne 0) { Write-ERR "Falló el build de $svc."; exit 1 }
 }
-docker compose up -d
+docker compose up -d --remove-orphans
 if ($LASTEXITCODE -ne 0) { Write-ERR "Error al iniciar Docker Compose (docker compose logs)."; exit 1 }
 
 Write-Header "3/4  Esperando PostgreSQL"

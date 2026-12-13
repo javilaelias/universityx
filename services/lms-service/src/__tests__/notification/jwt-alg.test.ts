@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import jwt from 'jsonwebtoken';
-vi.mock('../config/env', () => ({ env: { JWT_SECRET: 'k'.repeat(43) } }));
+vi.mock('../../config/env', () => ({ env: { JWT_SECRET: 'k'.repeat(43) } }));
 
-import { requireAuth } from '../middleware/auth';
+import { requireAuth } from '../../modules/notification/middleware/auth';
 
 const SECRET = 'k'.repeat(43);
 const claims = { sub: '00000000-0000-0000-0000-000000000001', role: 'admin', email: 'a@x.test' };

@@ -76,7 +76,7 @@ export async function requestPasswordReset(email: string, locale?: Locale): Prom
       data:   { userName: user.full_name, resetUrl, expiresMinutes: RESET_TTL_MINUTES },
     }),
   });
-  if (!upstream.ok) throw new Error(`notification-service respondió ${upstream.status}`);
+  if (!upstream.ok) throw new Error(`lms-service respondió ${upstream.status}`);
 }
 
 // ── POST /auth/reset-password ─────────────────────────────────────────────────

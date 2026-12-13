@@ -15,7 +15,6 @@
 - [ ] web
 - [ ] auth-service
 - [ ] lms-service
-- [ ] notification-service
 - [ ] helpdesk-service
 - [ ] sync-service
 - [ ] ai-service

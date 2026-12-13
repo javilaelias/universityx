@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { buildTemplate, escapeHtml } from '../templates/email.templates';
-import { mailFrom, readBrand } from '../config/brand';
-import { createMailTransport, isConsoleMode } from '../mail/transport';
+import { buildTemplate, escapeHtml } from '../../modules/notification/templates/email.templates';
+import { mailFrom, readBrand } from '../../modules/notification/brand';
+import { createMailTransport, isConsoleMode } from '../../modules/notification/mail/transport';
 
 const smtp = { SMTP_HOST: 'smtp.example.com', SMTP_PORT: '587', SMTP_USER: 'u', SMTP_PASS: 'p' };
 

@@ -13,20 +13,20 @@ vi.mock('bullmq', () => ({
     on() { return this; }
   },
 }));
-vi.mock('../config/env', () => ({
+vi.mock('../../config/env', () => ({
   env: { SMTP_HOST: 'console', SMTP_PORT: '587', SMTP_USER: '', SMTP_PASS: '', SMTP_FROM: 'x@x.test', NODE_ENV: 'production', FCM_CREDENTIALS_FILE: 'fcm.json' },
 }));
-vi.mock('../push/fcm', () => ({ createPushSender: () => ({}), pushToUser: h.pushToUser }));
-vi.mock('../config/redis', () => ({ redisConnection: {} }));
-vi.mock('../db/postgres', () => ({ pool: { query: h.poolQuery } }));
-vi.mock('../mail/transport', () => ({
+vi.mock('../../modules/notification/push/fcm', () => ({ createPushSender: () => ({}), pushToUser: h.pushToUser }));
+vi.mock('../../modules/notification/redis', () => ({ redisConnection: {} }));
+vi.mock('../../db/postgres', () => ({ pool: { query: h.poolQuery } }));
+vi.mock('../../modules/notification/mail/transport', () => ({
   createMailTransport: () => ({ sendMail: h.sendMail }),
   isConsoleMode:       () => true,
 }));
 
-import { startNotificationWorker } from '../queues/notification.worker';
-import { buildTemplate } from '../templates/email.templates';
-import { isEmailOnly, jobOptionsFor, consoleLogView, isAllowedResetUrl } from '../queues/events';
+import { startNotificationWorker } from '../../modules/notification/queues/notification.worker';
+import { buildTemplate } from '../../modules/notification/templates/email.templates';
+import { isEmailOnly, jobOptionsFor, consoleLogView, isAllowedResetUrl } from '../../modules/notification/queues/events';
 
 const resetUrl = 'https://app.test/reset-password?token=SECRET123';
 

@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
 import { z }                  from 'zod';
-import { pool }               from '../db/postgres';
+import { pool }               from '../../../db/postgres';
 import { notificationQueue }  from '../queues';
 import { jobOptionsFor, isAllowedResetUrl } from '../queues/events';
-import { env }                from '../config/env';
+import { env }                from '../../../config/env';
 import type { AuthRequest }   from '../middleware/auth';
 import { registerDeviceSchema, unregisterDeviceSchema } from '../push/devices';
 

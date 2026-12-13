@@ -18,7 +18,7 @@ graph TB
         AUTH["auth-service\nJWT + Refresh Tokens\nSSO SAML 2.0 / OIDC\nTokens Biométricos"]
         LMS["lms-service\nCursos · Módulos · Contenido\nDrip Release · Quizzes"]
         SYNC["sync-service\nReconciliación Offline\nMerge de Conflictos\nIdempotency Keys"]
-        NOTIF["notification-service\nFCM Push · Email\nSMS · Scheduling"]
+        NOTIF["lms-service · módulo notification\nFCM Push · Email\nSMS · Scheduling"]
         HELPDESK["helpdesk-service\nTickets · Chat en Vivo\nChatbot con IA (RAG)"]
         CREDS["credentials-service\nBadges · Certificados\nEmisión Blockchain"]
         AI["ai-service\nPerfil de Aprendizaje\nRutas Adaptativas\nAnálisis de Desempeño"]

@@ -71,12 +71,12 @@ if [ -f .env ]; then ok ".env presente"; else warn ".env no encontrado: se usan 
 ls services/auth-service/.env >/dev/null 2>&1 || { err "Faltan services/*/.env (clon limpio): bash e2e/ci-env.sh"; exit 1; }
 
 echo "2/4  Infraestructura Docker (build de a un servicio, web al final y solo)"
-# Sin perfiles: 10 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
+# Sin perfiles: 9 servicios. IA (ai, mongo) y pgAdmin: COMPOSE_PROFILES=ia,tools en .env.
 export COMPOSE_PARALLEL_LIMIT=1
-for svc in auth-service lms-service notification-service helpdesk-service sync-service credentials-service media-service web; do
+for svc in auth-service lms-service helpdesk-service sync-service credentials-service media-service web; do
   docker compose build "$svc" || { err "Falló el build de $svc."; exit 1; }
 done
-docker compose up -d
+docker compose up -d --remove-orphans
 
 echo "3/4  Esperando PostgreSQL"
 waited=0

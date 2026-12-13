@@ -1,9 +1,9 @@
 import { Worker }          from 'bullmq';
-import { pool }             from '../db/postgres';
-import { redisConnection }  from '../config/redis';
-import { env }              from '../config/env';
+import { pool }             from '../../../db/postgres';
+import { redisConnection }  from '../redis';
+import { env }              from '../../../config/env';
 import { buildTemplate }    from '../templates/email.templates';
-import { brand, mailFrom }   from '../config/brand';
+import { brand, mailFrom }   from '../brand';
 import { createMailTransport, isConsoleMode } from '../mail/transport';
 import { isEmailOnly, consoleLogView } from './events';
 import { createPushSender, pushToUser } from '../push/fcm';

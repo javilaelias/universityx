@@ -84,7 +84,7 @@ describe('requestPasswordReset', () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     const sent = new URL(body.data.resetUrl).searchParams.get('token')!;
 
-    expect(fetchMock.mock.calls[0][0]).toBe('http://localhost:4003/notifications/trigger');
+    expect(fetchMock.mock.calls[0][0]).toBe('http://localhost:4002/notifications/trigger');
     expect(fetchMock.mock.calls[0][1].headers['X-Internal-Token']).toBe('qa-tok');
     expect(body.event).toBe('auth.password_reset');
     expect(body.data.resetUrl).toMatch(/^http:\/\/localhost:3000\/reset-password\?token=/);
