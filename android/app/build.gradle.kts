@@ -10,6 +10,23 @@ plugins {
 // versiona). Sin él, Firebase no se inicializa y la app funciona sin push.
 if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
 
+// Configuración por despliegue: -PNOMBRE=valor, gradle.properties o variable de entorno.
+fun setting(name: String): String =
+    providers.gradleProperty(name).orElse(providers.environmentVariable(name)).getOrElse("").trim()
+
+// Valor para resValue: aapt trata aparte \ ' " y un @ o ? inicial.
+fun resString(value: String): String =
+    value.replace("\\", "\\\\").replace("'", "\\'").replace("\"", "\\\"")
+        .let { if (it.startsWith("@") || it.startsWith("?")) "\\$it" else it }
+
+val serviceUrls = mapOf("AUTH_BASE_URL" to 4001, "LMS_BASE_URL" to 4002, "NOTIFICATION_BASE_URL" to 4003, "SYNC_BASE_URL" to 4005)
+val releaseUrls = serviceUrls.keys.associateWith { setting(it).let { url -> if (url.isEmpty()) url else url.trimEnd('/') + "/" } }
+
+val brandName = setting("BRAND_NAME").ifEmpty { "Universidad X" }
+val brandColor = setting("BRAND_PRIMARY_COLOR").takeIf { it.matches(Regex("#[0-9a-fA-F]{6}")) }.orEmpty()
+// Carpeta res/ propia del cliente (ícono); pisa a la de main.
+val brandRes = setting("BRAND_ANDROID_RES")
+
 android {
     namespace = "com.universidadx"
     compileSdk = 35
@@ -21,13 +38,34 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
+        resValue("string", "app_name", resString(brandName))
+        resValue("color", "brand_launcher_background", brandColor.ifEmpty { "#1E3A8A" })
+        buildConfigField("String", "BRAND_PRIMARY_COLOR", "\"$brandColor\"")
+
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
             arg("room.incremental", "true")
         }
     }
 
+    buildTypes {
+        debug {
+            serviceUrls.forEach { (name, port) -> buildConfigField("String", name, "\"http://10.0.2.2:$port/\"") }
+            manifestPlaceholders["cleartext"] = "true"
+        }
+        release {
+            releaseUrls.forEach { (name, url) -> buildConfigField("String", name, "\"$url\"") }
+            manifestPlaceholders["cleartext"] = "false"
+        }
+    }
+
+    if (brandRes.isNotEmpty()) {
+        require(rootProject.file(brandRes).isDirectory) { "BRAND_ANDROID_RES no es una carpeta: $brandRes" }
+        listOf("debug", "release").forEach { sourceSets.getByName(it).res.srcDir(rootProject.file(brandRes)) }
+    }
+
     buildFeatures {
+        buildConfig = true
         viewBinding = true
         compose    = true
     }
@@ -42,6 +80,14 @@ android {
 
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.14"
+    }
+}
+
+// Las URLs HTTPS solo se exigen al compilar release (debug no las necesita).
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst {
+        val invalid = releaseUrls.filterValues { !it.startsWith("https://") }.keys
+        require(invalid.isEmpty()) { "Release necesita URLs https:// en: ${invalid.joinToString()}" }
     }
 }
 

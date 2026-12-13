@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Universidad X</string>
     <string name="biometric_prompt_title">Acceso biométrico</string>
     <string name="biometric_prompt_subtitle">Confirma tu identidad para ingresar</string>
     <string name="biometric_prompt_description">Usa tu huella dactilar o reconocimiento facial</string>

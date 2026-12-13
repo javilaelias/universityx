@@ -35,4 +35,24 @@ services:
 ## Alcance
 
 Web (todas las pantallas por los tokens `brand-*`), emails de notification-service, certificado PDF,
-manifest PWA. No cubre la app Android ni los tokens de fondo (`--bg`, `--surface`), que siguen fijos.
+manifest PWA y app Android (abajo). No cubre los tokens de fondo (`--bg`, `--surface`), que siguen fijos.
+
+## App Android
+
+La marca se fija **al compilar** (cambiarla exige otro APK). Cada valor es una propiedad de Gradle
+(`-PBRAND_NAME=…` o `gradle.properties`) o una variable de entorno; el `.env` raíz no se lee solo.
+
+- `BRAND_NAME` — nombre de la app.
+- `BRAND_PRIMARY_COLOR` — `#rrggbb`: color primario y fondo del ícono. Se aclara u oscurece según el tema
+  para que se lea.
+- `BRAND_ANDROID_RES` — carpeta `res/` propia (ruta absoluta o relativa a `android/`) con el ícono; basta
+  `drawable/ic_launcher_foreground.png` (o `.xml`). No debe traer `strings.xml` con `app_name`.
+
+URLs de los servicios: debug usa `http://10.0.2.2:<puerto>`. Release exige las cuatro, con `https://`:
+`AUTH_BASE_URL`, `LMS_BASE_URL`, `NOTIFICATION_BASE_URL`, `SYNC_BASE_URL`.
+
+```sh
+./gradlew assembleRelease -PBRAND_NAME="Mi Academia" -PAUTH_BASE_URL=https://auth.ejemplo.com \
+  -PLMS_BASE_URL=https://lms.ejemplo.com -PNOTIFICATION_BASE_URL=https://notif.ejemplo.com \
+  -PSYNC_BASE_URL=https://sync.ejemplo.com
+```
