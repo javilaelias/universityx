@@ -3,11 +3,11 @@
 # =============================================================================
 # Infraestructura:  postgres · mongodb · redis · pgadmin · mongo-express
 # Microservicios:   auth(4001) · lms(4002; también 4003, notificaciones,
-#                   y 4004 tickets) · sync(4005) · ai(4006) · credentials(4007)
+#                   4004 tickets y 4005 sync) · ai(4006) · credentials(4007)
 #                   media(4008)
 # Frontend:         web(3300; WEB_PORT)
 #
-# Perfiles: sin perfil levantan 8 servicios (BD, redis, microservicios y web).
+# Perfiles: sin perfil levantan 7 servicios (BD, redis, microservicios y web).
 #   --profile ia     → ai-service, mongodb, mongo-express (la web funciona sin ellos:
 #                      recomendaciones vacías)
 #   --profile tools  → pgadmin
@@ -179,7 +179,7 @@ services:
     networks:
       - ux_network
 
-  # ── lms-service :4002 (+ :4003 notificaciones, :4004 tickets) ─────────────────
+  # ── lms-service :4002 (+ :4003 notificaciones, :4004 tickets, :4005 sync) ─────────────────
   lms-service:
     build:
       context: ./services/lms-service
@@ -197,6 +197,7 @@ services:
       - "${LMS_PORT:-4002}:4002"
       - "${NOTIFICATION_PORT:-4003}:4002"   # el APK instalado llama a /notifications en 4003
       - "${HELPDESK_PORT:-4004}:4002"       # /api/tickets (antes helpdesk-service)
+      - "${SYNC_PORT:-4005}:4002"           # /sync (antes sync-service); el APK llama a 4005
     depends_on:
       postgres:
         condition: service_healthy
@@ -206,29 +207,6 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:4002/health || exit 1"]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 15s
-    networks:
-      - ux_network
-
-  # ── sync-service :4005 ───────────────────────────────────────────────────────
-  sync-service:
-    build:
-      context: ./services/sync-service
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    env_file: ./services/sync-service/.env
-    environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-ux_admin}:${POSTGRES_PASSWORD:-ux_dev_pass_2024}@postgres:5432/${POSTGRES_DB:-universidadx}
-    ports:
-      - "${SYNC_PORT:-4005}:4005"
-    depends_on:
-      postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:4005/health || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 3
@@ -339,7 +317,7 @@ services:
       LMS_SERVICE_URL:          http://lms-service:4002
       NOTIFICATION_SERVICE_URL: http://lms-service:4002
       HELPDESK_SERVICE_URL:     http://lms-service:4002
-      SYNC_SERVICE_URL:         http://sync-service:4005
+      SYNC_SERVICE_URL:         http://lms-service:4002
       AI_SERVICE_URL:           http://ai-service:4006
       CREDENTIALS_SERVICE_URL:  http://credentials-service:4007
       MEDIA_SERVICE_URL:        http://media-service:4008
@@ -358,8 +336,6 @@ services:
       auth-service:
         condition: service_healthy
       lms-service:
-        condition: service_healthy
-      sync-service:
         condition: service_healthy
       # ai-service (perfil ia) no: la web responde sin él, con recomendaciones vacías.
       credentials-service:

@@ -7,20 +7,20 @@
 ## Estado (2026-12-06)
 
 - **Versión:** **v1.0.0** cerrada (2026-12-06, Propuesta A; ámbito comercial, white-label). Notas: `docs/08-notas-v1.0.0.md`.
-- **Backend:** 6 servicios — auth `4001`, lms `4002` (+ notificaciones `4003` y tickets `4004`), sync `4005`,
+- **Backend:** 5 servicios — auth `4001`, lms `4002` (+ notificaciones `4003`, tickets `4004` y sync `4005`),
   ai `4006` (FastAPI, perfil `ia`), credentials `4007` (Open Badges 3.0 + PDF), media `4008` (FFmpeg/HLS).
   JWT solo HS256 en todos; `/notifications/trigger` exige `INTERNAL_SERVICE_TOKEN`.
 - **Web (Next.js 14):** 19 rutas en ES/EN (default ES) con selector y tema claro/oscuro (sigue al sistema, el toggle
   prevalece), reduce-motion global; visor de contenido y «marcar como visto»; panel admin e instructor; `/verify/[id]`; PWA.
 - **Android (Kotlin):** login + biometría, offline (Room + SyncWorker), descargas, ExoPlayer, FCM (solo cliente). Sin cambios en v1.0.0.
-- **Compose:** 9 contenedores por defecto (perfiles `ia` y `tools` aparte); sin `container_name`, URLs por servicio,
+- **Compose:** 7 contenedores por defecto (perfiles `ia` y `tools` aparte); sin `container_name`, URLs por servicio,
   volúmenes/red/puertos por variable (`UX_PREFIX`, `*_PORT`). BD de trabajo: volumen `ux_postgres_data`.
   Pila aislada: receta `uxcero` en `docs/06-despliegue.md`. `CERO.* --reset` no borra `ux_postgres_data` sin confirmación tecleada.
 - **Lanzador:** `run.bat` (build de a uno, `up -d --wait`, web en `WEB_PORT`, default 3300); nunca destructivo.
 - **Auth:** recuperar contraseña, política de contraseñas, bloqueo tras 5 fallos, renovación del JWT en la web, headers de seguridad.
 - **Marca:** bloque `BRAND_*` del `.env` en web, emails, certificado PDF y PWA (`docs/07-marca.md`).
 - **Despliegue/respaldo:** `docs/06-despliegue.md` (VPS, staging con secretos solo del `.env`); `scripts/backup.sh` / `restore.sh` probados.
-- **Calidad:** Vitest en auth, lms, credentials, media y sync (CI corre los 5); E2E Playwright
+- **Calidad:** Vitest en auth, lms, credentials y media (CI corre los 4); E2E Playwright
   (flujo crítico con clics hasta el certificado, recuperar contraseña, admin, i18n/tema, tema-movimiento, smoke de 19 rutas).
 - **Inducción (v1.1):** curso marcado como inducción con matrícula automática de usuarios nuevos (migración 010).
 - UC5 (`uc5-pwa-offline-cd`): la PWA muestra `/offline` sin red y no cachea `/api/`; `cd.yml` ya no escribe `.env`.
@@ -28,6 +28,7 @@
 - UC6 (`uc6-adr-consolidacion`): `adr/ADR-001-consolidacion-servicios.md` fija la consolidación a 4 servicios.
 - UC7 (`uc7-notification-en-lms`): notification es módulo de lms-service (4003 → lms); push FCM real sin probar.
 - UC8 (`uc8-helpdesk-en-lms`): helpdesk es módulo de lms (4004 → lms); cambiar estado de ticket ya no da 500.
+- UC9 (`uc9-sync-en-lms`): sync es módulo de lms (4005 → lms); falta probar el APK (UM3).
 - UC3 (`uc3-correos-reales`): correos ES/EN de matrícula y certificado según `users.language`; SMTP real sin probar (UM6).
 
 ## Pendientes

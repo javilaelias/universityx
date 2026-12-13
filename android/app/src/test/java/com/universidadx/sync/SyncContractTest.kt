@@ -13,11 +13,11 @@ import org.junit.Test
 import java.io.File
 import java.time.Instant
 
-// Mismas fixtures que valida sync-service (src/__tests__/contract.test.ts).
+// Mismas fixtures que valida lms-service (src/__tests__/sync/contract.test.ts).
 class SyncContractTest {
 
     private fun fixture(name: String) =
-        File("../../services/sync-service/src/__tests__/contract/$name").readText()
+        File("../../services/lms-service/src/__tests__/sync/contract/$name").readText()
 
     private fun row(type: String, key: String, content: String, at: String, payload: String) = SyncQueueEntity(
         idempotencyKey = key,

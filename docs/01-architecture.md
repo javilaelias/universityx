@@ -17,7 +17,7 @@ graph TB
     subgraph SERVICES["Microservicios — Kubernetes (GKE / EKS)"]
         AUTH["auth-service\nJWT + Refresh Tokens\nSSO SAML 2.0 / OIDC\nTokens Biométricos"]
         LMS["lms-service\nCursos · Módulos · Contenido\nDrip Release · Quizzes"]
-        SYNC["sync-service\nReconciliación Offline\nMerge de Conflictos\nIdempotency Keys"]
+        SYNC["lms-service · módulo sync\nReconciliación Offline\nMerge de Conflictos\nIdempotency Keys"]
         NOTIF["lms-service · módulo notification\nFCM Push · Email\nSMS · Scheduling"]
         HELPDESK["lms-service · módulo helpdesk\nTickets · Chat en Vivo\nChatbot con IA (RAG)"]
         CREDS["credentials-service\nBadges · Certificados\nEmisión Blockchain"]
@@ -92,7 +92,7 @@ graph TB
 | **CDN** | CloudFront / GCP CDN | Entrega de video HLS, assets, descargas |
 | **auth-service** | Node.js + Passport.js | JWT, SSO, tokens biométricos |
 | **lms-service** | Node.js / FastAPI | Lógica principal del LMS |
-| **sync-service** | Node.js | Reconciliación de progreso offline |
+| **lms-service · módulo sync** | Node.js | Reconciliación de progreso offline |
 | **ai-service** | Python FastAPI | Perfil adaptativo, recomendaciones |
 | **media-service** | Node.js + FFmpeg | Transcoding, streaming HLS |
 | **PostgreSQL** | RDS / Cloud SQL | Datos relacionales transaccionales |
@@ -129,7 +129,7 @@ sequenceDiagram
     actor E as Estudiante
     participant APP as App Android
     participant LOCAL as SQLite Local
-    participant SYNC as sync-service
+    participant SYNC as lms-service (sync)
     participant LMS as lms-service
 
     Note over APP,LOCAL: Sin conexión

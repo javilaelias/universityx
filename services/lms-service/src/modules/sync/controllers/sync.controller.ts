@@ -1,7 +1,7 @@
 import { Response } from 'express';
 import { z }        from 'zod';
-import { pool }     from '../db/postgres';
-import type { AuthRequest } from '../middleware/auth';
+import { pool }     from '../../../db/postgres';
+import type { AuthRequest } from '../../notification/middleware/auth';
 
 // ── Event schemas ─────────────────────────────────────────────────────────────
 
@@ -166,6 +166,7 @@ export async function batch(req: AuthRequest, res: Response) {
 
   const { events } = parsed.data;
   const results: EventResult[] = [];
+  const touched = new Set<string>();
 
   for (const event of events as SyncEvent[]) {
     try {
@@ -183,10 +184,7 @@ export async function batch(req: AuthRequest, res: Response) {
           break;
       }
 
-      if (status === 'applied') {
-        recalcEnrollmentProgress(req.userId!, event.contentItemId)
-          .catch(err => console.error('[sync] recalc failed:', err.message));
-      }
+      if (status === 'applied') touched.add(event.contentItemId);
 
       results.push({ idempotencyKey: event.idempotencyKey, status });
     } catch (err) {
@@ -196,6 +194,12 @@ export async function batch(req: AuthRequest, res: Response) {
         error: err instanceof Error ? err.message : 'Unknown error',
       });
     }
+  }
+
+  // Una vez por contenido y esperado: un lote no debe acaparar el pool que comparte con el resto de lms.
+  for (const contentItemId of touched) {
+    await recalcEnrollmentProgress(req.userId!, contentItemId)
+      .catch(err => console.error('[sync] recalc failed:', err.message));
   }
 
   const applied  = results.filter(r => r.status === 'applied').length;

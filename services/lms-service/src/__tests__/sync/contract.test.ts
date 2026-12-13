@@ -3,10 +3,10 @@ import { describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 
-vi.mock('../db/postgres', () => ({ pool: { query: vi.fn() } }));
+vi.mock('../../db/postgres', () => ({ pool: { query: vi.fn() } }));
 
-import { app } from '../app';
-import { pool } from '../db/postgres';
+import { app } from '../../app';
+import { pool } from '../../db/postgres';
 import batchRequest from './contract/batch-request.json';
 import batchResponse from './contract/batch-response.json';
 

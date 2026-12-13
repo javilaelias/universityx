@@ -15,7 +15,6 @@
 - [ ] web
 - [ ] auth-service
 - [ ] lms-service
-- [ ] sync-service
 - [ ] ai-service
 - [ ] credentials-service
 - [ ] Android

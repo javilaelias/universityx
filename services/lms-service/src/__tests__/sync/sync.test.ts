@@ -2,10 +2,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 
-vi.mock('../db/postgres', () => ({ pool: { query: vi.fn() } }));
+vi.mock('../../db/postgres', () => ({ pool: { query: vi.fn() } }));
 
-import { app } from '../app';
-import { pool } from '../db/postgres';
+import { app } from '../../app';
+import { pool } from '../../db/postgres';
 
 const JWT_SECRET = 'test-jwt-secret-that-is-long-enough-here-ok';
 const USER_ID    = '00000000-0000-0000-0000-000000000002';
@@ -23,14 +23,6 @@ function token(sub = USER_ID) {
 
 beforeEach(() => {
   query.mockReset();
-});
-
-describe('GET /health', () => {
-  it('responde ok sin token', async () => {
-    const res = await request(app).get('/health');
-    expect(res.status).toBe(200);
-    expect(res.body.service).toBe('sync-service');
-  });
 });
 
 describe('auth', () => {
@@ -114,5 +106,41 @@ describe('POST /sync/batch', () => {
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ applied: 1, skipped: 0, errors: 1 });
     expect(res.body.results[0].status).toBe('error');
+  });
+});
+
+describe('montaje en lms', () => {
+  const post = (body: string) => request(app).post('/sync/batch')
+    .set('Authorization', token()).set('Content-Type', 'application/json').send(body);
+
+  it('400 {message} con JSON mal formado', async () => {
+    const res = await post('{');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ message: 'Solicitud inválida' });
+  });
+
+  it('acepta un cuerpo entre 200 KB (límite global) y 1 MB', async () => {
+    const res = await post(JSON.stringify({ deviceId: 'x'.repeat(300_000), events: [] }));
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBe('Payload inválido');
+  });
+
+  it('413 con más de 1 MB', async () => {
+    const res = await post(JSON.stringify({ deviceId: 'x'.repeat(1_100_000), events: [] }));
+    expect(res.status).toBe(413);
+  });
+
+  it('404 {message} en una ruta que no existe', async () => {
+    const res = await request(app).get('/sync/otra').set('Authorization', token());
+    expect(res.status).toBe(404);
+    expect(res.body).toEqual({ message: 'Not found' });
+  });
+
+  it('500 en /status con la BD caída', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    query.mockRejectedValue(new Error('db down'));
+    const res = await request(app).get('/sync/status').set('Authorization', token());
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ message: 'Error interno' });
   });
 });

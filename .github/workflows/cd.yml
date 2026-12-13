@@ -29,9 +29,6 @@ jobs:
           - name: lms-service
             context: services/lms-service
             target: production
-          - name: sync-service
-            context: services/sync-service
-            target: production
           - name: ai-service
             context: services/ai-service
             target: runner

@@ -166,5 +166,5 @@ dependencies {
     testImplementation("androidx.room:room-testing:$roomVersion")
 }
 
-// El test de contrato lee las fixtures de sync-service: si solo cambian ellas, debe volver a correr.
-tasks.withType<Test>().configureEach { inputs.dir(rootProject.file("../services/sync-service/src/__tests__/contract")) }
+// El test de contrato lee las fixtures del sync de lms-service: si solo cambian ellas, debe volver a correr.
+tasks.withType<Test>().configureEach { inputs.dir(rootProject.file("../services/lms-service/src/__tests__/sync/contract")) }

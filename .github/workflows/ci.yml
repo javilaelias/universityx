@@ -41,7 +41,7 @@ jobs:
           LMS_SERVICE_URL: http://localhost:4002
           NOTIFICATION_SERVICE_URL: http://localhost:4002
           HELPDESK_SERVICE_URL: http://localhost:4002
-          SYNC_SERVICE_URL: http://localhost:4005
+          SYNC_SERVICE_URL: http://localhost:4002
           AI_SERVICE_URL: http://localhost:4006
           CREDENTIALS_SERVICE_URL: http://localhost:4007
           MEDIA_SERVICE_URL: http://localhost:4008
@@ -56,7 +56,6 @@ jobs:
         service:
           - auth-service
           - lms-service
-          - sync-service
           - credentials-service
           - media-service
     defaults:
@@ -101,7 +100,7 @@ jobs:
       - name: mypy type check
         run: python -m mypy app/ --ignore-missing-imports
 
-  # ── Unit tests (los 5 servicios Node) ─────────────────────────────────────────
+  # ── Unit tests (los 4 servicios Node) ─────────────────────────────────────────
   unit-tests:
     name: ${{ matrix.service }} — unit tests
     runs-on: ubuntu-latest
@@ -111,7 +110,6 @@ jobs:
         service:
           - auth-service
           - lms-service
-          - sync-service
           - credentials-service
           - media-service
     defaults:
@@ -151,12 +149,12 @@ jobs:
         env:
           COMPOSE_PARALLEL_LIMIT: "1"
         run: |
-          for svc in auth-service lms-service sync-service credentials-service media-service web; do
+          for svc in auth-service lms-service credentials-service media-service web; do
             docker compose build "$svc"
           done
 
       - name: Levantar la pila
-        # Sin perfiles (8 servicios: la web no depende de ai). Un healthcheck lento corta el primer intento: se reintenta una vez.
+        # Sin perfiles (7 servicios: la web no depende de ai). Un healthcheck lento corta el primer intento: se reintenta una vez.
         run: docker compose up -d --wait --wait-timeout 600 web || docker compose up -d --wait --wait-timeout 300 web
 
       - uses: actions/setup-node@v4
@@ -210,9 +208,6 @@ jobs:
             target: production
           - name: lms-service
             context: services/lms-service
-            target: production
-          - name: sync-service
-            context: services/sync-service
             target: production
           - name: ai-service
             context: services/ai-service

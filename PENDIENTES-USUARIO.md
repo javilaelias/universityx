@@ -13,6 +13,8 @@ UX2, UX3, recuperar contraseña y los 2 fallos previos de la E2E ya está cubier
 - [ ] `[manual]` (2026-12-13, UC1b/UM5) Capturas Android ES/EN × día/noche. Provisional: idioma y tema siguen al dispositivo (ES salvo teléfono en inglés); decidir si hace falta selector dentro de la app.
 - [ ] `[manual]` (2026-12-13, UC9a/UM3) Sincronizar desde emulador/teléfono: ver un video sin red, recuperar la red y comprobar el avance en la web. Hacerlo antes de 15 min del login: la app aún no renueva el token y después responde 401 (decidir si entra como ítem nuevo).
 - [ ] `[manual]` (2026-12-13, UC4a) Aplicar `infra/migrations/012-admin-audit.sql` a la BD de trabajo (y en staging) con respaldo previo: comandos en `docs/06-despliegue.md`. Hasta entonces, crear o editar usuarios en `/admin` responde 500 con el código nuevo.
+- [ ] (2026-12-13, hallado en UC9; previo) `/sync/batch` aprueba quizzes offline con 60 fijo (ignora `passing_score`) y `content_complete` completa un quiz sin nota: decidir si entra como ítem.
+- [ ] `[manual]` (2026-12-13, UC9) Antes del despliegue local de la pila de trabajo: `docker rm -f universidadx-sync-service-1 universidadx-helpdesk-service-1 universidadx-notification-service-1` (contenedores huérfanos; no toca volúmenes). Si no, los puertos 4003–4005 siguen ocupados y lms no arranca.
 - **Push FCM:** crear el proyecto Firebase y poner `android/app/google-services.json` (no se versiona); compilar la app Android y probar el push en un dispositivo; en el VPS, montar el JSON de la cuenta de servicio, definir `FCM_CREDENTIALS_FILE` y aplicar la migración 009 (Propuesta B).
 
 | # | Pendiente | Valor provisional con el que sigue la cola | Bloquea |

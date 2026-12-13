@@ -20,7 +20,6 @@ $endpoints = @(
     @{ name = "web";                 url = "http://${Server}:3000" },
     @{ name = "auth-service";        url = "http://${Server}:4001/health" },
     @{ name = "lms-service";         url = "http://${Server}:4002/health" },
-    @{ name = "sync-service";        url = "http://${Server}:4005/health" },
     @{ name = "ai-service";          url = "http://${Server}:4006/health" },
     @{ name = "credentials-service"; url = "http://${Server}:4007/health" },
 )

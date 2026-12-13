@@ -94,6 +94,9 @@ universidadx-notification-service-1`; no toca volúmenes). `run.bat`, `CERO` y `
 **helpdesk-service también pasó a lms-service (ADR-001).** Misma limpieza de huérfanos (`universidadx-helpdesk-service-1`
 ocupa el 4004). No suma variables: `/api/tickets*` sigue en el 4004 (`HELPDESK_PORT`), ahora publicado por lms.
 
+**sync-service también pasó a lms-service (ADR-001).** Misma limpieza (`universidadx-sync-service-1` ocupa el
+4005). No suma variables: `/sync/*` sigue en el 4005 (`SYNC_PORT`), ahora publicado por lms.
+
 ```bash
 git pull
 IMAGE_TAG=<sha-nuevo> dcs pull && IMAGE_TAG=<sha-nuevo> dcs up -d --no-build --remove-orphans
