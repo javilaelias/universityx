@@ -30,4 +30,5 @@ y las migraciones hasta 013. En este cierre no se repitieron la E2E, Vitest ni `
 ## Rollback
 Volver al tag `pre-consolidacion` en un checkout aparte y reconstruir con `docker compose up -d --build`.
 Las migraciones 012 y 013 solo agregan; restaurar datos (`scripts/restore.sh`) solo si se dañaron.
-El tag es anterior a la consolidación: revierte también los cambios posteriores (auditoría, correos, revocación).
+El tag apunta al cierre de UC6: revierte la consolidación, los correos, el retiro de la IA y la revocación;
+conserva la auditoría (UC4a), así que la migración 012 sigue haciendo falta.
