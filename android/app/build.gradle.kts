@@ -126,7 +126,7 @@ dependencies {
 
     // ── WorkManager (sync + descarga) ─────────────────────────────────────────────
     implementation("androidx.work:work-runtime-ktx:2.9.1")
-    implementation("androidx.hilt:hilt-work:1.2.0")
+    implementation("androidx.hilt:hilt-work:1.4.0")
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 
     // ── Hilt (DI) ────────────────────────────────────────────────────────────────
