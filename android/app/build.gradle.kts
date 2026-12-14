@@ -131,7 +131,7 @@ dependencies {
 
     // ── Hilt (DI) ────────────────────────────────────────────────────────────────
     implementation("com.google.dagger:hilt-android:2.51.1")
-    ksp("com.google.dagger:hilt-android-compiler:2.51.1")
+    ksp("com.google.dagger:hilt-android-compiler:2.61")
     ksp("androidx.hilt:hilt-compiler:1.2.0")
 
     // ── Almacenamiento seguro ─────────────────────────────────────────────────────
