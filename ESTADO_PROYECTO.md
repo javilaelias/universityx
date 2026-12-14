@@ -46,6 +46,13 @@
 - UC4b (`uc4b-revocacion-jwt`): desactivar o cambiar rol corta el access JWT (≤10 s) y la sesión web; auth crea la columna 013 al arrancar.
 - Acciones manuales: `PENDIENTES-USUARIO.md` (M2 `git pull` en la PC del cuarto sigue abierto).
 
+## Cierre de lote fase C, lotes 0 y 1 (2026-12-13)
+
+- [x] CERO.ps1/CERO.sh ejecutado desde cero — `CERO.sh` en clon limpio, proyecto `uxrel` (puertos propios): 7/7 healthy, 4001–4005 en 200; rc=0 en la tercera pasada (las dos primeras cortadas por el tope de 10 min de la sesión). Sin E2E.
+- [x] migraciones aplicadas sobre BD vacía — en `uxrel`: 24 tablas, `admin_audit_log` (012) y `users.token_version` (013), sin `ERROR:` en el log de postgres.
+- [x] .env.example reconciliado con .env — todas las variables de los compose están en el ejemplo; en `.env` sobran nombres que los compose no usan (`MONGO_*`, `ME_*`, etc.).
+- Notas, despliegue y rollback: `docs/09-notas-fase-c.md`.
+
 ## Cierre de lote v1.0.0 (2026-12-06)
 
 - [x] CERO.sh ejecutado desde cero, aislado — clon limpio con `COMPOSE_PROJECT_NAME=uxcero UX_PREFIX=uxcero WEB_PORT=3390 POSTGRES_PORT=55432 …`, `bash e2e/ci-env.sh && ./CERO.sh` → rc=0, 10/10 healthy; E2E `npx playwright test` → 19 passed; `./CERO.sh --reset --yes` → borró solo `uxcero_*`, `ux_postgres_data` intacto.
