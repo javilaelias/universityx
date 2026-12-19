@@ -31,7 +31,7 @@ Claro, confiable e institucional, sin jerga técnica. Evita prometer títulos of
 - No decir que el certificado es un título oficial ni que está acreditado.
 - No prometer resultados de aprendizaje ni empleo.
 - No afirmar que funciona con SSO, correos reales o push si aún no se probó con un cliente.
-- por definir con el usuario
+- No inventar cifras, testimonios, reseñas, clientes ni plazos; no comparar con un competidor por su nombre; no prometer nada que el producto no haga hoy.
 
 ## Canales y cuentas de negocio
 - LinkedIn — ninguna
