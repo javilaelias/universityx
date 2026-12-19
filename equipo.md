@@ -34,6 +34,7 @@ Claro, confiable e institucional, sin jerga técnica. Evita prometer títulos of
 - No inventar cifras, testimonios, reseñas, clientes ni plazos; no comparar con un competidor por su nombre; no prometer nada que el producto no haga hoy.
 
 ## Canales y cuentas de negocio
+- Marca paraguas: Forza Software (un WhatsApp Business, una página de Facebook con Instagram y un LinkedIn de empresa para todos los productos) — pendiente: las crea el dueño.
 - LinkedIn — ninguna
 - Facebook — ninguna
 - WhatsApp — ninguna
