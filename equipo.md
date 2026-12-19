@@ -24,7 +24,8 @@ LMS con la marca del cliente, con modo sin conexión para zonas con internet irr
 Claro, confiable e institucional, sin jerga técnica. Evita prometer títulos oficiales: los certificados son de participación.
 
 ## Precios aprobados
-ninguno aprobado
+- Plan Academia: S/ 355 al mes
+- Origen: referencia de mercado puesta por la fábrica a pedido del dueño, por debajo de TalentLMS Core (http://www.talentlms.com/prices, consultado 2026-12-19). Ajustable.
 
 ## Afirmaciones prohibidas
 - No decir que el certificado es un título oficial ni que está acreditado.
