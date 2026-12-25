@@ -100,6 +100,23 @@ Reglas para todos los ítems:
       `npx playwright test` (pila aislada uxcero): 23 passed, incluido `revocacion-sesion.spec.ts`
       `/code-review high`: sin correcciones de código; security-review: sin hallazgos
 
+## Lote CP — carreras piloto (2026-12-25)
+
+Plan aprobado por concilio de 5 (APROBADO CON CAMBIOS, ya aplicados): `openspec/changes/carreras-piloto/concilio.md`.
+Diseño y mallas: `openspec/changes/carreras-piloto/design.md`; tareas: `tasks.md` del mismo cambio. Cada ítem abre su
+cambio OpenSpec con `VEREDICTO: APROBADO (pre-aprobado: openspec/changes/carreras-piloto/concilio.md)`. Ningún ítem
+toca `D:\MV\cursoapp`. Migración nueva: `014`. Puerta de salida: `/code-review high`.
+
+- [ ] CP1: modelo académico — migración 014 (`programs`, `program_courses`, `content_items.body_markdown`, `courses.source`), `GET /api/programs` y `GET /api/programs/:slug` con estados `available|in_review|coming_soon` (`id` solo en `available`), `body_markdown` en `GET /courses/:id`. Tareas 1.1–1.4. Riesgo: novedoso.
+      Aceptación: Vitest de lms en verde con los casos de 1.4; 014 aplicada en la pila aislada.
+- [ ] CP2: importador cursoapp → LMS — `npm run import:cursoapp` (design §3–§4): preflight `aiConfigured`, cursoapp LOCAL con cuenta dedicada, pausa 3,5 s + `Retry-After`, zod, transacción única, `--replace`, `--remove`, invalidación de caché, 16 semanas. Tareas 2.1–2.4. Riesgo: novedoso.
+      Aceptación: Vitest con cursoapp simulado (casos de 2.4); sin cursoapp local o sin `CURSOAPP_*` → fila en `PENDIENTES-USUARIO.md`, no se reintenta.
+- [ ] CP3: web carreras — `/programs` y `/programs/[slug]` + proxy, visor con `react-markdown` (ADR de una línea). Tareas 3.1–3.3. Riesgo: novedoso.
+      Aceptación: `npx tsc --noEmit` en web; E2E malla ES/EN × claro/oscuro con los tres estados; reduce-motion.
+- [ ] CP4: datos del piloto — `infra/seeds/plan-piloto.json` + `seed:programs` idempotente; 3 carreras con sus ~117 cursos en borrador; publicar las 3 carreras en la pila aislada. Tarea 4.1. Riesgo: novedoso.
+      Aceptación: seed corrido dos veces sin duplicar; malla completa visible en la pila aislada.
+      Nota: generar cursos (2.5, 4.2) y tocar la BD de trabajo (4.3) son `[manual]` (UCP1–UCP2): requieren cursoapp local con Gemini y la revisión del usuario.
+
 ## `[manual]`
 
 - [ ] M2 [manual]: actualizar la copia `universityx` de la PC del cuarto (`git pull`) tras el push del driver; si GitHub no responde allá, desde esta PC.
@@ -112,3 +129,6 @@ Reglas para todos los ítems:
       ⏸ bloqueado 2026-12-13 #64309a: [humano] cargar el SMTP real en el `.env` y confirmar la recepción de un correo de matrícula y otro de certificado
 - [ ] UM1 [manual]: primer cliente (academia): contrato, dominio y datos de marca; sin él no se encolan los lotes 2–3.
       ⏸ bloqueado 2026-12-13 #7995a4: [humano] conseguir del primer cliente (academia) el contrato, el dominio y los datos de marca, y anotarlos en UM1
+
+- [ ] UCP1 [manual]: levantar cursoapp local con `GEMINI_API_KEY`, crear la cuenta de servicio y cargar `CURSOAPP_*` en el `.env`; importar Matemática Básica en la pila aislada y revisar el curso. Si aprueba, importar el C5-1 de cada carrera.
+- [ ] UCP2 [manual]: tras UCP1 aprobado — backup, aplicar 014 y `seed:programs` en la BD de trabajo, importar los 4 cursos (quedan `in_review`) y publicar las 3 carreras.
