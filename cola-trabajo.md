@@ -142,3 +142,5 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       Origen: equipo/automejora/2026-12-24.md, propuesta 1
 - [ ] EQ-20261224-2: Auditoría de accesibilidad WCAG 2.2 AA en login, quiz y visor [requiere concilio]
       Origen: equipo/automejora/2026-12-24.md, propuesta 2
+- [ ] EQ-20261224-3: Definir el tope de usuarios del Plan Academia y planes por tramos [requiere concilio]
+      Origen: equipo/automejora/2026-12-24.md, propuesta 3
