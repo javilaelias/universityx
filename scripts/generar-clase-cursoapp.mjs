@@ -96,64 +96,95 @@ export function renderClass(c) {
   return out.join('\n\n') + '\n';
 }
 
-function writeClass(base, c) {
+export function writeClass(base, c) {
   const errors = validateClass(c);
   if (errors.length) throw new Error(`clase inválida, no se escribe:\n- ${errors.join('\n- ')}`);
+  mkdirSync(dirname(base), { recursive: true });
   writeFileSync(`${base}.md`, renderClass(c));
 }
 
-async function main() {
-  const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? undefined : process.argv[i + 1]; };
-  const flag = (n) => process.argv.includes(`--${n}`);
-  const plan = JSON.parse(readFileSync(join(seeds, 'plan-piloto.json'), 'utf8'));
-  const course = plan.courses.find((c) => c.slug === arg('course'));
-  const n = Number(arg('class'));
-  const title = course?.classes[n - 1];
-  if (!title) throw new Error('uso: --course <slug del plan> --class <1-10> [--force | --render]');
+/** Escribe la clase generada (.md y .json) para revisión. */
+export function writeGenerated(base, c) {
+  writeClass(base, c);
+  writeFileSync(`${base}.json`, JSON.stringify(c, null, 2) + '\n');
+}
 
-  const base = join(seeds, 'clases', course.slug, `clase-${String(n).padStart(2, '0')}`);
-  if (flag('render')) {
-    writeClass(base, JSON.parse(readFileSync(`${base}.json`, 'utf8')));
-    return;
-  }
-  if (existsSync(`${base}.json`) && !flag('force')) {
-    throw new Error(`${base}.json ya existe y puede tener correcciones; --force lo reemplaza`);
-  }
+export const classBase = (slug, n) => join(seeds, 'clases', slug, `clase-${String(n).padStart(2, '0')}`);
+export const loadPlan = () => JSON.parse(readFileSync(join(seeds, 'plan-piloto.json'), 'utf8'));
 
+/** cursoapp local: solo localhost. */
+export function cursoappUrl() {
   const url = new URL(process.env.CURSOAPP_URL || 'http://localhost:3020');
   if (!['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('CURSOAPP_URL debe ser localhost');
-  const health = await (await fetch(new URL('/api/health', url), { signal: AbortSignal.timeout(10_000) })).json();
-  if (!health.aiConfigured) throw new Error('cursoapp sin IA configurada');
+  return url;
+}
 
-  const login = await fetch(new URL('/api/auth/login', url), {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20_000),
+// cursoapp admite 20 pedidos por minuto por IP (el login cuenta): cada llamada reserva su turno, CURSOAPP_PACE_MS
+// después del anterior. La reserva es síncrona, así que también serializa las que salen juntas con Promise.all.
+let nextSlot = 0;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function turn() {
+  const pace = Number(process.env.CURSOAPP_PACE_MS ?? 3500);
+  const now = Date.now();
+  const at = Math.max(now, nextSlot);
+  nextSlot = at + pace;
+  if (at > now) await sleep(at - now);
+}
+
+/** fetch con turno y una espera por 429 (Retry-After); ese reintento no gasta el de forma inválida. */
+// El timeout se crea en cada intento, después del turno: la espera en cola y el Retry-After no lo consumen.
+async function paced(url, init, fetchImpl, timeoutMs, stop) {
+  const attempt = async () => {
+    await turn();
+    const timeout = AbortSignal.timeout(timeoutMs);
+    return fetchImpl(url, { ...init, redirect: 'error', signal: stop ? AbortSignal.any([stop, timeout]) : timeout });
+  };
+  let res = await attempt();
+  if (res.status === 429) {
+    const wait = Number(res.headers.get('retry-after') ?? NaN);
+    await sleep((Number.isFinite(wait) && wait >= 0 ? Math.min(wait, 300) : 60) * 1000);
+    res = await attempt();
+  }
+  return res;
+}
+
+/** Preflight: aborta si cursoapp no tiene IA (su respaldo tiene la misma forma y sin marca). */
+export async function checkAi(url = cursoappUrl(), fetchImpl = fetch) {
+  const res = await paced(new URL('/api/health', url), {}, fetchImpl, 10_000);
+  const health = res.ok ? await res.json() : {};
+  if (!health.aiConfigured) throw new Error('cursoapp sin IA configurada');
+}
+
+/** Genera la clase n del curso del plan con cursoapp; devuelve el objeto de clase (no escribe). */
+export async function generateClass(course, n, { url = cursoappUrl(), fetchImpl = fetch, log = console.log } = {}) {
+  const title = course?.classes?.[n - 1];
+  if (!title) throw new Error(`el curso no tiene clase ${n}`);
+  await checkAi(url, fetchImpl);
+
+  const login = await paced(new URL('/api/auth/login', url), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: process.env.CURSOAPP_SERVICE_EMAIL, password: process.env.CURSOAPP_SERVICE_PASSWORD }),
-  });
+  }, fetchImpl, 20_000);
   if (!login.ok) throw new Error(`login en cursoapp: ${login.status}`);
   const Cookie = login.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
 
   // Si una llamada falla, se cancelan las que siguen en vuelo: no se gasta IA en una clase que no se va a escribir.
   const stop = new AbortController();
-  const call = async (endpoint, body, attempt = 1) => {
-    const res = await fetch(new URL(`/api/${endpoint}`, url), {
+  const call = async (endpoint, body, shapeRetry = true) => {
+    const res = await paced(new URL(`/api/${endpoint}`, url), {
       method: 'POST', headers: { 'Content-Type': 'application/json', Cookie },
       body: JSON.stringify({ avatarId: 'didactico', ...body }),
-      signal: AbortSignal.any([stop.signal, AbortSignal.timeout(180_000)]),
-    });
-    if (res.status === 429 && attempt === 1) {
-      await new Promise((r) => setTimeout(r, (Number(res.headers.get('retry-after')) || 60) * 1000));
-      return call(endpoint, body, 2);
-    }
+    }, fetchImpl, 180_000, stop.signal);
     if (!res.ok) throw new Error(`${endpoint}: HTTP ${res.status}`);
     try {
       const json = checkResponse(endpoint, await res.json());
-      console.log(`ok ${endpoint}`);
+      log(`ok ${endpoint}`);
       return json;
     } catch (e) {
       // Una forma inválida suele ser azar del modelo: se pide una vez más. El respaldo no se reintenta.
-      if (e instanceof ShapeError && attempt === 1) {
-        console.log(`reintento ${endpoint}: ${e.message}`);
-        return call(endpoint, body, 2);
+      if (e instanceof ShapeError && shapeRetry) {
+        log(`reintento ${endpoint}: ${e.message}`);
+        return call(endpoint, body, false);
       }
       throw e;
     }
@@ -170,7 +201,6 @@ async function main() {
   try {
     const { pillars } = await call('generate-pillars', { centralTopic });
     const { deepDive } = await call('generate-pillar-deepdive', { centralTopic, pillar });
-    // cursoapp admite 20 pedidos por minuto y una clase son ~13: caben en paralelo.
     const [quiz, closing, ...sections] = await Promise.all([
       call('generate-pillar-quiz', { centralTopic, pillar, attemptNumber: 1 }),
       // El prompt de conclusiones no lee pillar.description: el alcance viaja en centralTopic.
@@ -187,19 +217,33 @@ async function main() {
         };
       }),
     ]);
-
-    const result = {
+    return {
       course: course.slug, course_title: course.title, class: n, title, status: 'in_review', source: 'cursoapp', review: [],
       intro: deepDive.introMarkdown, sections, quiz: quiz.quiz, conclusions: closing.conclusions.map((c) => c.text),
     };
-    mkdirSync(dirname(base), { recursive: true });
-    writeClass(base, result);
-    writeFileSync(`${base}.json`, JSON.stringify(result, null, 2) + '\n');
-    console.log(`${base}.md`);
   } catch (e) {
     stop.abort();
     throw e;
   }
+}
+
+async function main() {
+  const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? undefined : process.argv[i + 1]; };
+  const flag = (n) => process.argv.includes(`--${n}`);
+  const course = loadPlan().courses.find((c) => c.slug === arg('course'));
+  const n = Number(arg('class'));
+  if (!course?.classes[n - 1]) throw new Error('uso: --course <slug del plan> --class <1-10> [--force | --render]');
+
+  const base = classBase(course.slug, n);
+  if (flag('render')) {
+    writeClass(base, JSON.parse(readFileSync(`${base}.json`, 'utf8')));
+    return;
+  }
+  if (existsSync(`${base}.json`) && !flag('force')) {
+    throw new Error(`${base}.json ya existe y puede tener correcciones; --force lo reemplaza`);
+  }
+  writeGenerated(base, await generateClass(course, n));
+  console.log(`${base}.md`);
 }
 
 const isMain = () => {

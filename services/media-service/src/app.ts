@@ -28,5 +28,24 @@ app.use('/media/hls', express.static(join(env.MEDIA_STORAGE_PATH, 'hls'), {
   },
 }));
 
+// Figuras de clase (importador de cursoapp): solo <hash>.svg, servidas como imagen con CSP propia.
+// La lista blanca SVG se aplica antes de copiarlas; la CSP impide scripts aunque alguien abra el SVG directo.
+const FIGURE_CSP = "default-src 'none'; style-src 'unsafe-inline'";
+app.use('/media/figures', (req, res, next) => {
+  if (!/^\/[a-f0-9]{16}\.svg$/.test(req.path) || !['GET', 'HEAD'].includes(req.method)) {
+    return res.status(404).json({ message: 'Not found' });
+  }
+  next();
+}, express.static(join(env.MEDIA_STORAGE_PATH, 'figures'), {
+  index: false,
+  dotfiles: 'deny',
+  fallthrough: true,
+  setHeaders(res) {
+    res.setHeader('Content-Type', 'image/svg+xml');
+    res.setHeader('Content-Security-Policy', FIGURE_CSP);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+  },
+}));
+
 app.use((_req, res) => res.status(404).json({ message: 'Not found' }));
 app.use(errorHandler);

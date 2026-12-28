@@ -9,7 +9,8 @@
     "type-check": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "import:cursoapp": "tsx src/scripts/import-cursoapp.ts"
   },
   "dependencies": {
     "bullmq": "~5.78.1",

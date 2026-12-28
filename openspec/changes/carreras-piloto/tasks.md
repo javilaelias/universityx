@@ -10,10 +10,11 @@ Puerta de salida de cada bloque: `/code-review high` (Riesgo novedoso).
 - [x] 1.4 Vitest: solo carreras publicadas; malla agrupada por ciclo; un borrador no expone `id`; 404.
 
 ## P2 — importador cursoapp → LMS
-- [ ] 2.1 `src/scripts/import-cursoapp.ts` + npm `import:cursoapp` (§4); `CURSOAPP_*` comentadas en `.env.example`.
-- [ ] 2.2 Preflight `aiConfigured`; pausa 3,5 s y `Retry-After`; zod por respuesta; transacción única; `--replace`; `--remove`; invalidación de caché.
-- [ ] 2.3 Mapeo a 16 semanas (§3) con sílabo y proyecto por plantilla, parcial `attemptNumber:2`, final `attemptNumber:3`.
-- [ ] 2.4 Vitest con cursoapp simulado: 16 módulos y orden; quizzes con la opción correcta; aborta si `aiConfigured=false`; aborta sin `--replace`; error a mitad → nada escrito; `--remove` deja el curso en `coming_soon`; 429 con `Retry-After`.
+- [x] 2.1 `src/scripts/import-cursoapp.ts` + npm `import:cursoapp` (§4); `CURSOAPP_*` comentadas en `.env.example`.
+- [x] 2.2 Preflight `aiConfigured`; pausa 3,5 s y `Retry-After`; zod por respuesta; transacción única; `--replace`; `--remove`; invalidación de caché.
+- [x] 2.3 Mapeo a 16 semanas (§3) con sílabo y proyecto por plantilla, parcial `attemptNumber:2`, final `attemptNumber:3`.
+- [x] 2.4 Vitest con cursoapp simulado: 16 módulos y orden; quizzes con la opción correcta; aborta si `aiConfigured=false`; aborta sin `--replace`; error a mitad → nada escrito; `--remove` deja el curso en `coming_soon`; 429 con `Retry-After`.
+- [x] 2.1–2.4 cerradas en `cp2-importador-cursoapp` (archivado; manda su design donde difiere de §3–§4).
 - [ ] 2.5 Generar **Matemática Básica** en la pila aislada contra cursoapp local → `[manual]` el usuario revisa el curso (fila en `PENDIENTES-USUARIO.md`). Si no aprueba, se ajusta el mapeo antes de seguir.
 
 ## P3 — web

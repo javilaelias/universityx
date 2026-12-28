@@ -79,3 +79,6 @@ e2e/node_modules/
 e2e/test-results/
 e2e/playwright-report/
 e2e/compose.log
+
+# ── Figuras copiadas por el importador de cursoapp (las sirve media-service) ──
+infra/media/

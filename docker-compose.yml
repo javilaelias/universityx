@@ -212,6 +212,8 @@ services:
       - "${MEDIA_PORT:-4008}:4008"
     volumes:
       - ux_media_data:/data/media
+      # Figuras de clase que copia el importador de cursoapp (solo lectura; cambio cp2-importador-cursoapp)
+      - ./infra/media/figures:/data/media/figures:ro
     depends_on:
       postgres:
         condition: service_healthy
