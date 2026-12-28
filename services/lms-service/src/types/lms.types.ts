@@ -45,6 +45,7 @@ export interface ContentItem {
   offline_size_mb:  number | null;
   is_free_preview:  boolean;
   transcript_url:   string | null;
+  body_markdown:    string | null; // lectura en markdown (014)
 }
 
 export interface Enrollment {

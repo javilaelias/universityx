@@ -101,6 +101,33 @@ CREATE TABLE content_items (
 );
 
 -- -----------------------------------------------------------------------------
+-- CARRERAS (migración 014). Además, 014 agrega content_items.body_markdown TEXT
+-- (lectura en markdown) y courses.source VARCHAR(40) ('cursoapp' en importados).
+-- -----------------------------------------------------------------------------
+CREATE TABLE programs (
+    id                UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
+    slug              VARCHAR(120) UNIQUE NOT NULL,
+    name              VARCHAR(300) NOT NULL,
+    description       TEXT,
+    certificate_title VARCHAR(300),
+    terms             SMALLINT     NOT NULL DEFAULT 10 CHECK (terms BETWEEN 1 AND 14),
+    is_published      BOOLEAN      NOT NULL DEFAULT false,
+    created_at        TIMESTAMPTZ  DEFAULT NOW(),
+    updated_at        TIMESTAMPTZ  DEFAULT NOW()
+);
+
+CREATE TABLE program_courses (
+    program_id UUID        NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+    course_id  UUID        NOT NULL REFERENCES courses(id)  ON DELETE RESTRICT,  -- un curso en una malla no se borra
+    term       SMALLINT    NOT NULL CHECK (term BETWEEN 1 AND 14),
+    credits    SMALLINT    NOT NULL CHECK (credits BETWEEN 1 AND 10),
+    area       VARCHAR(20) NOT NULL CHECK (area IN ('general','base','specialty','elective','capstone')),
+    position   SMALLINT    NOT NULL,
+    PRIMARY KEY (program_id, course_id),
+    UNIQUE (program_id, term, position)
+);
+
+-- -----------------------------------------------------------------------------
 -- MATRÍCULAS
 -- -----------------------------------------------------------------------------
 CREATE TABLE enrollments (

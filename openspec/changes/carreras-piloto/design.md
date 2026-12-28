@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS programs (
 );
 CREATE TABLE IF NOT EXISTS program_courses (
   program_id UUID NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
-  course_id  UUID NOT NULL REFERENCES courses(id)  ON DELETE CASCADE,
+  course_id  UUID NOT NULL REFERENCES courses(id)  ON DELETE RESTRICT,  -- CP1: /code-review; DELETE /courses/:id → 409
   term SMALLINT NOT NULL CHECK (term BETWEEN 1 AND 14),
   credits SMALLINT NOT NULL CHECK (credits BETWEEN 1 AND 10),   -- referenciales hasta medir horas reales
   area VARCHAR(20) NOT NULL CHECK (area IN ('general','base','specialty','elective','capstone')),
@@ -37,6 +37,8 @@ ALTER TABLE courses ADD COLUMN IF NOT EXISTS source VARCHAR(40);   -- 'cursoapp'
   (sin módulos). **`id` solo va en `available`**: la malla no expone ids de borradores (hoy `GET /courses/:id` no
   filtra `is_published`, `course.controller.ts:68-93`; riesgo previo, anotado, fuera de este cambio).
 - 404 si la carrera no existe o no está publicada. Sin rutas de escritura.
+- CP1: en el detalle `terms` es el array de ciclos (1..N, vacíos incluidos) y el número va en `term_count`. Caché
+  Redis bajo `programs:*`: quien escriba por SQL (importador, `seed:programs`) también invalida `programs:*`.
 
 ## 3. Curso de 16 semanas (mapeo cursoapp → LMS)
 Origen de cada pieza (verificado en `D:\MV\cursoapp\server.ts`):

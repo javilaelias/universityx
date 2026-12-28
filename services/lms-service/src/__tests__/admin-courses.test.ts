@@ -20,6 +20,7 @@ vi.mock('../repositories/course.repository', () => ({
   findCourseById:      vi.fn(),
   updateCourse:        vi.fn(),
   findAllCoursesAdmin: vi.fn(),
+  deleteCourseById:    vi.fn(),
 }));
 
 import { app } from '../app';
@@ -116,5 +117,21 @@ describe('PATCH /api/courses/:id', () => {
     const b = await request(app).patch('/api/courses/1').set('Authorization', auth('instructor')).send({ title: 'Nuevo' });
     expect(a.status).toBe(400);
     expect(b.status).toBe(400);
+  });
+});
+
+describe('DELETE /api/courses/:id con malla (014, RESTRICT)', () => {
+  it('409 si el curso pertenece a una carrera', async () => {
+    repo.findCourseById.mockResolvedValueOnce(course as any);
+    repo.deleteCourseById.mockRejectedValueOnce(Object.assign(new Error('fk'), { code: '23503', constraint: 'program_courses_course_id_fkey' }));
+    const res = await request(app).delete(`/api/courses/${COURSE_ID}`).set('Authorization', auth('instructor'));
+    expect(res.status).toBe(409);
+  });
+
+  it('204 si el curso no está en ninguna malla', async () => {
+    repo.findCourseById.mockResolvedValueOnce(course as any);
+    repo.deleteCourseById.mockResolvedValueOnce(undefined as any);
+    const res = await request(app).delete(`/api/courses/${COURSE_ID}`).set('Authorization', auth('instructor'));
+    expect(res.status).toBe(204);
   });
 });

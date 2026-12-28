@@ -123,6 +123,7 @@ export async function patchCourse(req: Request, res: Response, next: NextFunctio
     if (!course) { res.status(404).json({ error: 'Curso no encontrado' }); return; }
     await cacheInvalidate(`course:${req.params.id}`);
     await cacheInvalidate('courses:list:*');
+    await cacheInvalidate('programs:*'); // el título sale en la malla
     res.json({ course });
   } catch (err) {
     if ((err as { code?: string }).code === '23505') {
@@ -144,6 +145,7 @@ export async function createModule(req: Request, res: Response, next: NextFuncti
       release_date: data.release_date ? new Date(data.release_date) : null,
     });
     await cacheInvalidate(`course:${courseId}`);
+    await cacheInvalidate('programs:*');
     res.status(201).json({ module });
   } catch (err) { next(err); }
 }
@@ -201,8 +203,17 @@ export async function deleteCourse(req: Request, res: Response, next: NextFuncti
     await repo.deleteCourseById(req.params.id);
     await cacheInvalidate(`course:${req.params.id}`);
     await cacheInvalidate('courses:list:*');
+    await cacheInvalidate('programs:*'); // cambia el estado del curso en la malla
     res.status(204).send();
-  } catch (err) { next(err); }
+  } catch (err) {
+    // 014: program_courses.course_id es RESTRICT; un curso que está en una malla no se borra.
+    const e = err as { code?: string; constraint?: string };
+    if (e.code === '23503' && e.constraint === 'program_courses_course_id_fkey') {
+      res.status(409).json({ error: 'El curso pertenece a una carrera' });
+      return;
+    }
+    next(err);
+  }
 }
 
 // ── POST /courses/:id/publish ─────────────────────────────────────────────────
@@ -216,6 +227,7 @@ export async function togglePublish(req: Request, res: Response, next: NextFunct
     const updated = await repo.updateCourse(req.params.id, { is_published: !course.is_published });
     await cacheInvalidate(`course:${req.params.id}`);
     await cacheInvalidate('courses:list:*');
+    await cacheInvalidate('programs:*'); // cambia el estado del curso en la malla
     res.json({ course: updated });
   } catch (err) { next(err); }
 }
@@ -250,6 +262,7 @@ export async function deleteModule(req: Request, res: Response, next: NextFuncti
     }
     await repo.deleteModuleById(req.params.moduleId);
     await cacheInvalidate(`course:${mod.course_id}`);
+    await cacheInvalidate('programs:*');
     res.status(204).send();
   } catch (err) { next(err); }
 }

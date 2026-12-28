@@ -4,10 +4,10 @@ Orden: P1 → P2 → **puerta (revisión del usuario de 1 curso)** → P3 → P4
 Puerta de salida de cada bloque: `/code-review high` (Riesgo novedoso).
 
 ## P1 — modelo académico (lms)
-- [ ] 1.1 `infra/migrations/014-programs.sql` según `design.md` §1; reflejar en `docs/02-database-schema.sql`.
-- [ ] 1.2 Repositorio + controlador `program`; `GET /api/programs` y `GET /api/programs/:slug` (§2), estados `available|in_review|coming_soon`, `id` solo en `available`.
-- [ ] 1.3 `GET /courses/:id` devuelve `body_markdown` en los ítems.
-- [ ] 1.4 Vitest: solo carreras publicadas; malla agrupada por ciclo; un borrador no expone `id`; 404.
+- [x] 1.1 `infra/migrations/014-programs.sql` según `design.md` §1; reflejar en `docs/02-database-schema.sql`.
+- [x] 1.2 Repositorio + controlador `program`; `GET /api/programs` y `GET /api/programs/:slug` (§2), estados `available|in_review|coming_soon`, `id` solo en `available`.
+- [x] 1.3 `GET /courses/:id` devuelve `body_markdown` en los ítems.
+- [x] 1.4 Vitest: solo carreras publicadas; malla agrupada por ciclo; un borrador no expone `id`; 404.
 
 ## P2 — importador cursoapp → LMS
 - [ ] 2.1 `src/scripts/import-cursoapp.ts` + npm `import:cursoapp` (§4); `CURSOAPP_*` comentadas en `.env.example`.

@@ -79,3 +79,4 @@
 
 ## Cierres de rollout
 
+- CP1 (2026-12-27): migración 014 (carreras, malla), `GET /api/programs[/:slug]` y `body_markdown`; detalle en `carreras-piloto` y archivo `cp1-modelo-academico`.

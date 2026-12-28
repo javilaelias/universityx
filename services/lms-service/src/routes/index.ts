@@ -8,6 +8,7 @@ import * as enrollCtrl     from '../controllers/enrollment.controller';
 import * as progressCtrl   from '../controllers/progress.controller';
 import * as quizCtrl       from '../controllers/quiz.controller';
 import * as dashboardCtrl  from '../controllers/dashboard.controller';
+import * as programCtrl    from '../controllers/program.controller';
 
 export const router = Router();
 
@@ -24,6 +25,10 @@ router.get('/dashboard', requireAuth, dashboardCtrl.getDashboard);
 // ── Cursos (público: listado y detalle; privado: create/update) ───────────────
 router.get('/courses',     courseCtrl.listCourses);
 router.get('/courses/:id', optionalAuth, courseCtrl.getCourse); // JWT opcional
+
+// ── Carreras (público, solo lectura) ──────────────────────────────────────────
+router.get('/programs',       programCtrl.listPrograms);
+router.get('/programs/:slug', programCtrl.getProgram);
 
 router.post('/courses',
   requireAuth,
