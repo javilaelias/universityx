@@ -109,8 +109,12 @@ toca `D:\MV\cursoapp`. Migración nueva: `014`. Puerta de salida: `/code-review 
 Hecho aparte el 2026-12-27 (`malla-clases-piloto`): `infra/seeds/plan-piloto.json` con las 3 carreras, 111 cursos y sus 10 clases,
 y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y `carreras-piloto` difieren, manda `malla-clases-piloto`.
 
-- [ ] CP1: modelo académico — migración 014 (`programs`, `program_courses`, `content_items.body_markdown`, `courses.source`), `GET /api/programs` y `GET /api/programs/:slug` con estados `available|in_review|coming_soon` (`id` solo en `available`), `body_markdown` en `GET /courses/:id`. Tareas 1.1–1.4. Riesgo: novedoso.
+- [x] CP1: modelo académico — migración 014 (`programs`, `program_courses`, `content_items.body_markdown`, `courses.source`), `GET /api/programs` y `GET /api/programs/:slug` con estados `available|in_review|coming_soon` (`id` solo en `available`), `body_markdown` en `GET /courses/:id`. Tareas 1.1–1.4. Riesgo: novedoso. - cerrado 2026-12-27: CP1 modelo académico — migración 014 (programs, program_courses con RESTRICT, body_markdown, source), GET /api/programs[/:slug] con estados e id solo en available, body_markdown en GET /courses/:id; /code-review high: 1 corregido, 2 previos descartados.
       Aceptación: Vitest de lms en verde con los casos de 1.4; 014 aplicada en la pila aislada.
+      QA: juvinqa APROBADO
+      npx vitest run (lms) → 18 files, 128 tests passed
+      npx tsc --noEmit (lms, web) → OK
+      014 en pila aislada uxcp1 → esquema+002–014 sin error; re-aplicación idempotente; DELETE de curso enlazado → violación de FK
 - [ ] CP2: importador cursoapp → LMS — `npm run import:cursoapp` (design §3–§4): preflight `aiConfigured`, cursoapp LOCAL con cuenta dedicada, pausa 3,5 s + `Retry-After`, zod, transacción única, `--replace`, `--remove`, invalidación de caché, 16 semanas. Los pilares son las `classes` de `infra/seeds/plan-piloto.json`, no los que inventa cursoapp; las llamadas y la detección de respaldo ya están en `scripts/generar-clase-cursoapp.mjs`, y una clase ya revisada en `infra/seeds/clases/<curso>/` se importa de ahí, sin regenerarla. Tareas 2.1–2.4. Riesgo: novedoso.
       Aceptación: Vitest con cursoapp simulado (casos de 2.4); sin cursoapp local o sin `CURSOAPP_*` → fila en `PENDIENTES-USUARIO.md`, no se reintenta.
 - [ ] CP3: web carreras — `/programs` y `/programs/[slug]` + proxy, visor con `react-markdown` (ADR de una línea). Tareas 3.1–3.3. Riesgo: novedoso.
