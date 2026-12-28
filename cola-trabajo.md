@@ -138,3 +138,5 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
 
 - [ ] UCP1 [manual]: aprobar la clase 1 de Matemática Básica (`infra/seeds/clases/matematica-basica/clase-01.md`) y activar facturación en Gemini (al generar una clase, 2 modelos respondieron 429 por cuota el 2026-12-27); después, levantar cursoapp local con `GEMINI_API_KEY`, crear la cuenta de servicio y cargar `CURSOAPP_*` en el `.env`; importar Matemática Básica en la pila aislada y revisar el curso. Si aprueba, importar el C5-1 de cada carrera.
 - [ ] UCP2 [manual]: tras UCP1 aprobado — backup, aplicar 014 y `seed:programs` en la BD de trabajo, importar los 4 cursos (quedan `in_review`) y publicar las 3 carreras.
+- [ ] EQ-20261224-1: Aviso de privacidad y plan de brechas conforme al nuevo reglamento [requiere concilio]
+      Origen: equipo/automejora/2026-12-24.md, propuesta 1
