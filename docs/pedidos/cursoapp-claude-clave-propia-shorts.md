@@ -20,7 +20,9 @@ Mínimo exigido:
 - Nunca aparece en logs, mensajes de error ni respuestas.
 - Un botón «probar clave» que hace una llamada mínima y dice si funciona.
 - Sin clave propia, se decide por configuración si se usa la del servidor o se pide la propia.
-- El límite de 20 pedidos por minuto sigue valiendo por usuario.
+- Hoy el límite de 20 pedidos por minuto es por IP (`rateLimitMiddleware`, `server.ts:142`, antes de la sesión).
+  Con clave propia, varias personas tras la misma IP (aula, oficina) se bloquearían entre sí: agregar un límite
+  por usuario (por `user_id`, después de validar la sesión) y dejar el de IP solo como protección general.
 
 **3. Shorts desde contenido ya escrito.** UniversidadX escribe y revisa sus clases fuera de cursoapp
 (JSON con título, acápites, práctica, evaluación y 20 ideas clave). Hoy `/api/generate-short-script` lee las
