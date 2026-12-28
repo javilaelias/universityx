@@ -115,9 +115,14 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       npx vitest run (lms) → 18 files, 128 tests passed
       npx tsc --noEmit (lms, web) → OK
       014 en pila aislada uxcp1 → esquema+002–014 sin error; re-aplicación idempotente; DELETE de curso enlazado → violación de FK
-- [ ] CP2: importador cursoapp → LMS — `npm run import:cursoapp` (design §3–§4): preflight `aiConfigured`, cursoapp LOCAL con cuenta dedicada, pausa 3,5 s + `Retry-After`, zod, transacción única, `--replace`, `--remove`, invalidación de caché, 16 semanas. Los pilares son las `classes` de `infra/seeds/plan-piloto.json`, no los que inventa cursoapp; las llamadas y la detección de respaldo ya están en `scripts/generar-clase-cursoapp.mjs`, y una clase ya revisada en `infra/seeds/clases/<curso>/` se importa de ahí, sin regenerarla. Tareas 2.1–2.4. Riesgo: novedoso.
+- [x] CP2: importador cursoapp → LMS — `npm run import:cursoapp` (design §3–§4): preflight `aiConfigured`, cursoapp LOCAL con cuenta dedicada, pausa 3,5 s + `Retry-After`, zod, transacción única, `--replace`, `--remove`, invalidación de caché, 16 semanas. Los pilares son las `classes` de `infra/seeds/plan-piloto.json`, no los que inventa cursoapp; las llamadas y la detección de respaldo ya están en `scripts/generar-clase-cursoapp.mjs`, y una clase ya revisada en `infra/seeds/clases/<curso>/` se importa de ahí, sin regenerarla. Tareas 2.1–2.4. Riesgo: novedoso. - cerrado 2026-12-28: CP2 importador cursoapp→LMS (16 semanas, transacción única, --replace/--remove con guardas de progreso, caché) y figuras SVG servidas por media-service con CSP; archivo `2026-12-28-cp2-importador-cursoapp`; pasó el tope por deriva: US$5,75
       Aceptación: Vitest con cursoapp simulado (casos de 2.4); sin cursoapp local o sin `CURSOAPP_*` → fila en `PENDIENTES-USUARIO.md`, no se reintenta.
       Figuras (cambio `clase-1-amena`): una clase revisada puede citar `![alt](figuras/clase-NN-*.svg)`. El importador copia esas figuras a una URL servida, reescribe las rutas en `body_markdown` y lo prueba (no queda ninguna ruta `figuras/`); los SVG se sirven como imagen, con `Content-Type: image/svg+xml` y CSP restrictiva (`default-src 'none'; style-src 'unsafe-inline'`). Las clases nuevas siguen la guía de estilo de ese cambio.
+      QA: juvinqa APROBADO
+      lms-service: npx vitest run → 142 passed; tsc OK
+      media-service: npx vitest run → 29 passed; tsc OK
+      node --test infra/seeds/seeds.test.mjs → 9 pass, 0 fail
+      bordes: sin IA, sin --replace, error a mitad (ROLLBACK), 429 Retry-After, --remove, figura inválida o no citada
 - [ ] CP3: web carreras — `/programs` y `/programs/[slug]` + proxy, visor con `react-markdown` (ADR de una línea). Tareas 3.1–3.3. Riesgo: novedoso.
       Aceptación: `npx tsc --noEmit` en web; E2E malla ES/EN × claro/oscuro con los tres estados; reduce-motion.
 - [ ] CP4: datos del piloto — `seed:programs` idempotente que carga `infra/seeds/plan-piloto.json` (ya creado y validado); 3 carreras con sus 111 cursos en borrador; publicar las 3 carreras en la pila aislada. Tarea 4.1. Riesgo: novedoso.
