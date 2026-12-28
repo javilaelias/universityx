@@ -129,9 +129,14 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       web `npx tsc --noEmit` → rc 0; e2e `npx tsc --noEmit -p .` → rc 0
       uxcero `playwright test carreras.spec.ts i18n-tema.spec.ts` → 11 passed (malla ES/EN×claro/oscuro, 404, visor, reduce-motion, barra sin desborde a 640/768/1024)
       regresión previa a los ajustes: flujo-critico + i18n-dict + i18n-tema + smoke-rutas → 12 passed
-- [ ] CP4: datos del piloto — `seed:programs` idempotente que carga `infra/seeds/plan-piloto.json` (ya creado y validado); 3 carreras con sus 111 cursos en borrador; publicar las 3 carreras en la pila aislada. Tarea 4.1. Riesgo: novedoso.
+- [x] CP4: datos del piloto — `seed:programs` idempotente que carga `infra/seeds/plan-piloto.json` (ya creado y validado); 3 carreras con sus 111 cursos en borrador; publicar las 3 carreras en la pila aislada. Tarea 4.1. Riesgo: novedoso. - cerrado 2026-12-28: CP4 seed:programs — `npm run seed:programs [-- --publish]` carga plan-piloto.json en una transacción idempotente por slug (3 carreras, 111 cursos en borrador, 171 filas de malla), probado en uxcero ×2 y con --publish. Tarea 4.1. Riesgo: novedoso.
       Aceptación: seed corrido dos veces sin duplicar; malla completa visible en la pila aislada.
       Nota: generar cursos (2.5, 4.2) y tocar la BD de trabajo (4.3) son `[manual]` (UCP1–UCP2): requieren cursoapp local con Gemini y la revisión del usuario.
+      QA: juvinqa APROBADO
+      vitest lms-service: 20 archivos, 150 tests en verde (8 de seed-programs); tsc --noEmit limpio
+      uxcero antes 0/5/0 → seed ×2: 3 carreras/116 cursos (5 previos+111)/171 filas, 0 nuevos en la 2.ª
+      --publish: 3 carreras publicadas, 0 cursos publicados; API 10 ciclos × 57 cursos, coming_soon, sin ids
+      bordes: plan inválido no escribe; curso existente intacto; argumento desconocido rc=1; rollback por CHECK en Postgres real
 
 ## `[manual]`
 
