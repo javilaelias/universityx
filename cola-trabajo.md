@@ -123,8 +123,12 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       media-service: npx vitest run → 29 passed; tsc OK
       node --test infra/seeds/seeds.test.mjs → 9 pass, 0 fail
       bordes: sin IA, sin --replace, error a mitad (ROLLBACK), 429 Retry-After, --remove, figura inválida o no citada
-- [ ] CP3: web carreras — `/programs` y `/programs/[slug]` + proxy, visor con `react-markdown` (ADR de una línea). Tareas 3.1–3.3. Riesgo: novedoso.
+- [x] CP3: web carreras — `/programs` y `/programs/[slug]` + proxy, visor con `react-markdown` (ADR de una línea). Tareas 3.1–3.3. Riesgo: novedoso. - cerrado 2026-12-28: CP3 web carreras — `/programs` y `/programs/[slug]` + proxies, malla por ciclo con 3 estados (solo `available` enlaza), visor de `body_markdown` con react-markdown sin HTML crudo (ADR-002), ES/EN, tema, reduce-motion; cambio `cp3-web-carreras` archivado; tareas 3.1–3.3. Pasó el tope por deriva: US$5,19.
       Aceptación: `npx tsc --noEmit` en web; E2E malla ES/EN × claro/oscuro con los tres estados; reduce-motion.
+      QA: juvinqa APROBADO
+      web `npx tsc --noEmit` → rc 0; e2e `npx tsc --noEmit -p .` → rc 0
+      uxcero `playwright test carreras.spec.ts i18n-tema.spec.ts` → 11 passed (malla ES/EN×claro/oscuro, 404, visor, reduce-motion, barra sin desborde a 640/768/1024)
+      regresión previa a los ajustes: flujo-critico + i18n-dict + i18n-tema + smoke-rutas → 12 passed
 - [ ] CP4: datos del piloto — `seed:programs` idempotente que carga `infra/seeds/plan-piloto.json` (ya creado y validado); 3 carreras con sus 111 cursos en borrador; publicar las 3 carreras en la pila aislada. Tarea 4.1. Riesgo: novedoso.
       Aceptación: seed corrido dos veces sin duplicar; malla completa visible en la pila aislada.
       Nota: generar cursos (2.5, 4.2) y tocar la BD de trabajo (4.3) son `[manual]` (UCP1–UCP2): requieren cursoapp local con Gemini y la revisión del usuario.
