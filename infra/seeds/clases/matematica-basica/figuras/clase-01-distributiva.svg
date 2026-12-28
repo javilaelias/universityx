@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Rectángulo de 6 por 14 partido en dos: 6 por 10 da 60 y 6 por 4 da 24; juntos suman 84</title>
+  <rect x="1" y="1" width="638" height="338" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <rect x="90" y="56" width="360" height="216" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <rect x="450" y="56" width="144" height="216" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="270" y="44" text-anchor="middle" font-weight="700">10</text>
+  <text x="522" y="44" text-anchor="middle" font-weight="700">4</text>
+  <text x="68" y="172" text-anchor="middle" font-weight="700">6</text>
+  <text x="270" y="172" text-anchor="middle">6 · 10 = 60</text>
+  <text x="522" y="172" text-anchor="middle">6 · 4 = 24</text>
+  <text x="320" y="314" text-anchor="middle" font-weight="700">6 · (10 + 4) = 60 + 24 = 84</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Recta numérica con dos flechas que llegan al cero, una desde -7 y otra desde 7; las dos miden 7</title>
+  <rect x="1" y="1" width="638" height="228" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="30" y1="130" x2="610" y2="130" stroke="#1f2937" stroke-width="3"/>
+  <g stroke="#1f2937" stroke-width="2">
+    <line x1="75" y1="120" x2="75" y2="140"/><line x1="320" y1="118" x2="320" y2="142"/><line x1="565" y1="120" x2="565" y2="140"/>
+  </g>
+  <g text-anchor="middle" font-size="25">
+    <text x="75" y="166">-7</text><text x="320" y="166" font-weight="700">0</text><text x="565" y="166">7</text>
+  </g>
+  <line x1="75" y1="92" x2="300" y2="92" stroke="#c2410c" stroke-width="4"/>
+  <polygon points="314,92 296,82 296,102" fill="#c2410c"/>
+  <line x1="565" y1="92" x2="340" y2="92" stroke="#1d4ed8" stroke-width="4"/>
+  <polygon points="326,92 344,82 344,102" fill="#1d4ed8"/>
+  <text x="190" y="70" text-anchor="middle" fill="#c2410c" font-weight="700">|-7| = 7</text>
+  <text x="450" y="70" text-anchor="middle" fill="#1d4ed8" font-weight="700">|7| = 7</text>
+  <text x="320" y="208" text-anchor="middle" font-size="25">La misma distancia al cero: 7 unidades</text>
+</svg>

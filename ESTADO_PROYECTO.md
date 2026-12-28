@@ -37,6 +37,9 @@
   111 cursos distintos, 1110 clases; legible en `docs/10-malla-carreras.md`) y clase 1 de Matemática Básica generada con cursoapp y corregida,
   en revisión del usuario (`malla-clases-piloto`). Son archivos: aún no están en la BD ni en la web (CP1–CP4 de `cola-trabajo.md`).
   Una clase son ~12 llamadas de IA; al generarla, 2 modelos de Gemini respondieron 429 por cuota: revisar la facturación antes de seguir.
+  2026-12-28 (`clase-1-amena`): la clase 1 se reescribió con Claude en tono cercano (−51 % de texto, mismas 15 claves y correcciones)
+  con 4 figuras SVG en `figuras/`; guía de estilo en el cambio archivado. Espera la aprobación del usuario antes de las otras 9.
+  El short por clase depende de cursoapp: pedido en `docs/pedidos/cursoapp-claude-clave-propia-shorts.md` (Claude, clave propia, importar clases).
 - **Fase C, v2.0.0 — en curso (2026-12-13):** solo lotes 0 y 1 en `cola-trabajo.md` (14 ítems: bug del dashboard, Android al estándar y
   configurable, contrato de sync, auditoría admin, PWA/`cd.yml`, ADR y consolidación de 8 a 4 servicios, correos reales,
   retiro de ai-service/MongoDB, revocación inmediata del JWT). Plan pre-aprobado: `openspec/changes/plan-v2-0-0/concilio.md`.

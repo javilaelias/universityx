@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Recta numérica de -5 a 5 con los puntos -2 y 3 marcados; entre ellos hay 5 unidades</title>
+  <rect x="1" y="1" width="638" height="208" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="40" y1="110" x2="600" y2="110" stroke="#1f2937" stroke-width="3"/>
+  <polygon points="30,110 46,101 46,119" fill="#1f2937"/>
+  <polygon points="610,110 594,101 594,119" fill="#1f2937"/>
+  <g stroke="#1f2937" stroke-width="2">
+    <line x1="70" y1="102" x2="70" y2="118"/><line x1="120" y1="102" x2="120" y2="118"/>
+    <line x1="170" y1="102" x2="170" y2="118"/><line x1="220" y1="102" x2="220" y2="118"/>
+    <line x1="270" y1="102" x2="270" y2="118"/><line x1="320" y1="98" x2="320" y2="122"/>
+    <line x1="370" y1="102" x2="370" y2="118"/><line x1="420" y1="102" x2="420" y2="118"/>
+    <line x1="470" y1="102" x2="470" y2="118"/><line x1="520" y1="102" x2="520" y2="118"/>
+    <line x1="570" y1="102" x2="570" y2="118"/>
+  </g>
+  <g text-anchor="middle" font-size="25">
+    <text x="70" y="146">-5</text><text x="120" y="146">-4</text><text x="170" y="146">-3</text>
+    <text x="220" y="146">-2</text><text x="270" y="146">-1</text><text x="320" y="146" font-weight="700">0</text>
+    <text x="370" y="146">1</text><text x="420" y="146">2</text><text x="470" y="146">3</text>
+    <text x="520" y="146">4</text><text x="570" y="146">5</text>
+  </g>
+  <circle cx="220" cy="110" r="9" fill="#c2410c"/>
+  <circle cx="470" cy="110" r="9" fill="#1d4ed8"/>
+  <path d="M220 78 V66 H470 V78" fill="none" stroke="#15803d" stroke-width="3"/>
+  <text x="345" y="54" text-anchor="middle" fill="#15803d" font-weight="700">5 unidades</text>
+  <text x="40" y="190" font-size="25">← menores</text>
+  <text x="600" y="190" font-size="25" text-anchor="end">mayores →</text>
+</svg>

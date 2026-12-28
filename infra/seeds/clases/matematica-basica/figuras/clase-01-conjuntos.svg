@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Conjuntos numéricos: ℕ dentro de ℤ, ℤ dentro de ℚ y ℚ dentro de ℝ; los irracionales 𝕀 son la parte de ℝ fuera de ℚ</title>
+  <rect x="1" y="1" width="638" height="398" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <rect x="20" y="20" width="600" height="360" rx="30" fill="#eef2ff" stroke="#4338ca" stroke-width="3"/>
+  <text x="40" y="54" font-weight="700">ℝ reales</text>
+  <ellipse cx="250" cy="220" rx="215" ry="145" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <text x="250" y="108" text-anchor="middle" font-weight="700">ℚ racionales</text>
+  <text x="82" y="212" text-anchor="middle">3/4</text>
+  <text x="82" y="252" text-anchor="middle">-1/2</text>
+  <ellipse cx="265" cy="245" rx="145" ry="100" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="265" y="178" text-anchor="middle" font-weight="700">ℤ enteros</text>
+  <text x="162" y="255" text-anchor="middle">-2, 0</text>
+  <ellipse cx="290" cy="270" rx="78" ry="52" fill="#fef9c3" stroke="#a16207" stroke-width="3"/>
+  <text x="290" y="262" text-anchor="middle" font-weight="700">ℕ</text>
+  <text x="290" y="292" text-anchor="middle">1, 2, 3</text>
+  <text x="545" y="190" text-anchor="middle" font-weight="700">𝕀</text>
+  <text x="545" y="220" text-anchor="middle" font-size="25">irracionales</text>
+  <text x="545" y="262" text-anchor="middle">π  √2  e</text>
+</svg>

@@ -14,7 +14,7 @@ const FALLBACK = [
   'Conclusión 1: repasa y aplica',
 ];
 // La clase pide notación en texto plano: LaTeX en la respuesta significa que el modelo ignoró las reglas.
-const LATEX = /\\(frac|sqrt|cdot|times|in|subset|mathbb|le|ge|neq|pi|left|right)\b|\$[^$\n]+\$/;
+export const LATEX = /\\(frac|sqrt|cdot|times|in|subset|mathbb|le|ge|neq|pi|left|right)\b|\$[^$\n]+\$/;
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 const isQuiz = (q) => Array.isArray(q) && q.length === 3 && q.every((x) =>
