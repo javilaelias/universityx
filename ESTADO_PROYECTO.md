@@ -40,6 +40,7 @@
   2026-12-28 (`clase-1-amena`): la clase 1 se reescribió con Claude en tono cercano (−51 % de texto, mismas 15 claves y correcciones)
   con 4 figuras SVG en `figuras/`; guía de estilo en el cambio archivado. Espera la aprobación del usuario antes de las otras 9.
   El short por clase depende de cursoapp: pedido en `docs/pedidos/cursoapp-claude-clave-propia-shorts.md` (Claude, clave propia, importar clases).
+- CP3 (`cp3-web-carreras`): web `/programs` con malla por ciclo y 3 estados; visor de `body_markdown` con react-markdown (ADR-002). Pendiente: lms expone `body_markdown` sin matrícula.
 - (pequeño) 2026-12-28: pedido para la sesión de cursoapp (`docs/pedidos/cursoapp-claude-clave-propia-shorts.md`), sin tocar ese repo.
 - **Fase C, v2.0.0 — en curso (2026-12-13):** solo lotes 0 y 1 en `cola-trabajo.md` (14 ítems: bug del dashboard, Android al estándar y
   configurable, contrato de sync, auditoría admin, PWA/`cd.yml`, ADR y consolidación de 8 a 4 servicios, correos reales,

@@ -127,6 +127,7 @@ export interface CourseDetailResponse {
       content_items: Array<{
         id: string; title: string; content_type: string;
         duration_minutes: number | null; order_index: number; content_url?: string | null;
+        body_markdown?: string | null;
       }>;
     }>;
   };
@@ -143,4 +144,19 @@ export interface QuizResponse {
 
 export interface QuizResultResponse {
   score: number; passed: boolean; correct: number; total: number;
+}
+
+// ── Carreras (lms-service, CP1) ──────────────────────────────────────────────
+export type ProgramCourseStatus = 'available' | 'in_review' | 'coming_soon';
+export type ProgramArea = 'general' | 'base' | 'specialty' | 'elective' | 'capstone';
+
+export interface ProgramSummary {
+  id: string; slug: string; name: string; description: string | null;
+  certificate_title: string | null; terms: number; total_credits: number;
+}
+
+export interface ProgramDetail extends Omit<ProgramSummary, 'terms'> {
+  term_count: number;
+  /** `id` solo viene en `available`: la malla no expone ids de borradores. */
+  terms: Array<{ term: number; courses: Array<{ title: string; credits: number; area: ProgramArea; status: ProgramCourseStatus; id?: string }> }>;
 }

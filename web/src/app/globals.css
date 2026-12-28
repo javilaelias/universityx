@@ -88,3 +88,22 @@
   }
   .btn-primary:active, .btn-ghost:active { transform: none !important; }
 }
+
+/* ── Texto markdown del visor (CP3): sin plugin de tipografía, solo tokens de tema ── */
+@layer components {
+  .ux-md { @apply max-w-prose space-y-3 text-sm leading-relaxed text-[var(--text)]; }
+  .ux-md h1 { @apply text-xl font-bold; }
+  .ux-md h2 { @apply pt-2 text-lg font-semibold; }
+  .ux-md h3, .ux-md h4 { @apply pt-1 text-base font-semibold; }
+  .ux-md ul { @apply list-disc space-y-1 pl-5; }
+  .ux-md ol { @apply list-decimal space-y-1 pl-5; }
+  .ux-md a { @apply font-medium text-brand-600 underline-offset-2 hover:underline; }
+  .ux-md img { @apply mx-auto max-h-96 rounded-lg border border-[var(--border)] bg-white; }
+  .ux-md code { @apply rounded bg-[var(--bg)] px-1 py-0.5 font-mono text-[0.85em]; }
+  .ux-md pre { @apply overflow-x-auto rounded-lg bg-[var(--bg)] p-3; }
+  .ux-md pre code { @apply bg-transparent p-0; }
+  .ux-md blockquote { @apply border-l-4 border-brand-200 pl-3 text-[var(--muted)]; }
+  .ux-md table { @apply block overflow-x-auto text-left; }
+  .ux-md th, .ux-md td { @apply border border-[var(--border)] px-2 py-1; }
+  .ux-md hr { @apply border-[var(--border)]; }
+}

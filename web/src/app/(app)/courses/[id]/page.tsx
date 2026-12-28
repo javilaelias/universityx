@@ -224,6 +224,7 @@ export default function CourseDetailPage() {
                             <ContentViewer
                               type={item.content_type}
                               url={item.content_url}
+                              markdown={item.body_markdown}
                               onEnded={() => { if (!done.has(item.id) && savingId !== item.id) markViewed(item.id); }}
                             />
                           </div>

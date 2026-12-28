@@ -3,7 +3,7 @@
 import { signOut, useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { GraduationCap, Shield, LayoutDashboard, LogOut, Moon, PenSquare, Sun, TicketCheck, User } from 'lucide-react';
+import { GraduationCap, Layers, Shield, LayoutDashboard, LogOut, Moon, PenSquare, Sun, TicketCheck, User } from 'lucide-react';
 import clsx from 'clsx';
 import NotificationBell from './NotificationBell';
 import BrandLogo from '@/components/BrandLogo';
@@ -23,6 +23,7 @@ export default function Navbar() {
   const NAV = [
     { href: '/dashboard',  label: t('nav.dashboard'),   icon: LayoutDashboard },
     { href: '/courses',    label: t('nav.courses'),      icon: GraduationCap   },
+    { href: '/programs',   label: t('nav.programs'),     icon: Layers          },
     ...(isInstructor ? [{ href: '/instructor', label: t('nav.instructor'), icon: PenSquare }] : []),
     ...(isAdmin ? [{ href: '/admin', label: t('nav.admin'), icon: Shield }] : []),
     { href: '/tickets',    label: t('nav.support'),      icon: TicketCheck     },
@@ -45,6 +46,8 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
+              title={label}
+              aria-label={label}
               className={clsx(
                 'flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                 path.startsWith(href)
@@ -53,7 +56,7 @@ export default function Navbar() {
               )}
             >
               <Icon className="h-4 w-4" />
-              {label}
+              <span className="hidden xl:inline">{label}</span>
             </Link>
           ))}
         </nav>
@@ -83,7 +86,7 @@ export default function Navbar() {
             }
           </button>
 
-          <span className="hidden text-sm text-[var(--muted)] sm:block ml-1">
+          <span className="ml-1 hidden max-w-[12rem] truncate text-sm text-[var(--muted)] lg:block">
             {session?.user?.name ?? session?.user?.email}
           </span>
 
@@ -93,7 +96,7 @@ export default function Navbar() {
             title={t('nav.logout')}
           >
             <LogOut className="h-4 w-4" />
-            <span className="hidden sm:inline">{t('nav.logout')}</span>
+            <span className="hidden lg:inline">{t('nav.logout')}</span>
           </button>
         </div>
       </div>

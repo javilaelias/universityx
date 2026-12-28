@@ -30,3 +30,25 @@ alternativo y sin contenido activo.
 - **WHEN** una clase cita una figura que no existe o sin texto alternativo
 - **THEN** la prueba de semillas falla
 
+### Requirement: Malla de carreras en la web
+La web SHALL listar las carreras publicadas en `/programs` y mostrar en `/programs/[slug]` la malla por ciclo con
+curso, créditos, área y estado, en ES y EN y en tema claro y oscuro.
+
+#### Scenario: Curso disponible enlazado
+- **WHEN** un alumno abre la malla y un curso está `available`
+- **THEN** el curso enlaza a `/courses/[id]`
+
+#### Scenario: Curso en revisión o próximamente
+- **WHEN** un curso está `in_review` o `coming_soon`
+- **THEN** se muestra con su estado y sin enlace
+
+#### Scenario: Carrera inexistente
+- **WHEN** se abre `/programs/<slug>` de una carrera que no existe o no está publicada
+- **THEN** la página muestra «Carrera no encontrada» con un enlace a `/programs`
+
+### Requirement: Visor de texto markdown
+El visor del curso SHALL mostrar el `body_markdown` de un ítem con `react-markdown`, sin interpretar HTML crudo.
+
+#### Scenario: Ítem de lectura importado
+- **WHEN** un alumno matriculado abre un ítem con `body_markdown`
+- **THEN** ve el texto con formato (títulos, listas, imágenes http/https) y un `<script>` del texto se muestra como texto

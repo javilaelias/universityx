@@ -18,9 +18,10 @@ Puerta de salida de cada bloque: `/code-review high` (Riesgo novedoso).
 - [ ] 2.5 Generar **Matemática Básica** en la pila aislada contra cursoapp local → `[manual]` el usuario revisa el curso (fila en `PENDIENTES-USUARIO.md`). Si no aprueba, se ajusta el mapeo antes de seguir.
 
 ## P3 — web
-- [ ] 3.1 `/programs` y `/programs/[slug]` + proxy; enlace en la navegación.
-- [ ] 3.2 Visor con `react-markdown` (sin HTML crudo); `adr/ADR-00N-react-markdown.md` de una línea.
-- [ ] 3.3 ES/EN, tema, reduce-motion; E2E: malla en ES y EN, claro/oscuro, los tres estados visibles.
+- [x] 3.1 `/programs` y `/programs/[slug]` + proxy; enlace en la navegación.
+- [x] 3.2 Visor con `react-markdown` (sin HTML crudo); `adr/ADR-00N-react-markdown.md` de una línea.
+- [x] 3.3 ES/EN, tema, reduce-motion; E2E: malla en ES y EN, claro/oscuro, los tres estados visibles.
+- [x] 3.1–3.3 cerradas en `cp3-web-carreras` (archivado).
 
 ## P4 — datos del piloto
 - [ ] 4.1 `infra/seeds/plan-piloto.json` (§6 y §7) + script `seed:programs` idempotente por `slug`.
