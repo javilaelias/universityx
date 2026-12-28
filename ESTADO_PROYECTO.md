@@ -33,6 +33,10 @@
 
 ## Pendientes
 
+- **Carreras piloto (2026-12-27):** estructura curricular completa en `infra/seeds/plan-piloto.json` (3 carreras de 57 cursos y 210 créditos,
+  111 cursos distintos, 1110 clases; legible en `docs/10-malla-carreras.md`) y clase 1 de Matemática Básica generada con cursoapp y corregida,
+  en revisión del usuario (`malla-clases-piloto`). Son archivos: aún no están en la BD ni en la web (CP1–CP4 de `cola-trabajo.md`).
+  Una clase son ~12 llamadas de IA; al generarla, 2 modelos de Gemini respondieron 429 por cuota: revisar la facturación antes de seguir.
 - **Fase C, v2.0.0 — en curso (2026-12-13):** solo lotes 0 y 1 en `cola-trabajo.md` (14 ítems: bug del dashboard, Android al estándar y
   configurable, contrato de sync, auditoría admin, PWA/`cd.yml`, ADR y consolidación de 8 a 4 servicios, correos reales,
   retiro de ai-service/MongoDB, revocación inmediata del JWT). Plan pre-aprobado: `openspec/changes/plan-v2-0-0/concilio.md`.
@@ -75,4 +79,3 @@
 
 ## Cierres de rollout
 
-- 2026-12-06 cierre del lote: CIERRE PENDIENTE: posible secreto en commits sin push (services/helpdesk-service/src/__tests__/tickets.test.ts)

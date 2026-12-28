@@ -1,0 +1,1984 @@
+{
+  "programs": [
+    {
+      "slug": "ingenieria-ia-empresa",
+      "name": "Ingeniería de Inteligencia Artificial para la Empresa",
+      "description": "IA aplicada a la empresa latinoamericana: pymes, banca, retail, agro, minería y logística. Quien egresa diseña, implanta y gobierna soluciones de IA: datos, modelos, agentes, ética y regulación.",
+      "certificate_title": "Certificado de Programa en Ingeniería de Inteligencia Artificial para la Empresa",
+      "terms": 10,
+      "courses": [
+        { "slug": "matematica-basica", "term": 1, "position": 1, "credits": 4, "area": "general" },
+        { "slug": "comunicacion-redaccion-academica", "term": 1, "position": 2, "credits": 3, "area": "general" },
+        { "slug": "introduccion-ingenieria-tecnologia", "term": 1, "position": 3, "credits": 3, "area": "general" },
+        { "slug": "pensamiento-logico-algoritmico", "term": 1, "position": 4, "credits": 4, "area": "general" },
+        { "slug": "realidad-nacional-latinoamericana", "term": 1, "position": 5, "credits": 3, "area": "general" },
+        { "slug": "desarrollo-personal-etica", "term": 1, "position": 6, "credits": 3, "area": "general" },
+        { "slug": "calculo-diferencial", "term": 2, "position": 1, "credits": 4, "area": "general" },
+        { "slug": "fisica-1", "term": 2, "position": 2, "credits": 4, "area": "general" },
+        { "slug": "programacion-1-python", "term": 2, "position": 3, "credits": 4, "area": "general" },
+        { "slug": "algebra-lineal", "term": 2, "position": 4, "credits": 4, "area": "general" },
+        { "slug": "metodologia-investigacion", "term": 2, "position": 5, "credits": 2, "area": "general" },
+        { "slug": "ingles-tecnico-1", "term": 2, "position": 6, "credits": 2, "area": "general" },
+        { "slug": "calculo-integral", "term": 3, "position": 1, "credits": 4, "area": "base" },
+        { "slug": "fisica-2", "term": 3, "position": 2, "credits": 4, "area": "base" },
+        { "slug": "programacion-2-estructuras-datos", "term": 3, "position": 3, "credits": 4, "area": "base" },
+        { "slug": "matematica-discreta", "term": 3, "position": 4, "credits": 4, "area": "base" },
+        { "slug": "economia-ingenieros", "term": 3, "position": 5, "credits": 3, "area": "base" },
+        { "slug": "ingles-tecnico-2", "term": 3, "position": 6, "credits": 3, "area": "base" },
+        { "slug": "ecuaciones-diferenciales", "term": 4, "position": 1, "credits": 4, "area": "base" },
+        { "slug": "probabilidad-estadistica", "term": 4, "position": 2, "credits": 4, "area": "base" },
+        { "slug": "bases-datos", "term": 4, "position": 3, "credits": 4, "area": "base" },
+        { "slug": "algoritmos-complejidad", "term": 4, "position": 4, "credits": 4, "area": "base" },
+        { "slug": "gestion-proyectos", "term": 4, "position": 5, "credits": 3, "area": "base" },
+        { "slug": "ciberseguridad-fundamental", "term": 4, "position": 6, "credits": 3, "area": "base" },
+        { "slug": "fundamentos-ia", "term": 5, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "aprendizaje-automatico-1", "term": 5, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "ingenieria-datos", "term": 5, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "optimizacion", "term": 5, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "procesos-negocio-erp", "term": 5, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "visualizacion-datos", "term": 5, "position": 6, "credits": 3, "area": "specialty" },
+        { "slug": "aprendizaje-automatico-2", "term": 6, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "aprendizaje-profundo", "term": 6, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "procesamiento-lenguaje-natural", "term": 6, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "nube-mlops", "term": 6, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "analitica-empresarial", "term": 6, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "taller-integracion-1-iae", "term": 6, "position": 6, "credits": 3, "area": "specialty" },
+        { "slug": "modelos-lenguaje-agentes", "term": 7, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "vision-computadora", "term": 7, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "sistemas-recomendacion", "term": 7, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "ia-finanzas-riesgo", "term": 7, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "etica-regulacion-ia-latam", "term": 7, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "electivo-1-iae-marketing-ia", "term": 7, "position": 6, "credits": 3, "area": "elective" },
+        { "slug": "ia-cadena-suministro-agro", "term": 8, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "transformacion-digital-pymes", "term": 8, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "seguridad-sistemas-ia", "term": 8, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "arquitectura-soluciones-ia", "term": 8, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "seminario-tesis-1", "term": 8, "position": 5, "credits": 3, "area": "capstone" },
+        { "slug": "electivo-2-iae-ia-borde", "term": 8, "position": 6, "credits": 3, "area": "elective" },
+        { "slug": "emprendimiento-tecnologico", "term": 9, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "gestion-cambio-adopcion-ia", "term": 9, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "proyecto-integrador-iae", "term": 9, "position": 3, "credits": 5, "area": "capstone" },
+        { "slug": "seminario-tesis-2", "term": 9, "position": 4, "credits": 3, "area": "capstone" },
+        { "slug": "electivo-3-iae-sector-publico", "term": 9, "position": 5, "credits": 3, "area": "elective" },
+        { "slug": "practicas-preprofesionales-1", "term": 9, "position": 6, "credits": 3, "area": "capstone" },
+        { "slug": "tesis-suficiencia-profesional", "term": 10, "position": 1, "credits": 8, "area": "capstone" },
+        { "slug": "practicas-preprofesionales-2", "term": 10, "position": 2, "credits": 6, "area": "capstone" },
+        { "slug": "deontologia-profesional", "term": 10, "position": 3, "credits": 2, "area": "capstone" }
+      ]
+    },
+    {
+      "slug": "ingenieria-robotica-automatizacion",
+      "name": "Ingeniería Robótica y Automatización Industrial",
+      "description": "Robótica e Industria 4.0 para la manufactura, la minería y la agroindustria. Quien egresa diseña celdas robotizadas, automatiza plantas y mide el retorno de la automatización.",
+      "certificate_title": "Certificado de Programa en Ingeniería Robótica y Automatización Industrial",
+      "terms": 10,
+      "courses": [
+        { "slug": "matematica-basica", "term": 1, "position": 1, "credits": 4, "area": "general" },
+        { "slug": "comunicacion-redaccion-academica", "term": 1, "position": 2, "credits": 3, "area": "general" },
+        { "slug": "introduccion-ingenieria-tecnologia", "term": 1, "position": 3, "credits": 3, "area": "general" },
+        { "slug": "pensamiento-logico-algoritmico", "term": 1, "position": 4, "credits": 4, "area": "general" },
+        { "slug": "realidad-nacional-latinoamericana", "term": 1, "position": 5, "credits": 3, "area": "general" },
+        { "slug": "desarrollo-personal-etica", "term": 1, "position": 6, "credits": 3, "area": "general" },
+        { "slug": "calculo-diferencial", "term": 2, "position": 1, "credits": 4, "area": "general" },
+        { "slug": "fisica-1", "term": 2, "position": 2, "credits": 4, "area": "general" },
+        { "slug": "programacion-1-python", "term": 2, "position": 3, "credits": 4, "area": "general" },
+        { "slug": "algebra-lineal", "term": 2, "position": 4, "credits": 4, "area": "general" },
+        { "slug": "metodologia-investigacion", "term": 2, "position": 5, "credits": 2, "area": "general" },
+        { "slug": "ingles-tecnico-1", "term": 2, "position": 6, "credits": 2, "area": "general" },
+        { "slug": "calculo-integral", "term": 3, "position": 1, "credits": 4, "area": "base" },
+        { "slug": "fisica-2", "term": 3, "position": 2, "credits": 4, "area": "base" },
+        { "slug": "programacion-2-estructuras-datos", "term": 3, "position": 3, "credits": 4, "area": "base" },
+        { "slug": "matematica-discreta", "term": 3, "position": 4, "credits": 4, "area": "base" },
+        { "slug": "economia-ingenieros", "term": 3, "position": 5, "credits": 3, "area": "base" },
+        { "slug": "ingles-tecnico-2", "term": 3, "position": 6, "credits": 3, "area": "base" },
+        { "slug": "ecuaciones-diferenciales", "term": 4, "position": 1, "credits": 4, "area": "base" },
+        { "slug": "probabilidad-estadistica", "term": 4, "position": 2, "credits": 4, "area": "base" },
+        { "slug": "bases-datos", "term": 4, "position": 3, "credits": 4, "area": "base" },
+        { "slug": "algoritmos-complejidad", "term": 4, "position": 4, "credits": 4, "area": "base" },
+        { "slug": "gestion-proyectos", "term": 4, "position": 5, "credits": 3, "area": "base" },
+        { "slug": "ciberseguridad-fundamental", "term": 4, "position": 6, "credits": 3, "area": "base" },
+        { "slug": "circuitos-electricos-electronicos", "term": 5, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "mecanica-ingenieros", "term": 5, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "dibujo-cad", "term": 5, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "sistemas-digitales", "term": 5, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "termodinamica-aplicada", "term": 5, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "materiales-industriales", "term": 5, "position": 6, "credits": 3, "area": "specialty" },
+        { "slug": "control-automatico", "term": 6, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "microcontroladores-embebidos", "term": 6, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "sensores-actuadores", "term": 6, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "cinematica-robots", "term": 6, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "neumatica-hidraulica", "term": 6, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "taller-integracion-1-ira", "term": 6, "position": 6, "credits": 3, "area": "specialty" },
+        { "slug": "dinamica-control-robots", "term": 7, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "plc-scada", "term": 7, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "vision-artificial-industrial", "term": 7, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "manufactura-cam-cnc", "term": 7, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "iot-industrial", "term": 7, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "electivo-1-ira-drones", "term": 7, "position": 6, "credits": 3, "area": "elective" },
+        { "slug": "robotica-movil-autonoma", "term": 8, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "robots-colaborativos-celdas", "term": 8, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "gemelos-digitales-simulacion", "term": 8, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "seguridad-industrial-normativa", "term": 8, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "seminario-tesis-1", "term": 8, "position": 5, "credits": 3, "area": "capstone" },
+        { "slug": "electivo-2-ira-robotica-servicio", "term": 8, "position": 6, "credits": 3, "area": "elective" },
+        { "slug": "automatizacion-mineria-agroindustria", "term": 9, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "evaluacion-economica-automatizacion", "term": 9, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "proyecto-integrador-ira", "term": 9, "position": 3, "credits": 5, "area": "capstone" },
+        { "slug": "seminario-tesis-2", "term": 9, "position": 4, "credits": 3, "area": "capstone" },
+        { "slug": "electivo-3-ira-energias-renovables", "term": 9, "position": 5, "credits": 3, "area": "elective" },
+        { "slug": "practicas-preprofesionales-1", "term": 9, "position": 6, "credits": 3, "area": "capstone" },
+        { "slug": "tesis-suficiencia-profesional", "term": 10, "position": 1, "credits": 8, "area": "capstone" },
+        { "slug": "practicas-preprofesionales-2", "term": 10, "position": 2, "credits": 6, "area": "capstone" },
+        { "slug": "deontologia-profesional", "term": 10, "position": 3, "credits": 2, "area": "capstone" }
+      ]
+    },
+    {
+      "slug": "ingenieria-cuantica-post-cuantica",
+      "name": "Ingeniería de Computación Cuántica y Seguridad Post-cuántica",
+      "description": "Impacto de la computación cuántica en empresas e instituciones públicas. Quien egresa evalúa casos de uso cuánticos, programa en simuladores y hardware en la nube, y dirige la migración post-cuántica de una entidad.",
+      "certificate_title": "Certificado de Programa en Ingeniería de Computación Cuántica y Seguridad Post-cuántica",
+      "terms": 10,
+      "courses": [
+        { "slug": "matematica-basica", "term": 1, "position": 1, "credits": 4, "area": "general" },
+        { "slug": "comunicacion-redaccion-academica", "term": 1, "position": 2, "credits": 3, "area": "general" },
+        { "slug": "introduccion-ingenieria-tecnologia", "term": 1, "position": 3, "credits": 3, "area": "general" },
+        { "slug": "pensamiento-logico-algoritmico", "term": 1, "position": 4, "credits": 4, "area": "general" },
+        { "slug": "realidad-nacional-latinoamericana", "term": 1, "position": 5, "credits": 3, "area": "general" },
+        { "slug": "desarrollo-personal-etica", "term": 1, "position": 6, "credits": 3, "area": "general" },
+        { "slug": "calculo-diferencial", "term": 2, "position": 1, "credits": 4, "area": "general" },
+        { "slug": "fisica-1", "term": 2, "position": 2, "credits": 4, "area": "general" },
+        { "slug": "programacion-1-python", "term": 2, "position": 3, "credits": 4, "area": "general" },
+        { "slug": "algebra-lineal", "term": 2, "position": 4, "credits": 4, "area": "general" },
+        { "slug": "metodologia-investigacion", "term": 2, "position": 5, "credits": 2, "area": "general" },
+        { "slug": "ingles-tecnico-1", "term": 2, "position": 6, "credits": 2, "area": "general" },
+        { "slug": "calculo-integral", "term": 3, "position": 1, "credits": 4, "area": "base" },
+        { "slug": "fisica-2", "term": 3, "position": 2, "credits": 4, "area": "base" },
+        { "slug": "programacion-2-estructuras-datos", "term": 3, "position": 3, "credits": 4, "area": "base" },
+        { "slug": "matematica-discreta", "term": 3, "position": 4, "credits": 4, "area": "base" },
+        { "slug": "economia-ingenieros", "term": 3, "position": 5, "credits": 3, "area": "base" },
+        { "slug": "ingles-tecnico-2", "term": 3, "position": 6, "credits": 3, "area": "base" },
+        { "slug": "ecuaciones-diferenciales", "term": 4, "position": 1, "credits": 4, "area": "base" },
+        { "slug": "probabilidad-estadistica", "term": 4, "position": 2, "credits": 4, "area": "base" },
+        { "slug": "bases-datos", "term": 4, "position": 3, "credits": 4, "area": "base" },
+        { "slug": "algoritmos-complejidad", "term": 4, "position": 4, "credits": 4, "area": "base" },
+        { "slug": "gestion-proyectos", "term": 4, "position": 5, "credits": 3, "area": "base" },
+        { "slug": "ciberseguridad-fundamental", "term": 4, "position": 6, "credits": 3, "area": "base" },
+        { "slug": "fisica-moderna", "term": 5, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "variable-compleja-fourier", "term": 5, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "arquitectura-computadoras", "term": 5, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "criptografia-clasica", "term": 5, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "investigacion-operaciones", "term": 5, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "programacion-cientifica", "term": 5, "position": 6, "credits": 3, "area": "specialty" },
+        { "slug": "mecanica-cuantica-ingenieros", "term": 6, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "informacion-cuantica-1", "term": 6, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "redes-protocolos-seguros", "term": 6, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "computacion-alto-rendimiento", "term": 6, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "teoria-computacion", "term": 6, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "taller-integracion-1-icq", "term": 6, "position": 6, "credits": 3, "area": "specialty" },
+        { "slug": "informacion-cuantica-2", "term": 7, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "algoritmos-cuanticos", "term": 7, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "programacion-cuantica", "term": 7, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "criptografia-post-cuantica", "term": 7, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "optimizacion-cuantica-recocido", "term": 7, "position": 5, "credits": 3, "area": "specialty" },
+        { "slug": "electivo-1-icq-sensores-cuanticos", "term": 7, "position": 6, "credits": 3, "area": "elective" },
+        { "slug": "aprendizaje-automatico-cuantico", "term": 8, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "correccion-errores-hardware", "term": 8, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "migracion-post-cuantica-estado-banca", "term": 8, "position": 3, "credits": 4, "area": "specialty" },
+        { "slug": "simulacion-materiales-quimica", "term": 8, "position": 4, "credits": 4, "area": "specialty" },
+        { "slug": "seminario-tesis-1", "term": 8, "position": 5, "credits": 3, "area": "capstone" },
+        { "slug": "electivo-2-icq-cadena-bloques", "term": 8, "position": 6, "credits": 3, "area": "elective" },
+        { "slug": "estrategia-politica-publica-digital", "term": 9, "position": 1, "credits": 4, "area": "specialty" },
+        { "slug": "gestion-riesgo-cuantico", "term": 9, "position": 2, "credits": 4, "area": "specialty" },
+        { "slug": "proyecto-integrador-icq", "term": 9, "position": 3, "credits": 5, "area": "capstone" },
+        { "slug": "seminario-tesis-2", "term": 9, "position": 4, "credits": 3, "area": "capstone" },
+        { "slug": "electivo-3-icq-finanzas-cuanticas", "term": 9, "position": 5, "credits": 3, "area": "elective" },
+        { "slug": "practicas-preprofesionales-1", "term": 9, "position": 6, "credits": 3, "area": "capstone" },
+        { "slug": "tesis-suficiencia-profesional", "term": 10, "position": 1, "credits": 8, "area": "capstone" },
+        { "slug": "practicas-preprofesionales-2", "term": 10, "position": 2, "credits": 6, "area": "capstone" },
+        { "slug": "deontologia-profesional", "term": 10, "position": 3, "credits": 2, "area": "capstone" }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "slug": "matematica-basica",
+      "title": "Matemática Básica",
+      "generate": true,
+      "classes": [
+        "Conjuntos numéricos y propiedades de los números reales",
+        "Potencias, radicales y logaritmos",
+        "Expresiones algebraicas y factorización",
+        "Ecuaciones lineales y cuadráticas",
+        "Inecuaciones y valor absoluto",
+        "Sistemas de ecuaciones lineales",
+        "Funciones: dominio, rango y gráfica",
+        "Funciones lineales, cuadráticas y polinómicas",
+        "Funciones exponenciales y logarítmicas",
+        "Trigonometría: razones, identidades y aplicaciones"
+      ]
+    },
+    {
+      "slug": "comunicacion-redaccion-academica",
+      "title": "Comunicación y Redacción Académica",
+      "classes": [
+        "El proceso de comunicación en la universidad",
+        "Lectura crítica de textos académicos",
+        "Estructura del párrafo y la oración",
+        "Ortografía, puntuación y estilo",
+        "Cohesión y coherencia textual",
+        "Búsqueda y evaluación de fuentes",
+        "Citas y referencias en formato APA",
+        "El ensayo argumentativo",
+        "El informe técnico",
+        "La exposición oral con apoyo visual"
+      ]
+    },
+    {
+      "slug": "introduccion-ingenieria-tecnologia",
+      "title": "Introducción a la Ingeniería y la Tecnología",
+      "classes": [
+        "Qué es la ingeniería y qué hace un ingeniero",
+        "Historia de la tecnología y las revoluciones industriales",
+        "El método de diseño en ingeniería",
+        "Unidades, medición y cifras significativas",
+        "Dibujo y representación de ideas",
+        "Prototipado rápido",
+        "Trabajo en equipos de ingeniería",
+        "Ingeniería, sociedad y ambiente",
+        "Tecnologías emergentes: IA, robótica y cuántica",
+        "Casos de ingeniería en el Perú y Latinoamérica"
+      ]
+    },
+    {
+      "slug": "pensamiento-logico-algoritmico",
+      "title": "Pensamiento Lógico y Algorítmico",
+      "classes": [
+        "Proposiciones y conectivos lógicos",
+        "Tablas de verdad y equivalencias",
+        "Razonamiento deductivo e inductivo",
+        "Descomposición de problemas",
+        "Qué es un algoritmo: entradas, pasos y salidas",
+        "Diagramas de flujo",
+        "Pseudocódigo y variables",
+        "Decisiones y condiciones",
+        "Repetición y contadores",
+        "Prueba y corrección de algoritmos"
+      ]
+    },
+    {
+      "slug": "realidad-nacional-latinoamericana",
+      "title": "Realidad Nacional y Latinoamericana",
+      "classes": [
+        "Territorio, población y diversidad cultural",
+        "Formación histórica del Perú y América Latina",
+        "Estado, democracia e instituciones",
+        "Economía peruana y sus sectores productivos",
+        "Pobreza, desigualdad y empleo informal",
+        "Educación y salud públicas",
+        "Ambiente, recursos naturales y conflictos sociales",
+        "Corrupción y ética pública",
+        "Integración regional y comercio exterior",
+        "Brecha digital y tecnología para el desarrollo"
+      ]
+    },
+    {
+      "slug": "desarrollo-personal-etica",
+      "title": "Desarrollo Personal y Ética",
+      "classes": [
+        "Autoconocimiento y proyecto de vida",
+        "Gestión del tiempo en estudios virtuales",
+        "Técnicas de estudio y aprendizaje autónomo",
+        "Manejo del estrés y bienestar",
+        "Inteligencia emocional",
+        "Comunicación asertiva y resolución de conflictos",
+        "Fundamentos de la ética",
+        "Dilemas éticos y toma de decisiones",
+        "Integridad académica y uso responsable de la IA",
+        "Ciudadanía y responsabilidad social"
+      ]
+    },
+    {
+      "slug": "calculo-diferencial",
+      "title": "Cálculo Diferencial",
+      "classes": [
+        "Límites: idea intuitiva y cálculo",
+        "Límites laterales, infinitos y al infinito",
+        "Continuidad de funciones",
+        "La derivada como razón de cambio",
+        "Reglas de derivación",
+        "Regla de la cadena y derivación implícita",
+        "Derivadas de funciones trascendentes",
+        "Razones de cambio relacionadas",
+        "Máximos, mínimos y trazado de curvas",
+        "Problemas de optimización"
+      ]
+    },
+    {
+      "slug": "fisica-1",
+      "title": "Física I",
+      "classes": [
+        "Magnitudes, unidades y vectores",
+        "Movimiento en una dimensión",
+        "Movimiento en dos dimensiones",
+        "Leyes de Newton",
+        "Fricción y dinámica circular",
+        "Trabajo y energía cinética",
+        "Energía potencial y conservación",
+        "Cantidad de movimiento y colisiones",
+        "Rotación y torque",
+        "Equilibrio estático y elasticidad"
+      ]
+    },
+    {
+      "slug": "programacion-1-python",
+      "title": "Programación I (Python)",
+      "classes": [
+        "Entorno de trabajo y primer programa",
+        "Variables, tipos de datos y operadores",
+        "Entrada, salida y formato de texto",
+        "Estructuras condicionales",
+        "Bucles for y while",
+        "Funciones y alcance de variables",
+        "Listas y tuplas",
+        "Diccionarios y conjuntos",
+        "Archivos y manejo de excepciones",
+        "Módulos, pruebas y proyecto guiado"
+      ]
+    },
+    {
+      "slug": "algebra-lineal",
+      "title": "Álgebra Lineal",
+      "classes": [
+        "Vectores en el plano y el espacio",
+        "Producto escalar, norma y ángulo",
+        "Matrices y sus operaciones",
+        "Eliminación de Gauss y sistemas lineales",
+        "Matriz inversa y determinantes",
+        "Espacios y subespacios vectoriales",
+        "Base, dimensión y rango",
+        "Transformaciones lineales",
+        "Valores y vectores propios",
+        "Diagonalización y aplicaciones"
+      ]
+    },
+    {
+      "slug": "metodologia-investigacion",
+      "title": "Metodología de la Investigación",
+      "classes": [
+        "Ciencia, conocimiento e investigación",
+        "Planteamiento del problema",
+        "Preguntas, objetivos y justificación",
+        "Revisión de la literatura",
+        "Marco teórico y antecedentes",
+        "Hipótesis y variables",
+        "Enfoques y diseños de investigación",
+        "Población, muestra e instrumentos",
+        "Análisis y presentación de resultados",
+        "El proyecto de investigación y su ética"
+      ]
+    },
+    {
+      "slug": "ingles-tecnico-1",
+      "title": "Inglés Técnico I",
+      "classes": [
+        "Presentarse en un entorno profesional",
+        "Presente simple y descripción de procesos",
+        "Vocabulario de computación y herramientas",
+        "Números, unidades y mediciones en inglés",
+        "Lectura de instrucciones y manuales",
+        "Imperativos y normas de seguridad",
+        "Pasado simple para reportar incidentes",
+        "Comparar productos y tecnologías",
+        "Correos electrónicos profesionales",
+        "Comprensión de videos técnicos cortos"
+      ]
+    },
+    {
+      "slug": "calculo-integral",
+      "title": "Cálculo Integral",
+      "classes": [
+        "Antiderivadas e integral indefinida",
+        "Sumas de Riemann e integral definida",
+        "Teorema fundamental del cálculo",
+        "Integración por sustitución",
+        "Integración por partes",
+        "Fracciones parciales e integrales trigonométricas",
+        "Áreas entre curvas",
+        "Volúmenes de sólidos de revolución",
+        "Integrales impropias",
+        "Sucesiones, series y polinomios de Taylor"
+      ]
+    },
+    {
+      "slug": "fisica-2",
+      "title": "Física II (Electricidad y Magnetismo)",
+      "classes": [
+        "Carga eléctrica y ley de Coulomb",
+        "Campo eléctrico",
+        "Ley de Gauss",
+        "Potencial eléctrico",
+        "Capacitancia y dieléctricos",
+        "Corriente, resistencia y ley de Ohm",
+        "Circuitos de corriente continua y leyes de Kirchhoff",
+        "Campo magnético y fuerza magnética",
+        "Inducción electromagnética",
+        "Ondas electromagnéticas y ecuaciones de Maxwell"
+      ]
+    },
+    {
+      "slug": "programacion-2-estructuras-datos",
+      "title": "Programación II (Estructuras de Datos)",
+      "classes": [
+        "Clases y objetos",
+        "Herencia, composición y polimorfismo",
+        "Arreglos y listas enlazadas",
+        "Pilas y colas",
+        "Recursividad",
+        "Árboles binarios de búsqueda",
+        "Montículos y colas de prioridad",
+        "Tablas hash",
+        "Grafos: representación y recorridos",
+        "Pruebas unitarias y control de versiones con Git"
+      ]
+    },
+    {
+      "slug": "matematica-discreta",
+      "title": "Matemática Discreta",
+      "classes": [
+        "Lógica de predicados y cuantificadores",
+        "Métodos de demostración",
+        "Inducción matemática",
+        "Conjuntos, relaciones y funciones",
+        "Relaciones de equivalencia y orden",
+        "Principios de conteo",
+        "Relaciones de recurrencia",
+        "Divisibilidad y aritmética modular",
+        "Teoría de grafos",
+        "Árboles y álgebra booleana"
+      ]
+    },
+    {
+      "slug": "economia-ingenieros",
+      "title": "Economía para Ingenieros",
+      "classes": [
+        "Escasez, costo de oportunidad y decisiones",
+        "Oferta, demanda y equilibrio",
+        "Elasticidad y precios",
+        "Costos de producción y punto de equilibrio",
+        "Estructuras de mercado",
+        "Indicadores macroeconómicos del Perú",
+        "Interés simple y compuesto",
+        "Anualidades y amortización de préstamos",
+        "VAN y TIR",
+        "Evaluación de alternativas de inversión"
+      ]
+    },
+    {
+      "slug": "ingles-tecnico-2",
+      "title": "Inglés Técnico II",
+      "classes": [
+        "Leer documentación técnica y de API",
+        "Voz pasiva en textos científicos",
+        "Presente perfecto para reportar avances",
+        "Condicionales para describir fallas y soluciones",
+        "Resúmenes y abstracts",
+        "Reuniones y videollamadas de equipo",
+        "Describir gráficos y datos",
+        "Redacción de reportes técnicos",
+        "Entrevista laboral en inglés",
+        "Presentación técnica oral"
+      ]
+    },
+    {
+      "slug": "ecuaciones-diferenciales",
+      "title": "Ecuaciones Diferenciales",
+      "classes": [
+        "Conceptos básicos y campos de direcciones",
+        "Ecuaciones separables",
+        "Ecuaciones lineales de primer orden",
+        "Ecuaciones exactas y sustituciones",
+        "Modelos de crecimiento, enfriamiento y mezclas",
+        "Ecuaciones lineales homogéneas de segundo orden",
+        "Coeficientes indeterminados y variación de parámetros",
+        "Vibraciones y circuitos RLC",
+        "Transformada de Laplace",
+        "Sistemas de ecuaciones y métodos numéricos"
+      ]
+    },
+    {
+      "slug": "probabilidad-estadistica",
+      "title": "Probabilidad y Estadística",
+      "classes": [
+        "Estadística descriptiva y gráficos",
+        "Probabilidad: axiomas y conteo",
+        "Probabilidad condicional y teorema de Bayes",
+        "Variables aleatorias y valor esperado",
+        "Distribuciones discretas",
+        "Distribución normal y otras continuas",
+        "Muestreo y teorema del límite central",
+        "Intervalos de confianza",
+        "Pruebas de hipótesis",
+        "Correlación y regresión lineal"
+      ]
+    },
+    {
+      "slug": "bases-datos",
+      "title": "Bases de Datos",
+      "classes": [
+        "Datos, información y sistemas gestores",
+        "Modelo entidad-relación",
+        "Modelo relacional y claves",
+        "Normalización",
+        "SQL: consultas básicas",
+        "SQL: uniones, agrupación y subconsultas",
+        "SQL: definición y modificación de datos",
+        "Transacciones y concurrencia",
+        "Índices y rendimiento",
+        "Seguridad, respaldo y bases NoSQL"
+      ]
+    },
+    {
+      "slug": "algoritmos-complejidad",
+      "title": "Algoritmos y Complejidad",
+      "classes": [
+        "Análisis de algoritmos y notación asintótica",
+        "Recurrencias y teorema maestro",
+        "Algoritmos de búsqueda y ordenamiento",
+        "Divide y vencerás",
+        "Algoritmos voraces",
+        "Programación dinámica",
+        "Vuelta atrás y ramificación y poda",
+        "Caminos mínimos en grafos",
+        "Árboles de expansión y flujo máximo",
+        "Clases P, NP y NP-completitud"
+      ]
+    },
+    {
+      "slug": "gestion-proyectos",
+      "title": "Gestión de Proyectos",
+      "classes": [
+        "El proyecto y su ciclo de vida",
+        "Acta de constitución e interesados",
+        "Alcance y estructura de desglose del trabajo",
+        "Cronograma y ruta crítica",
+        "Presupuesto y control de costos",
+        "Gestión de riesgos",
+        "Calidad y adquisiciones",
+        "Marcos ágiles: Scrum y Kanban",
+        "Seguimiento con valor ganado",
+        "Cierre y lecciones aprendidas"
+      ]
+    },
+    {
+      "slug": "ciberseguridad-fundamental",
+      "title": "Ciberseguridad Fundamental",
+      "classes": [
+        "Confidencialidad, integridad y disponibilidad",
+        "Amenazas, vulnerabilidades y riesgo",
+        "Ingeniería social y phishing",
+        "Contraseñas, autenticación y control de acceso",
+        "Fundamentos de criptografía aplicada",
+        "Seguridad en redes y firewalls",
+        "Seguridad de aplicaciones web",
+        "Protección de datos personales: Ley 29733",
+        "Respuesta a incidentes y copias de respaldo",
+        "Gestión de la seguridad con ISO 27001"
+      ]
+    },
+    {
+      "slug": "seminario-tesis-1",
+      "title": "Seminario de Tesis I",
+      "classes": [
+        "Elección y delimitación del tema",
+        "Búsqueda sistemática de literatura",
+        "Estado del arte y vacío de investigación",
+        "Formulación del problema",
+        "Objetivos e hipótesis",
+        "Justificación y viabilidad",
+        "Marco teórico",
+        "Diseño metodológico",
+        "Cronograma, presupuesto y ética",
+        "Sustentación del plan de tesis"
+      ]
+    },
+    {
+      "slug": "seminario-tesis-2",
+      "title": "Seminario de Tesis II",
+      "classes": [
+        "Revisión del plan de tesis aprobado",
+        "Construcción y validación de instrumentos",
+        "Desarrollo de la solución propuesta",
+        "Recolección de datos",
+        "Procesamiento y control de calidad de datos",
+        "Análisis de resultados",
+        "Discusión frente a los antecedentes",
+        "Conclusiones y recomendaciones",
+        "Redacción y revisión de similitud",
+        "Presustentación"
+      ]
+    },
+    {
+      "slug": "practicas-preprofesionales-1",
+      "title": "Prácticas Preprofesionales I",
+      "classes": [
+        "Búsqueda de prácticas, CV y portafolio",
+        "Convenio y marco legal de las prácticas",
+        "Inducción a la organización",
+        "Diagnóstico del área de trabajo",
+        "Plan de prácticas y objetivos",
+        "Registro de actividades y evidencias",
+        "Comunicación con el supervisor",
+        "Identificación de una oportunidad de mejora",
+        "Autoevaluación de competencias",
+        "Informe parcial de prácticas"
+      ]
+    },
+    {
+      "slug": "tesis-suficiencia-profesional",
+      "title": "Tesis / Trabajo de Suficiencia Profesional",
+      "classes": [
+        "Ajuste final del problema y los objetivos",
+        "Consolidación del marco teórico",
+        "Validación de la metodología",
+        "Cierre del desarrollo o experimento",
+        "Verificación estadística o técnica de resultados",
+        "Redacción de resultados y discusión",
+        "Conclusiones, límites y trabajo futuro",
+        "Corrección de estilo y formato",
+        "Preparación de la sustentación",
+        "Simulacro de defensa ante jurado"
+      ]
+    },
+    {
+      "slug": "practicas-preprofesionales-2",
+      "title": "Prácticas Preprofesionales II",
+      "classes": [
+        "Definición del proyecto de mejora",
+        "Línea base e indicadores",
+        "Diseño de la solución",
+        "Aprobación y gestión de interesados",
+        "Implementación: primera etapa",
+        "Implementación: segunda etapa",
+        "Pruebas y ajuste con usuarios",
+        "Medición del impacto",
+        "Transferencia y documentación",
+        "Informe final y presentación"
+      ]
+    },
+    {
+      "slug": "deontologia-profesional",
+      "title": "Deontología Profesional",
+      "classes": [
+        "Moral, ética y deontología",
+        "Códigos de ética de la ingeniería",
+        "Responsabilidad civil y penal del profesional",
+        "Conflictos de interés y corrupción",
+        "Secreto profesional y protección de datos",
+        "Propiedad intelectual y software",
+        "Seguridad pública y deber de advertir",
+        "Ética de los sistemas autónomos",
+        "Relación con clientes, colegas y Estado",
+        "Análisis de casos y compromiso profesional"
+      ]
+    },
+    {
+      "slug": "fundamentos-ia",
+      "title": "Fundamentos de Inteligencia Artificial",
+      "generate": true,
+      "classes": [
+        "Historia y ramas de la IA",
+        "Agentes inteligentes y entornos",
+        "Búsqueda no informada",
+        "Búsqueda informada y A*",
+        "Juegos y búsqueda adversaria",
+        "Problemas de satisfacción de restricciones",
+        "Representación del conocimiento y lógica",
+        "Razonamiento con incertidumbre y redes bayesianas",
+        "Panorama del aprendizaje automático",
+        "Casos de IA en empresas latinoamericanas"
+      ]
+    },
+    {
+      "slug": "aprendizaje-automatico-1",
+      "title": "Aprendizaje Automático I",
+      "classes": [
+        "Tipos de aprendizaje y flujo de trabajo",
+        "Preparación de datos y variables",
+        "Regresión lineal y descenso de gradiente",
+        "Regularización y sobreajuste",
+        "Regresión logística",
+        "Métricas de clasificación",
+        "Validación cruzada y selección de modelos",
+        "Árboles de decisión",
+        "k vecinos y Bayes ingenuo",
+        "Agrupamiento con k-means"
+      ]
+    },
+    {
+      "slug": "ingenieria-datos",
+      "title": "Ingeniería de Datos",
+      "classes": [
+        "Ciclo de vida del dato y arquitecturas",
+        "Fuentes de datos y formatos",
+        "Extracción por API y archivos",
+        "Limpieza y transformación",
+        "Procesos ETL y ELT",
+        "Modelado dimensional y almacén de datos",
+        "Lagos de datos y formatos columnares",
+        "Procesamiento distribuido con Spark",
+        "Orquestación y flujos en tiempo real",
+        "Calidad, linaje y gobierno de datos"
+      ]
+    },
+    {
+      "slug": "optimizacion",
+      "title": "Optimización",
+      "classes": [
+        "Formulación de modelos de optimización",
+        "Programación lineal y método gráfico",
+        "Método simplex",
+        "Dualidad y análisis de sensibilidad",
+        "Transporte y asignación",
+        "Programación entera",
+        "Optimización no lineal sin restricciones",
+        "Condiciones de Karush-Kuhn-Tucker",
+        "Metaheurísticas",
+        "Optimización con Python en casos de empresa"
+      ]
+    },
+    {
+      "slug": "procesos-negocio-erp",
+      "title": "Procesos de Negocio y ERP",
+      "classes": [
+        "La empresa vista como procesos",
+        "Modelado con BPMN",
+        "Indicadores de proceso",
+        "Análisis y rediseño de procesos",
+        "Qué es un ERP y sus módulos",
+        "Ventas y relación con clientes",
+        "Compras, inventario y logística",
+        "Contabilidad y facturación electrónica SUNAT",
+        "Implantación de un ERP en una pyme",
+        "Automatización de procesos con RPA"
+      ]
+    },
+    {
+      "slug": "visualizacion-datos",
+      "title": "Visualización de Datos",
+      "classes": [
+        "Percepción visual y propósito del gráfico",
+        "Elección del tipo de gráfico",
+        "Color, escala y accesibilidad",
+        "Gráficos con Python",
+        "Visualización de series de tiempo",
+        "Mapas y datos geográficos",
+        "Tableros de control en herramientas BI",
+        "Narrativa con datos",
+        "Gráficos engañosos y cómo evitarlos",
+        "Diseño de un tablero gerencial"
+      ]
+    },
+    {
+      "slug": "aprendizaje-automatico-2",
+      "title": "Aprendizaje Automático II",
+      "classes": [
+        "Ensambles: bagging y bosques aleatorios",
+        "Boosting y XGBoost",
+        "Máquinas de vectores de soporte",
+        "Reducción de dimensionalidad con PCA",
+        "Agrupamiento jerárquico y por densidad",
+        "Detección de anomalías",
+        "Series de tiempo y pronóstico",
+        "Datos desbalanceados",
+        "Ajuste de hiperparámetros",
+        "Interpretabilidad con SHAP y LIME"
+      ]
+    },
+    {
+      "slug": "aprendizaje-profundo",
+      "title": "Aprendizaje Profundo",
+      "classes": [
+        "Del perceptrón a la red multicapa",
+        "Retropropagación",
+        "Optimizadores y tasa de aprendizaje",
+        "Regularización, dropout y normalización",
+        "Redes convolucionales",
+        "Transferencia de aprendizaje",
+        "Redes recurrentes y LSTM",
+        "Atención y transformadores",
+        "Autocodificadores y modelos generativos",
+        "Entrenamiento y despliegue con PyTorch"
+      ]
+    },
+    {
+      "slug": "procesamiento-lenguaje-natural",
+      "title": "Procesamiento de Lenguaje Natural",
+      "classes": [
+        "Texto como dato: limpieza y tokenización",
+        "Bolsa de palabras y TF-IDF",
+        "Vectores de palabras",
+        "Clasificación de texto y sentimiento",
+        "Reconocimiento de entidades",
+        "Modelos de secuencia",
+        "Transformadores y BERT",
+        "Búsqueda semántica",
+        "Resumen y traducción automática",
+        "PLN en español y lenguas originarias"
+      ]
+    },
+    {
+      "slug": "nube-mlops",
+      "title": "Nube y MLOps",
+      "classes": [
+        "Modelos de servicio en la nube",
+        "Cómputo, almacenamiento y redes",
+        "Contenedores con Docker",
+        "APIs para servir modelos",
+        "Versionado de datos y modelos",
+        "Integración y entrega continuas",
+        "Registro de experimentos",
+        "Monitoreo y deriva de modelos",
+        "Reentrenamiento automático",
+        "Costos y seguridad en la nube"
+      ]
+    },
+    {
+      "slug": "analitica-empresarial",
+      "title": "Analítica Empresarial",
+      "classes": [
+        "Analítica descriptiva, predictiva y prescriptiva",
+        "Preguntas de negocio e indicadores",
+        "Segmentación de clientes",
+        "Fuga y valor de vida del cliente",
+        "Análisis de canasta de compra",
+        "Pronóstico de demanda",
+        "Experimentos y pruebas A/B",
+        "Precios y rentabilidad",
+        "Retorno de un proyecto de analítica",
+        "Presentación de hallazgos a gerencia"
+      ]
+    },
+    {
+      "slug": "taller-integracion-1-iae",
+      "title": "Taller de Integración I: Solución de Datos para una Pyme",
+      "classes": [
+        "Selección de la pyme y del problema",
+        "Entrevistas y requerimientos",
+        "Inventario y calidad de los datos",
+        "Diseño de la solución",
+        "Preparación del conjunto de datos",
+        "Modelo base",
+        "Mejora y validación del modelo",
+        "Tablero o API de resultados",
+        "Prueba con usuarios",
+        "Informe y demostración"
+      ]
+    },
+    {
+      "slug": "modelos-lenguaje-agentes",
+      "title": "Modelos de Lenguaje y Agentes de IA",
+      "classes": [
+        "Cómo funcionan los modelos de lenguaje",
+        "Diseño de instrucciones",
+        "Salidas estructuradas y uso de herramientas",
+        "Generación aumentada con recuperación",
+        "Ajuste fino y adaptación",
+        "Arquitectura de agentes",
+        "Memoria y planificación en agentes",
+        "Evaluación de aplicaciones con LLM",
+        "Seguridad e inyección de instrucciones",
+        "Costos, latencia y puesta en producción"
+      ]
+    },
+    {
+      "slug": "vision-computadora",
+      "title": "Visión por Computadora",
+      "classes": [
+        "Formación y representación de imágenes",
+        "Filtros y detección de bordes",
+        "Características y correspondencia",
+        "Clasificación de imágenes con CNN",
+        "Detección de objetos",
+        "Segmentación semántica y de instancias",
+        "Reconocimiento óptico de caracteres",
+        "Análisis de video y seguimiento",
+        "Transformadores visuales y modelos multimodales",
+        "Visión en agro, retail y minería"
+      ]
+    },
+    {
+      "slug": "sistemas-recomendacion",
+      "title": "Sistemas de Recomendación",
+      "classes": [
+        "Problema de recomendación y datos de interacción",
+        "Recomendación por popularidad y contenido",
+        "Filtrado colaborativo por vecindad",
+        "Factorización de matrices",
+        "Retroalimentación implícita",
+        "Modelos híbridos y contextuales",
+        "Recomendación con redes neuronales",
+        "Métricas de ordenamiento y diversidad",
+        "Arranque en frío y sesgos",
+        "Recomendador para comercio electrónico"
+      ]
+    },
+    {
+      "slug": "ia-finanzas-riesgo",
+      "title": "IA para Finanzas y Riesgo",
+      "classes": [
+        "Datos y productos financieros",
+        "Puntaje de crédito",
+        "Inclusión financiera y datos alternativos",
+        "Detección de fraude",
+        "Prevención del lavado de activos",
+        "Series financieras y volatilidad",
+        "Riesgo de mercado y valor en riesgo",
+        "Optimización de portafolios",
+        "Explicabilidad y regulación de la SBS",
+        "Validación y gobierno de modelos de riesgo"
+      ]
+    },
+    {
+      "slug": "etica-regulacion-ia-latam",
+      "title": "Ética, Regulación y Gobierno de la IA en LATAM",
+      "classes": [
+        "Principios de una IA confiable",
+        "Sesgo y discriminación algorítmica",
+        "Transparencia y explicabilidad",
+        "Privacidad y datos personales",
+        "Ley peruana de IA: Ley 31814",
+        "Regulación de IA en Brasil, Chile y Colombia",
+        "Reglamento europeo de IA y su alcance",
+        "Evaluación de impacto algorítmico",
+        "Gobierno de IA en la empresa",
+        "Auditoría de un sistema de IA"
+      ]
+    },
+    {
+      "slug": "electivo-1-iae-marketing-ia",
+      "title": "Electivo I: IA Generativa para Marketing y Contenido",
+      "classes": [
+        "Panorama de la IA generativa",
+        "Marca, público y tono",
+        "Generación de textos comerciales",
+        "Generación y edición de imágenes",
+        "Audio y video sintéticos",
+        "Personalización de campañas",
+        "Atención al cliente con asistentes",
+        "Derechos de autor y transparencia",
+        "Medición de resultados",
+        "Campaña completa asistida por IA"
+      ]
+    },
+    {
+      "slug": "ia-cadena-suministro-agro",
+      "title": "IA para Cadena de Suministro y Agro",
+      "classes": [
+        "Cadena de suministro y puntos de decisión",
+        "Pronóstico de demanda e inventarios",
+        "Ruteo de vehículos",
+        "Gestión inteligente de almacenes",
+        "Trazabilidad de productos",
+        "Agricultura de precisión y sensores",
+        "Imágenes satelitales y drones",
+        "Predicción de rendimiento de cultivos",
+        "Detección de plagas y enfermedades",
+        "Caso: agroexportación peruana"
+      ]
+    },
+    {
+      "slug": "transformacion-digital-pymes",
+      "title": "Transformación Digital de Pymes",
+      "classes": [
+        "La pyme latinoamericana y su madurez digital",
+        "Diagnóstico digital",
+        "Estrategia y modelo de negocio digital",
+        "Presencia y comercio electrónico",
+        "Pagos digitales y facturación",
+        "Automatización de bajo costo",
+        "Datos para decidir en la pyme",
+        "Ciberseguridad para pymes",
+        "Financiamiento y programas de apoyo",
+        "Hoja de ruta de transformación"
+      ]
+    },
+    {
+      "slug": "seguridad-sistemas-ia",
+      "title": "Seguridad de Sistemas de IA",
+      "classes": [
+        "Superficie de ataque de un sistema de IA",
+        "Ejemplos adversarios",
+        "Envenenamiento de datos",
+        "Extracción e inversión de modelos",
+        "Privacidad diferencial y aprendizaje federado",
+        "Inyección de instrucciones en LLM",
+        "Seguridad de la cadena de suministro de modelos",
+        "Pruebas de equipo rojo",
+        "Monitoreo y respuesta a incidentes de IA",
+        "Marcos de riesgo: NIST AI RMF e ISO 42001"
+      ]
+    },
+    {
+      "slug": "arquitectura-soluciones-ia",
+      "title": "Arquitectura de Soluciones de IA",
+      "classes": [
+        "Del problema de negocio a la arquitectura",
+        "Requisitos no funcionales",
+        "Patrones de integración y API",
+        "Arquitecturas por lotes y en línea",
+        "Arquitectura de datos para IA",
+        "Arquitecturas con LLM y RAG",
+        "Escalabilidad y tolerancia a fallos",
+        "Observabilidad",
+        "Construir, comprar o integrar",
+        "Documentación y defensa de la arquitectura"
+      ]
+    },
+    {
+      "slug": "electivo-2-iae-ia-borde",
+      "title": "Electivo II: IA en el Borde y Dispositivos Móviles",
+      "classes": [
+        "Por qué llevar la IA al borde",
+        "Hardware para inferencia local",
+        "Compresión y poda de modelos",
+        "Cuantización",
+        "Destilación de conocimiento",
+        "Formatos y motores de inferencia",
+        "Modelos en Android",
+        "Modelos en microcontroladores",
+        "Consumo de energía y latencia",
+        "Aplicación sin conexión para zonas rurales"
+      ]
+    },
+    {
+      "slug": "emprendimiento-tecnologico",
+      "title": "Emprendimiento Tecnológico",
+      "classes": [
+        "Oportunidades y problemas que valen la pena",
+        "Descubrimiento de clientes",
+        "Propuesta de valor",
+        "Modelo de negocio",
+        "Producto mínimo viable",
+        "Métricas de una startup",
+        "Precios y ventas iniciales",
+        "Finanzas y proyecciones",
+        "Constitución legal e inversión en el Perú",
+        "Presentación a inversionistas"
+      ]
+    },
+    {
+      "slug": "gestion-cambio-adopcion-ia",
+      "title": "Gestión del Cambio y Adopción de IA",
+      "classes": [
+        "Por qué fracasan los proyectos de IA",
+        "Modelos de gestión del cambio",
+        "Mapa de interesados y resistencias",
+        "Cultura de datos",
+        "Rediseño de puestos y tareas",
+        "Capacitación y nuevas competencias",
+        "Comunicación del cambio",
+        "Pilotos y escalamiento",
+        "Medición de la adopción y del valor",
+        "Plan de adopción para una empresa real"
+      ]
+    },
+    {
+      "slug": "proyecto-integrador-iae",
+      "title": "Proyecto Integrador: IA para la Empresa",
+      "classes": [
+        "Conformación del equipo y elección del cliente",
+        "Problema, alcance y criterios de éxito",
+        "Plan del proyecto y riesgos",
+        "Arquitectura de la solución",
+        "Datos: obtención y preparación",
+        "Desarrollo del modelo o agente",
+        "Integración con los sistemas del cliente",
+        "Evaluación técnica, ética y de negocio",
+        "Despliegue y capacitación",
+        "Presentación al cliente y cierre"
+      ]
+    },
+    {
+      "slug": "electivo-3-iae-sector-publico",
+      "title": "Electivo III: IA en el Sector Público",
+      "classes": [
+        "Estado digital y gobierno de datos",
+        "Datos abiertos",
+        "Atención ciudadana con asistentes",
+        "IA en salud pública",
+        "IA en educación",
+        "Detección de anomalías en compras públicas",
+        "Gestión tributaria y presupuestal con datos",
+        "Contratación pública de soluciones de IA",
+        "Riesgos y derechos ciudadanos",
+        "Diseño de un servicio público con IA"
+      ]
+    },
+    {
+      "slug": "circuitos-electricos-electronicos",
+      "title": "Circuitos Eléctricos y Electrónicos",
+      "generate": true,
+      "classes": [
+        "Magnitudes y elementos de circuito",
+        "Análisis de nodos y mallas",
+        "Teoremas de Thévenin y Norton",
+        "Respuesta transitoria RC y RL",
+        "Corriente alterna y fasores",
+        "Potencia y sistemas trifásicos",
+        "Diodos y rectificadores",
+        "Transistores como interruptor y amplificador",
+        "Amplificadores operacionales",
+        "Fuentes de alimentación y medición en laboratorio"
+      ]
+    },
+    {
+      "slug": "mecanica-ingenieros",
+      "title": "Mecánica para Ingenieros",
+      "classes": [
+        "Fuerzas y equilibrio de partículas",
+        "Momentos y equilibrio de cuerpos rígidos",
+        "Armaduras y estructuras simples",
+        "Centroides y momentos de inercia",
+        "Esfuerzo y deformación",
+        "Flexión y torsión",
+        "Cinemática de cuerpos rígidos",
+        "Dinámica de cuerpos rígidos",
+        "Mecanismos y transmisión de potencia",
+        "Selección de elementos de máquinas"
+      ]
+    },
+    {
+      "slug": "dibujo-cad",
+      "title": "Dibujo y Diseño Asistido (CAD)",
+      "classes": [
+        "Normas de dibujo técnico",
+        "Proyecciones y vistas",
+        "Cortes y secciones",
+        "Acotado y tolerancias",
+        "Croquis paramétrico en CAD",
+        "Modelado de piezas 3D",
+        "Ensamblajes",
+        "Planos de fabricación",
+        "Análisis básico por elementos finitos",
+        "Diseño para impresión 3D"
+      ]
+    },
+    {
+      "slug": "sistemas-digitales",
+      "title": "Sistemas Digitales",
+      "classes": [
+        "Sistemas numéricos y códigos",
+        "Compuertas y álgebra de Boole",
+        "Simplificación con mapas de Karnaugh",
+        "Circuitos combinacionales",
+        "Sumadores, multiplexores y decodificadores",
+        "Biestables y registros",
+        "Contadores",
+        "Máquinas de estados finitos",
+        "Memorias y lógica programable",
+        "Introducción a VHDL y FPGA"
+      ]
+    },
+    {
+      "slug": "termodinamica-aplicada",
+      "title": "Termodinámica Aplicada",
+      "classes": [
+        "Sistemas, propiedades y temperatura",
+        "Sustancias puras y tablas de vapor",
+        "Primera ley en sistemas cerrados",
+        "Primera ley en volúmenes de control",
+        "Segunda ley y entropía",
+        "Ciclos de potencia",
+        "Refrigeración y bombas de calor",
+        "Conducción de calor",
+        "Convección y radiación",
+        "Eficiencia energética en planta"
+      ]
+    },
+    {
+      "slug": "materiales-industriales",
+      "title": "Materiales Industriales",
+      "classes": [
+        "Estructura atómica y cristalina",
+        "Propiedades mecánicas y ensayos",
+        "Diagramas de fase",
+        "Aceros y fundiciones",
+        "Tratamientos térmicos",
+        "Aleaciones no ferrosas",
+        "Polímeros",
+        "Cerámicos y materiales compuestos",
+        "Corrosión y desgaste",
+        "Selección de materiales"
+      ]
+    },
+    {
+      "slug": "control-automatico",
+      "title": "Control Automático",
+      "classes": [
+        "Sistemas de lazo abierto y cerrado",
+        "Modelado y función de transferencia",
+        "Diagramas de bloques",
+        "Respuesta en el tiempo",
+        "Estabilidad y criterio de Routh",
+        "Error en estado estacionario",
+        "Lugar de las raíces",
+        "Respuesta en frecuencia",
+        "Sintonía de controladores PID",
+        "Espacio de estados y control digital"
+      ]
+    },
+    {
+      "slug": "microcontroladores-embebidos",
+      "title": "Microcontroladores y Sistemas Embebidos",
+      "classes": [
+        "Arquitectura de un microcontrolador",
+        "Entradas y salidas digitales",
+        "Interrupciones",
+        "Temporizadores y PWM",
+        "Conversión analógica a digital",
+        "Comunicación UART, SPI e I2C",
+        "Conexión WiFi y Bluetooth",
+        "Sistemas operativos de tiempo real",
+        "Bajo consumo y confiabilidad",
+        "Diseño de un sistema embebido completo"
+      ]
+    },
+    {
+      "slug": "sensores-actuadores",
+      "title": "Sensores y Actuadores",
+      "classes": [
+        "Características de un sistema de medición",
+        "Sensores de temperatura y presión",
+        "Sensores de posición y velocidad",
+        "Sensores de fuerza y proximidad",
+        "Acondicionamiento de señales",
+        "Motores de corriente continua",
+        "Motores paso a paso y servomotores",
+        "Motores de inducción y variadores",
+        "Calibración e incertidumbre",
+        "Selección de sensores y actuadores"
+      ]
+    },
+    {
+      "slug": "cinematica-robots",
+      "title": "Cinemática de Robots",
+      "classes": [
+        "Morfología y tipos de robots",
+        "Posición, orientación y matrices de rotación",
+        "Transformaciones homogéneas",
+        "Parámetros de Denavit-Hartenberg",
+        "Cinemática directa",
+        "Cinemática inversa",
+        "Jacobiano y velocidades",
+        "Singularidades y espacio de trabajo",
+        "Planificación de trayectorias",
+        "Simulación de un brazo robótico"
+      ]
+    },
+    {
+      "slug": "neumatica-hidraulica",
+      "title": "Neumática e Hidráulica",
+      "classes": [
+        "Fundamentos de fluidos y presión",
+        "Producción y tratamiento de aire comprimido",
+        "Cilindros y válvulas neumáticas",
+        "Circuitos neumáticos básicos",
+        "Secuencias y método cascada",
+        "Electroneumática",
+        "Bombas y actuadores hidráulicos",
+        "Circuitos hidráulicos",
+        "Mantenimiento y detección de fallas",
+        "Eficiencia y seguridad en sistemas de fluidos"
+      ]
+    },
+    {
+      "slug": "taller-integracion-1-ira",
+      "title": "Taller de Integración I: Prototipo Mecatrónico",
+      "classes": [
+        "Definición del reto y requisitos",
+        "Investigación de soluciones existentes",
+        "Concepto y selección de la alternativa",
+        "Diseño mecánico",
+        "Diseño electrónico",
+        "Programación del control",
+        "Fabricación del prototipo",
+        "Integración y pruebas",
+        "Costeo del prototipo",
+        "Demostración e informe"
+      ]
+    },
+    {
+      "slug": "dinamica-control-robots",
+      "title": "Dinámica y Control de Robots",
+      "classes": [
+        "Dinámica de manipuladores",
+        "Formulación de Lagrange",
+        "Formulación de Newton-Euler",
+        "Identificación de parámetros",
+        "Control articular independiente",
+        "Control por par calculado",
+        "Control de fuerza e impedancia",
+        "Control adaptativo y robusto",
+        "Control visual",
+        "Simulación dinámica con ROS 2"
+      ]
+    },
+    {
+      "slug": "plc-scada",
+      "title": "Controladores Lógicos (PLC) y SCADA",
+      "classes": [
+        "Arquitectura de un PLC",
+        "Norma IEC 61131-3",
+        "Lenguaje de contactos",
+        "Temporizadores y contadores",
+        "Programación secuencial con Grafcet",
+        "Señales analógicas y PID en PLC",
+        "Redes industriales: Modbus y Profinet",
+        "Interfaces hombre-máquina",
+        "Sistemas SCADA",
+        "Ciberseguridad industrial"
+      ]
+    },
+    {
+      "slug": "vision-artificial-industrial",
+      "title": "Visión Artificial Industrial",
+      "classes": [
+        "Componentes de un sistema de visión",
+        "Iluminación y óptica",
+        "Procesamiento de imágenes",
+        "Segmentación y análisis de formas",
+        "Medición y calibración de cámara",
+        "Inspección de defectos",
+        "Lectura de códigos y caracteres",
+        "Aprendizaje profundo para inspección",
+        "Visión 3D y guiado de robots",
+        "Integración con la línea de producción"
+      ]
+    },
+    {
+      "slug": "manufactura-cam-cnc",
+      "title": "Manufactura Asistida (CAM/CNC)",
+      "classes": [
+        "Procesos de mecanizado",
+        "Herramientas y parámetros de corte",
+        "Máquinas CNC y sistemas de coordenadas",
+        "Código G: movimientos básicos",
+        "Ciclos fijos y subprogramas",
+        "Del CAD al CAM",
+        "Estrategias de desbaste y acabado",
+        "Simulación y posprocesado",
+        "Manufactura aditiva",
+        "Metrología y control de calidad"
+      ]
+    },
+    {
+      "slug": "iot-industrial",
+      "title": "IoT Industrial",
+      "classes": [
+        "Industria 4.0 y arquitectura IIoT",
+        "Sensores conectados y pasarelas",
+        "Protocolos MQTT y OPC UA",
+        "Redes inalámbricas industriales",
+        "Computación en el borde",
+        "Almacenamiento de series de tiempo",
+        "Tableros de monitoreo",
+        "Mantenimiento predictivo",
+        "Seguridad en IIoT",
+        "Caso: monitoreo de una planta"
+      ]
+    },
+    {
+      "slug": "electivo-1-ira-drones",
+      "title": "Electivo I: Drones y Vehículos Aéreos no Tripulados",
+      "classes": [
+        "Tipos de drones y aplicaciones",
+        "Principios de vuelo",
+        "Componentes y armado",
+        "Control de estabilidad",
+        "Navegación y planificación de misión",
+        "Normativa de la DGAC",
+        "Fotogrametría",
+        "Drones en agricultura",
+        "Inspección de minas e infraestructura",
+        "Misión simulada completa"
+      ]
+    },
+    {
+      "slug": "robotica-movil-autonoma",
+      "title": "Robótica Móvil y Autónoma",
+      "classes": [
+        "Locomoción y modelos cinemáticos",
+        "Odometría y sensores inerciales",
+        "LIDAR y cámaras de profundidad",
+        "Localización probabilística",
+        "Filtro de Kalman y de partículas",
+        "Construcción de mapas y SLAM",
+        "Planificación de rutas",
+        "Evasión de obstáculos",
+        "Navegación con ROS 2",
+        "Flotas de robots en almacenes"
+      ]
+    },
+    {
+      "slug": "robots-colaborativos-celdas",
+      "title": "Robots Colaborativos y Celdas Robotizadas",
+      "classes": [
+        "Robots industriales y colaborativos",
+        "Programación de robots industriales",
+        "Herramientas y efectores finales",
+        "Diseño de la distribución de una celda",
+        "Sincronización con transportadores",
+        "Paletizado y manipulación",
+        "Soldadura y ensamblaje robotizados",
+        "Evaluación de riesgos en celdas",
+        "Tiempo de ciclo y productividad",
+        "Puesta en marcha de una celda"
+      ]
+    },
+    {
+      "slug": "gemelos-digitales-simulacion",
+      "title": "Gemelos Digitales y Simulación",
+      "classes": [
+        "Modelos, simulación y gemelo digital",
+        "Simulación de eventos discretos",
+        "Modelado de una línea de producción",
+        "Análisis estadístico de resultados",
+        "Simulación de robots y celdas",
+        "Conexión del modelo con datos reales",
+        "Puesta en marcha virtual",
+        "Optimización con simulación",
+        "Gemelos para mantenimiento",
+        "Caso: gemelo de una planta de alimentos"
+      ]
+    },
+    {
+      "slug": "seguridad-industrial-normativa",
+      "title": "Seguridad Industrial y Normativa",
+      "classes": [
+        "Fundamentos de seguridad y salud en el trabajo",
+        "Ley 29783 y su reglamento",
+        "Identificación de peligros y evaluación de riesgos",
+        "Riesgos mecánicos y resguardos",
+        "Riesgos eléctricos y bloqueo de energías",
+        "Seguridad de máquinas: ISO 12100 e ISO 13849",
+        "Seguridad de robots: ISO 10218",
+        "Ergonomía e higiene industrial",
+        "Investigación de accidentes",
+        "Plan de seguridad de una planta"
+      ]
+    },
+    {
+      "slug": "electivo-2-ira-robotica-servicio",
+      "title": "Electivo II: Robótica de Servicio y Asistencia",
+      "classes": [
+        "Robots fuera de la fábrica",
+        "Interacción humano-robot",
+        "Robots de logística y reparto",
+        "Robots de limpieza y hotelería",
+        "Robótica médica y de rehabilitación",
+        "Exoesqueletos",
+        "Robots educativos",
+        "Voz y lenguaje en robots",
+        "Ética y aceptación social",
+        "Diseño de un robot de servicio"
+      ]
+    },
+    {
+      "slug": "automatizacion-mineria-agroindustria",
+      "title": "Automatización en Minería y Agroindustria",
+      "classes": [
+        "Procesos mineros y puntos de automatización",
+        "Acarreo autónomo y teleoperación",
+        "Control de chancado y molienda",
+        "Flotación e instrumentación de proceso",
+        "Monitoreo ambiental y de seguridad minera",
+        "Procesos agroindustriales",
+        "Riego automatizado",
+        "Selección y clasificación de fruta",
+        "Cadena de frío y empaque",
+        "Caso integral en el Perú"
+      ]
+    },
+    {
+      "slug": "evaluacion-economica-automatizacion",
+      "title": "Evaluación Económica de la Automatización",
+      "classes": [
+        "Costos de operación manual y automatizada",
+        "Levantamiento de la línea base",
+        "Inversión y costos ocultos",
+        "Ahorros y beneficios",
+        "Flujo de caja del proyecto",
+        "VAN, TIR y periodo de recuperación",
+        "Análisis de sensibilidad y riesgo",
+        "Financiamiento y arrendamiento de equipos",
+        "Impacto laboral y reconversión",
+        "Caso de negocio para gerencia"
+      ]
+    },
+    {
+      "slug": "proyecto-integrador-ira",
+      "title": "Proyecto Integrador: Celda o Línea Automatizada",
+      "classes": [
+        "Conformación del equipo y empresa aliada",
+        "Levantamiento del proceso",
+        "Requisitos y alcance",
+        "Ingeniería conceptual",
+        "Diseño mecánico y eléctrico",
+        "Programación de PLC y robot",
+        "Simulación y puesta en marcha virtual",
+        "Seguridad y evaluación de riesgos",
+        "Evaluación económica",
+        "Presentación y entrega"
+      ]
+    },
+    {
+      "slug": "electivo-3-ira-energias-renovables",
+      "title": "Electivo III: Automatización de Energías Renovables",
+      "classes": [
+        "Matriz energética peruana",
+        "Energía solar fotovoltaica",
+        "Seguidores solares",
+        "Energía eólica",
+        "Almacenamiento y baterías",
+        "Inversores y control de potencia",
+        "Microrredes",
+        "Monitoreo remoto de plantas",
+        "Redes inteligentes",
+        "Diseño de una instalación solar automatizada"
+      ]
+    },
+    {
+      "slug": "fisica-moderna",
+      "title": "Física Moderna",
+      "generate": true,
+      "classes": [
+        "Crisis de la física clásica",
+        "Relatividad especial",
+        "Radiación de cuerpo negro y cuantización",
+        "Efecto fotoeléctrico y fotones",
+        "Modelos atómicos y espectros",
+        "Ondas de materia",
+        "Principio de incertidumbre",
+        "Ecuación de Schrödinger en una dimensión",
+        "Átomo de hidrógeno y espín",
+        "Sólidos, semiconductores y superconductividad"
+      ]
+    },
+    {
+      "slug": "variable-compleja-fourier",
+      "title": "Variable Compleja y Análisis de Fourier",
+      "classes": [
+        "Números complejos y forma polar",
+        "Funciones complejas y analiticidad",
+        "Ecuaciones de Cauchy-Riemann",
+        "Integración compleja",
+        "Series de Laurent y residuos",
+        "Series de Fourier",
+        "Transformada de Fourier",
+        "Convolución y filtrado",
+        "Transformada discreta y FFT",
+        "Espacios de Hilbert y bases ortogonales"
+      ]
+    },
+    {
+      "slug": "arquitectura-computadoras",
+      "title": "Arquitectura de Computadoras",
+      "classes": [
+        "Organización de un computador",
+        "Representación de datos",
+        "Conjunto de instrucciones y ensamblador",
+        "Ruta de datos y control",
+        "Segmentación del procesador",
+        "Jerarquía de memoria y caché",
+        "Memoria virtual",
+        "Entrada y salida",
+        "Paralelismo y procesadores multinúcleo",
+        "GPU y aceleradores"
+      ]
+    },
+    {
+      "slug": "criptografia-clasica",
+      "title": "Criptografía Clásica",
+      "classes": [
+        "Historia y objetivos de la criptografía",
+        "Cifradores históricos y criptoanálisis",
+        "Secreto perfecto y aleatoriedad",
+        "Cifrado simétrico: AES",
+        "Modos de operación y cifrado autenticado",
+        "Funciones hash y códigos de autenticación",
+        "Aritmética modular y grupos",
+        "RSA y factorización",
+        "Diffie-Hellman y curvas elípticas",
+        "Firmas digitales y certificados"
+      ]
+    },
+    {
+      "slug": "investigacion-operaciones",
+      "title": "Investigación de Operaciones",
+      "classes": [
+        "Modelado de decisiones",
+        "Programación lineal",
+        "Método simplex y dualidad",
+        "Transporte y asignación",
+        "Programación entera y binaria",
+        "Optimización en redes",
+        "Teoría de colas",
+        "Cadenas de Markov",
+        "Problemas combinatorios y formulación QUBO",
+        "Caso de decisión en una entidad pública"
+      ]
+    },
+    {
+      "slug": "programacion-cientifica",
+      "title": "Programación Científica",
+      "classes": [
+        "Cálculo numérico y error de redondeo",
+        "Arreglos con NumPy",
+        "Visualización científica",
+        "Raíces de ecuaciones e interpolación",
+        "Integración y derivación numéricas",
+        "Álgebra lineal numérica",
+        "Ecuaciones diferenciales numéricas",
+        "Métodos de Monte Carlo",
+        "Rendimiento y vectorización",
+        "Reproducibilidad y cuadernos científicos"
+      ]
+    },
+    {
+      "slug": "mecanica-cuantica-ingenieros",
+      "title": "Mecánica Cuántica para Ingenieros",
+      "classes": [
+        "Postulados de la mecánica cuántica",
+        "Notación de Dirac",
+        "Operadores y observables",
+        "Medición y probabilidad",
+        "Evolución temporal y hamiltonianos",
+        "Sistemas de dos niveles",
+        "Oscilador armónico cuántico",
+        "Espín y momento angular",
+        "Sistemas compuestos y entrelazamiento",
+        "Matriz densidad y decoherencia"
+      ]
+    },
+    {
+      "slug": "informacion-cuantica-1",
+      "title": "Información Cuántica I",
+      "classes": [
+        "Del bit al cúbit",
+        "Esfera de Bloch",
+        "Compuertas de un cúbit",
+        "Sistemas de varios cúbits",
+        "Compuertas controladas y universalidad",
+        "Circuitos cuánticos",
+        "Entrelazamiento y estados de Bell",
+        "Teorema de no clonación",
+        "Teleportación y codificación superdensa",
+        "Distribución cuántica de claves BB84"
+      ]
+    },
+    {
+      "slug": "redes-protocolos-seguros",
+      "title": "Redes y Protocolos Seguros",
+      "classes": [
+        "Modelos OSI y TCP/IP",
+        "Direccionamiento y enrutamiento",
+        "Transporte y aplicaciones",
+        "Ataques a redes",
+        "Firewalls y detección de intrusos",
+        "Infraestructura de clave pública",
+        "TLS paso a paso",
+        "Redes privadas virtuales e IPsec",
+        "Seguridad inalámbrica y DNS seguro",
+        "Arquitectura de confianza cero"
+      ]
+    },
+    {
+      "slug": "computacion-alto-rendimiento",
+      "title": "Computación de Alto Rendimiento",
+      "classes": [
+        "Arquitecturas paralelas y ley de Amdahl",
+        "Medición de rendimiento",
+        "Memoria compartida con OpenMP",
+        "Sincronización y condiciones de carrera",
+        "Memoria distribuida con MPI",
+        "Comunicación colectiva",
+        "Programación de GPU",
+        "Gestión de trabajos en un clúster",
+        "Simulación de circuitos cuánticos en HPC",
+        "Optimización de un código científico"
+      ]
+    },
+    {
+      "slug": "teoria-computacion",
+      "title": "Teoría de la Computación",
+      "classes": [
+        "Alfabetos, lenguajes y gramáticas",
+        "Autómatas finitos",
+        "Expresiones regulares",
+        "Gramáticas libres de contexto",
+        "Autómatas de pila",
+        "Máquinas de Turing",
+        "Decidibilidad y problema de la parada",
+        "Reducciones",
+        "Clases P, NP y PSPACE",
+        "Computación probabilística y clase BQP"
+      ]
+    },
+    {
+      "slug": "taller-integracion-1-icq",
+      "title": "Taller de Integración I: Diagnóstico Criptográfico",
+      "classes": [
+        "Elección de la organización de estudio",
+        "Marco normativo y alcance",
+        "Inventario de activos y datos",
+        "Inventario de algoritmos y certificados",
+        "Vida útil de los datos y riesgo cuántico",
+        "Herramientas de descubrimiento",
+        "Análisis de brechas",
+        "Priorización de sistemas",
+        "Recomendaciones técnicas",
+        "Informe y presentación"
+      ]
+    },
+    {
+      "slug": "informacion-cuantica-2",
+      "title": "Información Cuántica II",
+      "classes": [
+        "Traza parcial y purificación de estados",
+        "Medidas generalizadas",
+        "Canales cuánticos y ruido",
+        "Fidelidad y distancia entre estados",
+        "Entropía de von Neumann",
+        "Medidas de entrelazamiento",
+        "Capacidad de canales cuánticos",
+        "Desigualdades de Bell",
+        "Redes y repetidores cuánticos",
+        "Tomografía de estados"
+      ]
+    },
+    {
+      "slug": "algoritmos-cuanticos",
+      "title": "Algoritmos Cuánticos",
+      "classes": [
+        "Modelo de consulta y oráculos",
+        "Algoritmos de Deutsch-Jozsa y Bernstein-Vazirani",
+        "Algoritmo de Simon",
+        "Transformada cuántica de Fourier",
+        "Estimación de fase",
+        "Algoritmo de Shor",
+        "Algoritmo de Grover",
+        "Amplificación y estimación de amplitud",
+        "Simulación hamiltoniana",
+        "Algoritmos variacionales"
+      ]
+    },
+    {
+      "slug": "programacion-cuantica",
+      "title": "Programación Cuántica (Qiskit / Cirq)",
+      "classes": [
+        "Entorno de trabajo y primer circuito",
+        "Registros, compuertas y mediciones",
+        "Simuladores con y sin ruido",
+        "Visualización de estados y resultados",
+        "Circuitos parametrizados",
+        "Transpilación y topología del procesador",
+        "Ejecución en hardware en la nube",
+        "Mitigación de errores",
+        "Implementación de Grover y VQE",
+        "El mismo programa en Cirq"
+      ]
+    },
+    {
+      "slug": "criptografia-post-cuantica",
+      "title": "Criptografía Post-cuántica",
+      "classes": [
+        "La amenaza cuántica a la criptografía actual",
+        "Problemas difíciles para computadoras cuánticas",
+        "Retículos y aprendizaje con errores",
+        "ML-KEM: encapsulado de claves",
+        "ML-DSA: firmas con retículos",
+        "SLH-DSA: firmas basadas en hash",
+        "Criptografía basada en códigos",
+        "Esquemas híbridos en TLS",
+        "Canales laterales e implementación segura",
+        "Estándares del NIST y cronograma"
+      ]
+    },
+    {
+      "slug": "optimizacion-cuantica-recocido",
+      "title": "Optimización Cuántica y Recocido",
+      "classes": [
+        "Problemas combinatorios de la industria",
+        "De restricciones a penalizaciones en QUBO",
+        "Modelo de Ising",
+        "Computación adiabática",
+        "Recocido cuántico",
+        "Incrustación en el procesador",
+        "Algoritmo QAOA",
+        "Métodos híbridos",
+        "Comparación con métodos clásicos",
+        "Caso: rutas o carteras de inversión"
+      ]
+    },
+    {
+      "slug": "electivo-1-icq-sensores-cuanticos",
+      "title": "Electivo I: Sensores y Metrología Cuántica",
+      "classes": [
+        "Medir con sistemas cuánticos",
+        "Límite cuántico estándar",
+        "Relojes atómicos",
+        "Interferometría atómica",
+        "Magnetómetros",
+        "Centros de vacancia en diamante",
+        "Gravimetría y exploración minera",
+        "Imagen cuántica y salud",
+        "Navegación sin GPS",
+        "Mercado y madurez tecnológica"
+      ]
+    },
+    {
+      "slug": "aprendizaje-automatico-cuantico",
+      "title": "Aprendizaje Automático Cuántico",
+      "classes": [
+        "Modelos clásicos de referencia",
+        "Codificación de datos en cúbits",
+        "Circuitos variacionales como modelos",
+        "Gradientes en circuitos cuánticos",
+        "Núcleos cuánticos",
+        "Clasificadores cuánticos",
+        "Redes neuronales cuánticas",
+        "Mesetas estériles y entrenabilidad",
+        "Modelos generativos cuánticos",
+        "Comparación honesta con modelos clásicos"
+      ]
+    },
+    {
+      "slug": "correccion-errores-hardware",
+      "title": "Corrección de Errores y Hardware Cuántico",
+      "classes": [
+        "Requisitos de un procesador cuántico",
+        "Cúbits superconductores",
+        "Iones atrapados y átomos neutros",
+        "Fotónica y cúbits de espín",
+        "Fuentes de error y tiempos de coherencia",
+        "Códigos de repetición y de Shor",
+        "Formalismo de estabilizadores",
+        "Código de superficie",
+        "Computación tolerante a fallos",
+        "Hojas de ruta y estimación de recursos"
+      ]
+    },
+    {
+      "slug": "migracion-post-cuantica-estado-banca",
+      "title": "Migración Post-cuántica en el Estado y la Banca",
+      "classes": [
+        "Cosechar hoy y descifrar mañana",
+        "Marco legal y normas aplicables",
+        "Gobierno del programa de migración",
+        "Inventario criptográfico",
+        "Agilidad criptográfica",
+        "Firma digital e identidad en el Estado",
+        "Sistemas de pago y banca",
+        "Proveedores y contratos",
+        "Pilotos, pruebas y despliegue por fases",
+        "Plan de migración de una entidad"
+      ]
+    },
+    {
+      "slug": "simulacion-materiales-quimica",
+      "title": "Simulación Cuántica de Materiales y Química",
+      "classes": [
+        "Por qué simular la naturaleza con cúbits",
+        "Estructura electrónica y Born-Oppenheimer",
+        "Métodos clásicos: Hartree-Fock y DFT",
+        "Segunda cuantización",
+        "Transformación de Jordan-Wigner",
+        "Energía del estado base con VQE",
+        "Estimación de fase en química",
+        "Simulación de sólidos y espines",
+        "Baterías, catalizadores y fertilizantes",
+        "Recursos necesarios y perspectivas"
+      ]
+    },
+    {
+      "slug": "electivo-2-icq-cadena-bloques",
+      "title": "Electivo II: Cadenas de Bloques y Riesgo Cuántico",
+      "classes": [
+        "Fundamentos de cadenas de bloques",
+        "Hash, firmas y árboles de Merkle",
+        "Mecanismos de consenso",
+        "Contratos inteligentes",
+        "Seguridad de contratos",
+        "Casos de uso en Latinoamérica",
+        "Firmas expuestas ante un ataque cuántico",
+        "Cadenas con firmas post-cuánticas",
+        "Regulación de criptoactivos",
+        "Evaluación de un caso real"
+      ]
+    },
+    {
+      "slug": "estrategia-politica-publica-digital",
+      "title": "Estrategia Tecnológica y Política Pública Digital",
+      "classes": [
+        "Prospectiva tecnológica",
+        "Políticas públicas y su ciclo",
+        "Estrategias nacionales de tecnología cuántica",
+        "Ecosistemas de innovación en Latinoamérica",
+        "Soberanía tecnológica",
+        "Gobierno digital en el Perú",
+        "Formación de talento",
+        "Compras públicas de innovación",
+        "Cooperación internacional",
+        "Propuesta de política pública"
+      ]
+    },
+    {
+      "slug": "gestion-riesgo-cuantico",
+      "title": "Gestión de Riesgo Cuántico",
+      "classes": [
+        "Riesgo tecnológico y apetito de riesgo",
+        "Horizonte de la amenaza cuántica",
+        "Teorema de Mosca",
+        "Valoración de activos de información",
+        "Escenarios y modelos de probabilidad",
+        "Impacto financiero y reputacional",
+        "Controles y tratamiento del riesgo",
+        "Riesgo de terceros",
+        "Indicadores y reporte al directorio",
+        "Plan de gestión de riesgo cuántico"
+      ]
+    },
+    {
+      "slug": "proyecto-integrador-icq",
+      "title": "Proyecto Integrador: Solución Cuántica o Post-cuántica",
+      "classes": [
+        "Conformación del equipo y entidad aliada",
+        "Selección del caso de uso",
+        "Estado del arte y viabilidad",
+        "Requisitos y criterios de éxito",
+        "Diseño de la solución",
+        "Implementación en simulador o entorno de prueba",
+        "Comparación con la solución clásica",
+        "Seguridad y riesgos",
+        "Evaluación económica e institucional",
+        "Presentación y cierre"
+      ]
+    },
+    {
+      "slug": "electivo-3-icq-finanzas-cuanticas",
+      "title": "Electivo III: Computación Cuántica en Finanzas",
+      "classes": [
+        "Problemas de cómputo en finanzas",
+        "Modelos estocásticos de precios",
+        "Monte Carlo clásico",
+        "Estimación de amplitud",
+        "Valoración de opciones",
+        "Optimización de carteras",
+        "Análisis de riesgo crediticio",
+        "Detección de fraude con modelos cuánticos",
+        "Ventaja cuántica: evidencia y límites",
+        "Caso de estudio bancario"
+      ]
+    }
+  ]
+}

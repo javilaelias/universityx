@@ -1,0 +1,4 @@
+- [x] 1. `infra/seeds/plan-piloto.json` + `plan-piloto.mjs` (valida y genera `docs/10-malla-carreras.md`).
+- [x] 2. `scripts/generar-clase-cursoapp.mjs`; generar la clase 1 de Matemática Básica.
+- [x] 3. Revisión académica: rehacer cada cálculo y clave de respuesta; corregir y dejar constancia.
+- [x] 4. Ajustar CP2 y CP4 en `cola-trabajo.md`; ESTADO.
