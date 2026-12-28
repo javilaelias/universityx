@@ -24,7 +24,7 @@ Puerta de salida de cada bloque: `/code-review high` (Riesgo novedoso).
 - [x] 3.1–3.3 cerradas en `cp3-web-carreras` (archivado).
 
 ## P4 — datos del piloto
-- [ ] 4.1 `infra/seeds/plan-piloto.json` (§6 y §7) + script `seed:programs` idempotente por `slug`.
+- [x] 4.1 `infra/seeds/plan-piloto.json` (§6 y §7) + script `seed:programs` idempotente por `slug`. Cerrada en `cp4-seed-programs` (archivado).
 - [ ] 4.2 Si la puerta de 2.5 aprobó: generar los 3 cursos de especialidad (C5-1 de cada carrera) en la pila aislada.
 - [ ] 4.3 BD de trabajo: `scripts/backup.sh`, 014 a mano, `seed:programs`, importar los 4 cursos, publicar las 3 carreras; los cursos quedan `in_review` (no se publican hasta el cambio de Android).
 - [ ] 4.4 Humo en la pila aislada (ahí sí se publica 1 curso): alumno ve la malla, abre Matemática Básica y completa la semana 2.

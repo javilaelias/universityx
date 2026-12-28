@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "import:cursoapp": "tsx src/scripts/import-cursoapp.ts"
+    "import:cursoapp": "tsx src/scripts/import-cursoapp.ts",
+    "seed:programs": "tsx src/scripts/seed-programs.ts"
   },
   "dependencies": {
     "bullmq": "~5.78.1",
