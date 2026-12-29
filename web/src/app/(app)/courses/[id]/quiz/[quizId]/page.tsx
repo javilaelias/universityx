@@ -144,7 +144,7 @@ export default function QuizPage() {
           }
           <div>
             <p className="text-5xl font-black">{result.score}<span className="text-2xl font-normal text-[var(--muted)]">%</span></p>
-            <p className={clsx('mt-1 text-lg font-semibold', passed ? 'text-green-600' : 'text-red-500')}>
+            <p className={clsx('mt-1 text-lg font-semibold', passed ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400')}>
               {passed ? t('quiz.passed') : t('quiz.failed')}
             </p>
           </div>
@@ -270,16 +270,16 @@ export default function QuizPage() {
 
       {/* Question card */}
       <div className="card p-6 space-y-5" key={q.id}>
-        <p className="text-base font-medium leading-relaxed">{q.question_text}</p>
-
         <fieldset className="space-y-3">
+          <legend className="mb-5 text-base font-medium leading-relaxed">{q.question_text}</legend>
           {q.options.map(opt => {
             const selected = answers[q.id] === opt.id;
             return (
               <label
                 key={opt.id}
                 className={clsx(
-                  'flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-colors',
+                  // El radio es sr-only: el foco de teclado se muestra en la etiqueta (WCAG 2.4.7).
+                  'flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2',
                   selected
                     ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20'
                     : 'border-[var(--border)] hover:border-brand-300 hover:bg-gray-50 dark:hover:bg-slate-700/50',

@@ -35,9 +35,9 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
 
         {/* Logo */}
-        <Link href="/dashboard" className="flex items-center gap-2 font-bold text-brand-600">
+        <Link href="/dashboard" className="flex items-center gap-2 font-bold text-brand-700 dark:text-brand-400">
           <BrandLogo className="h-6 w-6" />
-          <span className="hidden sm:inline">{brand.name}</span>
+          <span className="sr-only sm:not-sr-only">{brand.name}</span>
         </Link>
 
         {/* Nav links */}
@@ -78,6 +78,7 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             title={theme === 'dark' ? t('nav.theme.light') : t('nav.theme.dark')}
+            aria-label={theme === 'dark' ? t('nav.theme.light') : t('nav.theme.dark')}
             className="btn-ghost px-2.5 py-2"
           >
             {theme === 'dark'
@@ -94,6 +95,7 @@ export default function Navbar() {
             onClick={() => signOut({ callbackUrl: '/login' })}
             className="btn-ghost gap-1.5 px-3 py-2 text-sm"
             title={t('nav.logout')}
+            aria-label={t('nav.logout')}
           >
             <LogOut className="h-4 w-4" />
             <span className="hidden lg:inline">{t('nav.logout')}</span>

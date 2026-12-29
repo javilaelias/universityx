@@ -183,7 +183,7 @@ export default function CourseDetailPage() {
                         {item.duration_minutes && (
                           <span className="text-xs text-[var(--muted)]">{item.duration_minutes} {t('course.min')}</span>
                         )}
-                        <span className="text-xs font-medium text-brand-600">{t('course.start')}</span>
+                        <span className="text-xs font-medium text-brand-700 dark:text-brand-400">{t('course.start')}</span>
                       </Link>
                     ) : (
                       <div className="px-4 py-3">

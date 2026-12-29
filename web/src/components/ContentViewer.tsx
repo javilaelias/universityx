@@ -68,7 +68,7 @@ export default function ContentViewer({
 
   return (
     <a href={safe} target="_blank" rel="noopener noreferrer"
-       className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:underline">
+       className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:underline dark:text-brand-400">
       <ExternalLink className="h-4 w-4" />
       {type === 'document' ? t('viewer.open_document') : t('viewer.open_link')}
     </a>

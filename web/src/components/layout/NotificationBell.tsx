@@ -71,9 +71,10 @@ export default function NotificationBell() {
       <button
         onClick={handleOpen}
         className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
-        aria-label={t('dash.notifications')}
       >
-        <Bell className="h-5 w-5" />
+        {/* Nombre por contenido (no aria-label): el número visible forma parte del nombre (WCAG 2.5.3). */}
+        <span className="sr-only">{t('dash.notifications')}</span>
+        <Bell className="h-5 w-5" aria-hidden />
         {count > 0 && (
           <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
             {count > 9 ? '9+' : count}

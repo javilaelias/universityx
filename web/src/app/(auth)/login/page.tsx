@@ -14,7 +14,7 @@ import { brandFooter, useBrand } from '@/contexts/brand-context';
 
 function GoogleIcon() {
   return (
-    <svg className="h-4 w-4" viewBox="0 0 24 24">
+    <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
       <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
       <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
@@ -25,7 +25,7 @@ function GoogleIcon() {
 
 function MicrosoftIcon() {
   return (
-    <svg className="h-4 w-4" viewBox="0 0 24 24">
+    <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
       <path fill="#F25022" d="M1 1h10v10H1z"/>
       <path fill="#7FBA00" d="M13 1h10v10H13z"/>
       <path fill="#00A4EF" d="M1 13h10v10H1z"/>
@@ -96,12 +96,12 @@ function LoginContent() {
           </div>
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{brand.name}</h1>
-            <p className="mt-1 text-sm text-gray-500">{t('login.subtitle')}</p>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{t('login.subtitle')}</p>
           </div>
         </div>
 
         {registeredMsg && (
-          <p className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700 dark:bg-green-900/20 dark:text-green-400">
+          <p role="status" className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700 dark:bg-green-900/20 dark:text-green-400">
             {registeredMsg}
           </p>
         )}
@@ -109,13 +109,15 @@ function LoginContent() {
         {/* Form credentials */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
               {t('login.email')}
             </label>
             <input
+              id="login-email"
               type="email"
               required
               autoFocus
+              autoComplete="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder={t('login.email_ph')}
@@ -124,24 +126,28 @@ function LoginContent() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="login-password" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
               {t('login.password')}
             </label>
             <div className="relative">
               <input
+                id="login-password"
                 type={show ? 'text' : 'password'}
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="input pr-10"
+                className="input pr-11"
               />
               <button
                 type="button"
                 onClick={() => setShow(!show)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                aria-label={t(show ? 'a11y.hide_password' : 'a11y.show_password')}
+                aria-pressed={show}
+                className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:text-gray-400 dark:hover:text-gray-200"
               >
-                {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {show ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
               </button>
             </div>
           </div>
@@ -157,7 +163,7 @@ function LoginContent() {
             <label htmlFor="rememberMe" className="text-sm text-gray-600 dark:text-gray-400 cursor-pointer">
               {t('login.remember')}
             </label>
-            <Link href="/forgot-password" className="ml-auto text-sm font-medium text-brand-600 hover:text-brand-700">
+            <Link href="/forgot-password" className="ml-auto text-sm font-medium text-brand-700 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300">
               {t('login.forgot')}
             </Link>
           </div>
@@ -169,7 +175,7 @@ function LoginContent() {
           )}
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">
+            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">
               {error}
             </p>
           )}
@@ -185,7 +191,7 @@ function LoginContent() {
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-200 dark:border-slate-700" />
           </div>
-          <div className="relative flex justify-center text-xs text-gray-400">
+          <div className="relative flex justify-center text-xs text-gray-500 dark:text-gray-400">
             <span className="bg-white px-2 dark:bg-slate-900">{t('login.or')}</span>
           </div>
         </div>
@@ -220,6 +226,8 @@ function LoginContent() {
               value={samlEmail}
               onChange={e => setSamlEmail(e.target.value)}
               placeholder={t('login.sso_email')}
+              aria-label={t('login.sso_email')}
+              autoComplete="email"
               className="input"
             />
             <div className="flex gap-2">
@@ -246,14 +254,14 @@ function LoginContent() {
           </button>
         )}
 
-        <p className="text-center text-sm text-gray-500">
+        <p className="text-center text-sm text-gray-600 dark:text-gray-400">
           {t('login.no_account')}{' '}
-          <Link href="/register" className="font-medium text-brand-600 hover:text-brand-700">
+          <Link href="/register" className="font-medium text-brand-700 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300">
             {t('login.register')}
           </Link>
         </p>
 
-        <p className="text-center text-xs text-gray-400">
+        <p className="text-center text-xs text-gray-500 dark:text-gray-400">
           {brandFooter(brand)}
         </p>
       </div>

@@ -408,6 +408,8 @@ const es = {
   'dash.pending_tasks': "Tareas pendientes",
   'dash.no_tasks': "¡Sin tareas pendientes! 🎉",
   'public.controls': "Idioma y tema",
+  'a11y.show_password': "Mostrar contraseña",
+  'a11y.hide_password': "Ocultar contraseña",
 } as const;
 
 const en: Record<keyof typeof es, string> = {
@@ -811,6 +813,8 @@ const en: Record<keyof typeof es, string> = {
   'dash.pending_tasks': "Pending tasks",
   'dash.no_tasks': "No pending tasks! 🎉",
   'public.controls': "Language and theme",
+  'a11y.show_password': "Show password",
+  'a11y.hide_password': "Hide password",
 };
 
 export type Lang = 'es' | 'en';

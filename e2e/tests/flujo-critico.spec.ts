@@ -3,6 +3,7 @@ import {
   COURSE_ID, COURSE_TITLE, QUIZ_ID, QUIZ_ANSWERS, seedContentUrls,
   uniqueStudent, register, login, logout, privacyConsentVersions,
 } from './helpers';
+import { audit } from './a11y';
 import { PRIVACY_NOTICE_VERSION } from '../../web/src/lib/privacy';
 
 test('login → matrícula → contenido → quiz → certificado → verificación pública', async ({ page, browser }) => {
@@ -83,6 +84,13 @@ test('login → matrícula → contenido → quiz → certificado → verificaci
   await expect(pub.getByText('Credencial verificada')).toBeVisible();
   await expect(pub.getByText(s.name)).toBeVisible();
   await expect(pub.getByText(COURSE_TITLE).first()).toBeVisible();
+  await audit(pub, '/verify/[id] claro');
+  const dark = await browser.newContext({ colorScheme: 'dark' });
+  const pubDark = await dark.newPage();
+  await pubDark.goto(href, { waitUntil: 'networkidle' });
+  await expect(pubDark.getByText('Credencial verificada')).toBeVisible();
+  await audit(pubDark, '/verify/[id] oscuro');
+  await dark.close();
   await pub.goto('/verify/00000000-0000-0000-0000-000000000000');
   await expect(pub.getByText('Credencial no encontrada')).toBeVisible();
   await anon.close();

@@ -16,6 +16,7 @@ UX2, UX3, recuperar contraseña y los 2 fallos previos de la E2E ya está cubier
 - [ ] (2026-12-13, hallado en UC9; previo) `/sync/batch` aprueba quizzes offline con 60 fijo (ignora `passing_score`) y `content_complete` completa un quiz sin nota: decidir si entra como ítem.
 - [ ] `[manual]` (2026-12-13, UC9) Antes del despliegue local de la pila de trabajo: `docker rm -f universidadx-sync-service-1 universidadx-helpdesk-service-1 universidadx-notification-service-1` (contenedores huérfanos; no toca volúmenes). Si no, los puertos 4003–4005 siguen ocupados y lms no arranca.
 - [ ] `[manual]` (2026-12-28, EQ-20261224-1) Aplicar `infra/migrations/015-privacy-consents.sql` en la BD de trabajo y en staging tras `scripts/backup.sh` (auth también la crea al arrancar) y desplegar auth y web juntos: una web vieja contra el auth nuevo, o al revés, deja el registro en 400.
+- [ ] `[manual]` (2026-12-28, EQ-20261224-2) Accesibilidad: recorrer con NVDA (solo teclado) login → quiz → `/verify` → descargar el PDF, y repetir con red lenta simulada (DevTools «Slow 4G»). axe-core ya pasa en esas pantallas (`e2e/tests/accesibilidad.spec.ts`); anotar lo que el lector no anuncie bien.
 
 ## Antes de abrir a clientes
 

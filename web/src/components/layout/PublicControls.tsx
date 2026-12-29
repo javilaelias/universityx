@@ -13,7 +13,7 @@ export default function PublicControls() {
     <div
       role="group"
       aria-label={t('public.controls')}
-      className="fixed right-4 top-4 z-50 flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 p-1 text-[var(--text)] shadow-sm backdrop-blur"
+      className="fixed right-4 top-4 z-50 flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1 text-[var(--text)] shadow-sm backdrop-blur"
     >
       <button
         type="button"

@@ -23,7 +23,7 @@
     --surface: #ffffff;
     --border:  #e8e0d0;
     --text:    #1a2e1f;
-    --muted:   #5a7a62;
+    --muted:   #4a6852; /* ≥ 4.5:1 sobre --bg y --surface (WCAG 1.4.3) */
   }
   .dark {
     /* Tema oscuro: verde muy oscuro */
@@ -40,6 +40,8 @@
     transition: background-color 200ms ease, color 200ms ease;
   }
   * { @apply border-[var(--border)]; }
+  /* WCAG 2.4.11: el foco que hace scroll no queda bajo el Navbar sticky (h-16). */
+  html { scroll-padding-top: 5rem; }
 }
 
 @layer components {
@@ -48,9 +50,9 @@
   }
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-lg
-           bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white
+           bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white
            transition-[color,background-color,transform] duration-150 ease-out
-           active:scale-[0.97] hover:bg-brand-700 focus:outline-none
+           active:scale-[0.97] hover:bg-brand-800 focus:outline-none
            focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
            disabled:opacity-50 disabled:cursor-not-allowed;
   }

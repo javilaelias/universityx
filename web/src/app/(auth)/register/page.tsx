@@ -100,20 +100,22 @@ export default function RegisterPage() {
           </div>
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t('register.title')}</h1>
-            <p className="mt-1 text-sm text-gray-500">{brand.name} · {t('register.subtitle')}</p>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{brand.name} · {t('register.subtitle')}</p>
           </div>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="reg-name" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
               {t('register.fullname')}
             </label>
             <input
+              id="reg-name"
               type="text"
               required
               autoFocus
+              autoComplete="name"
               value={fullName}
               onChange={e => setFullName(e.target.value)}
               placeholder={t('register.name_ph')}
@@ -122,12 +124,14 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="reg-email" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
               {t('register.email')}
             </label>
             <input
+              id="reg-email"
               type="email"
               required
+              autoComplete="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder={t('login.email_ph')}
@@ -136,11 +140,12 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="reg-password" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
               {t('register.password')}
             </label>
             <div className="relative">
               <input
+                id="reg-password"
                 type={show ? 'text' : 'password'}
                 required
                 autoComplete="new-password"
@@ -148,23 +153,26 @@ export default function RegisterPage() {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder={t('register.password_ph')}
-                className="input pr-10"
+                className="input pr-11"
               />
               <button
                 type="button"
                 onClick={() => setShow(!show)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                aria-label={t(show ? 'a11y.hide_password' : 'a11y.show_password')}
+                aria-pressed={show}
+                className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-500 hover:text-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 dark:text-gray-400 dark:hover:text-gray-200"
               >
-                {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {show ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
               </button>
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="reg-confirm" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300">
               {t('register.confirm')}
             </label>
             <input
+              id="reg-confirm"
               type={show ? 'text' : 'password'}
               required
               autoComplete="new-password"
@@ -179,7 +187,7 @@ export default function RegisterPage() {
           <div className="space-y-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600 dark:bg-slate-800 dark:text-gray-300">
             <p>{t('register.privacy_short', { brand: brand.name })}</p>
             <details>
-              <summary className="cursor-pointer font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400">
+              <summary className="cursor-pointer font-medium text-brand-700 hover:text-brand-800 dark:text-brand-400">
                 {t('register.privacy_more')}
               </summary>
               <div className="mt-2 space-y-2">
@@ -203,7 +211,7 @@ export default function RegisterPage() {
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">
+            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/20 dark:text-red-400">
               {error}
             </p>
           )}
@@ -214,14 +222,14 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-500">
+        <p className="text-center text-sm text-gray-600 dark:text-gray-400">
           {t('register.has_account')}{' '}
-          <Link href="/login" className="font-medium text-brand-600 hover:text-brand-700">
+          <Link href="/login" className="font-medium text-brand-700 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300">
             {t('register.signin')}
           </Link>
         </p>
 
-        <p className="text-center text-xs text-gray-400">
+        <p className="text-center text-xs text-gray-500 dark:text-gray-400">
           {brandFooter(brand)}
         </p>
       </div>
