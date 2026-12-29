@@ -70,6 +70,14 @@
 - [x] migraciones aplicadas sobre BD vacía — en `uxcero`: esquema base + 002–011 → 23 tablas, índice `uq_badges_course_id` (011) y columna `courses.induction_since` (010) presentes.
 - [x] .env.example reconciliado — variables `${…}` de `docker-compose.yml` + staging comparadas con `.env.example`: faltaban solo opcionales (`UX_PREFIX`, `AUTH/LMS/NOTIFICATION/HELPDESK/SYNC/AI/CREDENTIALS_PORT`, `NODE_BUILD_MEMORY_MB`), agregadas comentadas con su default.
 
+## Cierre de lote carreras piloto, privacidad y accesibilidad (2026-12-28)
+
+- [ ] CERO.ps1/CERO.sh ejecutado desde cero — SKIP: no se corrió en este cierre; la corrida completa excede el presupuesto de la iteración (última registrada: 2026-12-13, proyecto `uxrel`).
+- [x] migraciones aplicadas sobre BD vacía — contenedor descartable `uxcero-mig` (postgres:16-alpine): esquema base + 002–015 sin `ERROR:`, 27 tablas; retirado con su volumen.
+- [x] .env.example reconciliado con .env — sin variables de compose ausentes del ejemplo; en `.env` sobran nombres antiguos (`MONGO_*`, `ME_*`, etc.).
+- Nivel 3 del lote 2026-12-28: PENDIENTE — presupuesto insuficiente para juvinqa (quedaban menos de US$2); pantallas: `/login`, `/register`, `/programs`, `/programs/[slug]`, `/courses/[id]`, quiz, `/verify/[id]`, barra de navegación y notificaciones.
+- En la BD de trabajo faltan las migraciones nuevas (`PENDIENTES-USUARIO.md`); UCP1 y UCP2 siguen bloqueados.
+
 ## Hallazgos abiertos
 
 - `.gitattributes` fuerza LF en `*.sh`: un clon viejo en Windows con `init-db.sh` en CRLF no inicializa la BD (re-checkout).
