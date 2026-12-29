@@ -162,5 +162,6 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       playwright flujo-critico + i18n-tema (uxcero) → 1 + 6 passed (flujo falló 1 vez en frío)
 - [ ] EQ-20261224-2: Auditoría de accesibilidad WCAG 2.2 AA en login, quiz y visor [requiere concilio]
       Origen: equipo/automejora/2026-12-24.md, propuesta 2
+      ⏸ bloqueado 2026-12-28 #ac83c4: [humano] juvinqa rechaza: dos veces seguidas (la última, el fondo transparente de PublicControls, ya corregido); relanzar el ítem para la re-QA y el cierre
 - [ ] EQ-20261224-3: Definir el tope de usuarios del Plan Academia y planes por tramos [requiere concilio]
       Origen: equipo/automejora/2026-12-24.md, propuesta 3
