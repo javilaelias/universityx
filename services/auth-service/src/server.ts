@@ -3,6 +3,7 @@ import { app } from './app';
 import { connectPostgres, query } from './db/postgres';
 import { connectRedis } from './db/redis';
 import { env } from './config/env';
+import { PRIVACY_CONSENTS_DDL } from './lib/privacy';
 
 async function start() {
   console.log(`\n🚀  auth-service  [${env.NODE_ENV}]`);
@@ -11,6 +12,8 @@ async function start() {
   await connectRedis();
   // Migración 013: initdb no corre sobre un volumen con datos. Sin la columna no hay login.
   await query('ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 0');
+  // Migración 015: sin la tabla de constancias no hay registro.
+  for (const ddl of PRIVACY_CONSENTS_DDL) await query(ddl);
 
   app.listen(env.PORT, () => {
     console.log(`✓  Escuchando en http://localhost:${env.PORT}`);

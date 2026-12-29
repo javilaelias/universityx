@@ -52,6 +52,15 @@ const es = {
   'register.password_ph':'Mínimo 10 caracteres, con letras y números',
   'register.confirm_ph': 'Repite tu contraseña',
   'register.err_default':'Error al crear la cuenta.',
+  'register.privacy_short': '{brand} usará tu nombre, correo, avance en los cursos, notas y certificados solo para darte acceso a la plataforma, seguir tu aprendizaje y emitir tus certificados.',
+  'register.privacy_more': 'Más detalles sobre tus datos',
+  'register.privacy_who': 'Responsable: {brand}. Tus datos se guardan mientras tengas cuenta o hasta que pidas borrarlos. Los certificados emitidos se conservan y cualquiera con su enlace puede verificar tu nombre, el curso y la fecha.',
+  'register.privacy_share': 'Solo los compartimos con quienes nos ayudan a prestar el servicio: el proveedor de correo (avisos de matrícula y certificados) y el de notificaciones de la app móvil. No los vendemos ni los usamos para publicidad.',
+  'register.privacy_rights': 'Puedes pedir acceder, corregir, borrar u oponerte al uso de tus datos (derechos ARCO) a través del canal de soporte de {brand}. Si no aceptas, no podemos crear tu cuenta.',
+  'register.privacy_minors': 'Si tienes menos de 18 años, regístrate con la autorización de tu madre, padre o tutor.',
+  'register.privacy_accept': 'Leí y acepto el aviso de privacidad.',
+  'register.err_privacy': 'Debes aceptar el aviso de privacidad para crear tu cuenta.',
+  'register.err_privacy_version': 'El aviso de privacidad se actualizó. Recarga la página para verlo.',
 
   // Recuperar contraseña
   'login.forgot':        '¿Olvidaste tu contraseña?',
@@ -449,6 +458,15 @@ const en: Record<keyof typeof es, string> = {
   'register.password_ph':'At least 10 characters, with letters and numbers',
   'register.confirm_ph': 'Repeat your password',
   'register.err_default':'Error creating account.',
+  'register.privacy_short': '{brand} will use your name, email, course progress, grades and certificates only to give you access to the platform, track your learning and issue your certificates.',
+  'register.privacy_more': 'More about your data',
+  'register.privacy_who': 'Data controller: {brand}. Your data is kept while you have an account or until you ask us to delete it. Issued certificates are kept, and anyone with their link can verify your name, the course and the date.',
+  'register.privacy_share': 'We only share it with providers that help us run the service: the email provider (enrollment and certificate notices) and the mobile app notification provider. We never sell it or use it for advertising.',
+  'register.privacy_rights': 'You can ask to access, correct, delete or object to the use of your data (ARCO rights) through the {brand} support channel. If you do not accept, we cannot create your account.',
+  'register.privacy_minors': 'If you are under 18, register with the permission of your parent or guardian.',
+  'register.privacy_accept': 'I have read and accept the privacy notice.',
+  'register.err_privacy': 'You must accept the privacy notice to create your account.',
+  'register.err_privacy_version': 'The privacy notice has been updated. Reload the page to see it.',
 
   // Password recovery
   'login.forgot':        'Forgot your password?',

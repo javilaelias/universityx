@@ -167,7 +167,7 @@ export COMPOSE_PROJECT_NAME=uxcero UX_PREFIX=uxcero WEB_PORT=3390 POSTGRES_PORT=
        AUTH_PORT=4101 LMS_PORT=4102 NOTIFICATION_PORT=4103 HELPDESK_PORT=4104 SYNC_PORT=4105 \
        CREDENTIALS_PORT=4107 MEDIA_PORT=4108
 bash e2e/ci-env.sh            # .env de servicios descartables (no pisa existentes; origen = WEB_PORT)
-./CERO.sh                     # BD vacía: esquema base + migraciones 002–014
+./CERO.sh                     # BD vacía: esquema base + migraciones 002–015
 (cd e2e && E2E_BASE_URL=http://localhost:3390 \
   E2E_DATABASE_URL=postgresql://ux_admin:ux_dev_pass_2024@localhost:55432/universidadx npx playwright test)
 ./CERO.sh --reset --yes       # down -v solo de uxcero
@@ -239,6 +239,11 @@ sesión web en ≤ 45 s. Un cambio hecho a mano por SQL solo corta si también s
 **Carreras (014).** `014-programs.sql` es aditiva e idempotente (`programs`, `program_courses`,
 `content_items.body_markdown`, `courses.source`). En una BD ya creada se aplica a mano, después de `scripts/backup.sh`:
 `docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U ux_admin -d universidadx < infra/migrations/014-programs.sql`.
+
+**Privacidad (015).** `015-privacy-consents.sql` crea `privacy_consents` (constancia de aceptación del aviso al
+registrarse). Es idempotente y auth-service la aplica también al arrancar. Respaldar (`scripts/backup.sh`), aplicarla
+como la 014 y **desplegar auth y web juntos**: el registro exige `acceptPrivacy` y `privacyVersion` y una web vieja
+recibe 400. Reversa: revertir el código de ambos; la tabla queda (sin `DROP`) y no molesta.
 
 **Auditoría admin (012).** Aplicarla **antes** de actualizar auth-service: cada alta o cambio de usuario desde
 `/admin` escribe en `admin_audit_log` en la misma transacción y, sin la tabla, responde 500 y no cambia nada.

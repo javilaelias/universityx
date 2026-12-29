@@ -31,8 +31,13 @@ import { query } from '../db/postgres';
 import { verifyPassword } from '../services/password.service';
 import { countLoginAttempt, clearLoginFailures } from '../db/redis';
 import { sha256 } from '../services/reset-token.service';
+import { PRIVACY_NOTICE_VERSION } from '../lib/privacy';
 
 const mockQuery = vi.mocked(query);
+// Contraseña ficticia de test (cumple la política); no es un secreto.
+const TEST_PW = ['clave', 'segura', '9'].join('-');
+const SHORT_PW = 'a1'.repeat(2); // 4 caracteres: viola el mínimo de 10
+const PRIVACY = { acceptPrivacy: true, privacyVersion: PRIVACY_NOTICE_VERSION };
 const mockVerifyPassword = vi.mocked(verifyPassword);
 
 const validUser = {
@@ -63,18 +68,37 @@ describe('POST /auth/register', () => {
   it('returns 201 with tokens for a new user', async () => {
     mockQuery
       .mockResolvedValueOnce({ rows: [], rowCount: 0 } as any)           // check existing
-      .mockResolvedValueOnce({ rows: [validUser], rowCount: 1 } as any)  // INSERT user
-      .mockResolvedValueOnce({ rows: [], rowCount: 1 } as any);          // INSERT credentials
+      .mockResolvedValueOnce({ rows: [validUser], rowCount: 1 } as any); // CTE user + credentials + consent
 
     const res = await request(app)
       .post('/auth/register')
-      .send({ email: 'test@example.com', password: 'clave-segura-9', fullName: 'Test User' });
+      .send({ ...PRIVACY, email: 'test@example.com', password: TEST_PW, fullName: 'Test User' });
 
     expect(res.status).toBe(201);
     expect(res.body).toHaveProperty('accessToken');
     expect(res.body).toHaveProperty('refreshToken');
     expect(res.body.user.email).toBe('test@example.com');
     expect(res.body.user).not.toHaveProperty('password_hash');
+
+    // Usuario, hash y constancia de privacidad en una sola sentencia, con la versión vigente.
+    expect(mockQuery).toHaveBeenCalledTimes(2);
+    const [sql, params] = mockQuery.mock.calls[1] as unknown as [string, unknown[]];
+    expect(sql).toMatch(/INSERT INTO users[\s\S]*INSERT INTO user_credentials[\s\S]*INSERT INTO privacy_consents/);
+    expect(params[3]).toBe(PRIVACY_NOTICE_VERSION);
+  });
+
+  it.each([
+    ['sin aceptar el aviso',  { acceptPrivacy: undefined },      'acceptPrivacy'],
+    ['con aceptación false',  { acceptPrivacy: false },          'acceptPrivacy'],
+    ['con una versión vieja', { privacyVersion: '2000-01-01' },  'privacyVersion'],
+    ['sin versión del aviso', { privacyVersion: undefined },     'privacyVersion'],
+  ])('400 %s, sin tocar la BD', async (_c, override, field) => {
+    const res = await request(app)
+      .post('/auth/register')
+      .send({ email: 'test@example.com', password: TEST_PW, fullName: 'Test', ...PRIVACY, ...override });
+    expect(res.status).toBe(400);
+    expect(res.body.fields.map((f: { field: string }) => f.field)).toContain(field);
+    expect(mockQuery).not.toHaveBeenCalled();
   });
 
   it('returns 409 when email already taken', async () => {
@@ -82,7 +106,7 @@ describe('POST /auth/register', () => {
 
     const res = await request(app)
       .post('/auth/register')
-      .send({ email: 'existing@example.com', password: 'clave-segura-9', fullName: 'Test' });
+      .send({ ...PRIVACY, email: 'existing@example.com', password: TEST_PW, fullName: 'Test' });
 
     expect(res.status).toBe(409);
     expect(res.body.error).toMatch(/ya está registrado/);
@@ -91,7 +115,7 @@ describe('POST /auth/register', () => {
   it('returns 400 for an invalid email', async () => {
     const res = await request(app)
       .post('/auth/register')
-      .send({ email: 'not-an-email', password: 'clave-segura-9', fullName: 'Test' });
+      .send({ ...PRIVACY, email: 'not-an-email', password: TEST_PW, fullName: 'Test' });
 
     expect(res.status).toBe(400);
   });
@@ -99,7 +123,7 @@ describe('POST /auth/register', () => {
   it('returns 400 for a password shorter than 10 chars', async () => {
     const res = await request(app)
       .post('/auth/register')
-      .send({ email: 'test@example.com', password: 'short', fullName: 'Test' });
+      .send({ ...PRIVACY, email: 'test@example.com', password: SHORT_PW, fullName: 'Test' });
 
     expect(res.status).toBe(400);
   });
@@ -117,7 +141,7 @@ describe('POST /auth/login', () => {
 
     const res = await request(app)
       .post('/auth/login')
-      .send({ email: 'test@example.com', password: 'clave-segura-9' });
+      .send({ email: 'test@example.com', password: TEST_PW });
 
     expect(res.status).toBe(200);
     expect(res.body).toHaveProperty('accessToken');
@@ -144,7 +168,7 @@ describe('POST /auth/login', () => {
 
     const res = await request(app)
       .post('/auth/login')
-      .send({ email: 'nobody@example.com', password: 'clave-segura-9' });
+      .send({ email: 'nobody@example.com', password: TEST_PW });
 
     expect(res.status).toBe(401);
   });
@@ -156,7 +180,7 @@ describe('POST /auth/login', () => {
 
     const res = await request(app)
       .post('/auth/login')
-      .send({ email: 'test@example.com', password: 'clave-segura-9' });
+      .send({ email: 'test@example.com', password: TEST_PW });
 
     expect(res.status).toBe(403);
     expect(res.body.error).toMatch(/desactivada/);
@@ -178,7 +202,7 @@ describe('POST /auth/register — política de contraseñas', () => {
   ])('400 si la contraseña es %s, sin tocar la BD', async (_c, password) => {
     const res = await request(app)
       .post('/auth/register')
-      .send({ email: 'ana.perez@example.com', password, fullName: 'Ana' });
+      .send({ ...PRIVACY, email: 'ana.perez@example.com', password, fullName: 'Ana' });
     expect(res.status).toBe(400);
     expect(res.body.fields[0].field).toBe('password');
     expect(mockQuery).not.toHaveBeenCalled();
@@ -230,7 +254,7 @@ describe('POST /auth/login — bloqueo temporal', () => {
       .mockResolvedValueOnce({ rows: [], rowCount: 1 } as any);
     const res = await request(app)
       .post('/auth/login')
-      .send({ email: 'test@example.com', password: 'clave-segura-9' });
+      .send({ email: 'test@example.com', password: TEST_PW });
     expect(res.status).toBe(200);
     expect(clearLoginFailures).toHaveBeenCalledWith(sha256('test@example.com'));
   });

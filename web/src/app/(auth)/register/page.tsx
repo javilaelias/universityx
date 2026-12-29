@@ -9,6 +9,13 @@ import { useLang } from '@/contexts/app-context';
 import BrandLogo from '@/components/BrandLogo';
 import { brandFooter, useBrand } from '@/contexts/brand-context';
 import { passwordPolicyError, failedPassword } from '@/lib/password-policy';
+import { PRIVACY_NOTICE_VERSION } from '@/lib/privacy';
+
+/** true si el 400 de auth viene del campo indicado (validación zod). */
+function failedField(body: unknown, field: string): boolean {
+  const fields = (body as { fields?: { field?: string }[] } | null)?.fields;
+  return Array.isArray(fields) && fields.some((x) => x?.field === field);
+}
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -20,6 +27,7 @@ export default function RegisterPage() {
   const [password,  setPassword]  = useState('');
   const [confirm,   setConfirm]   = useState('');
   const [show,      setShow]      = useState(false);
+  const [accepted,  setAccepted]  = useState(false);
   const [loading,   setLoading]   = useState(false);
   const [error,     setError]     = useState('');
 
@@ -36,13 +44,20 @@ export default function RegisterPage() {
       setError(t(policyError));
       return;
     }
+    if (!accepted) {
+      setError(t('register.err_privacy'));
+      return;
+    }
 
     setLoading(true);
 
     const res = await fetch('/api/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password, fullName }),
+      body: JSON.stringify({
+        email, password, fullName,
+        acceptPrivacy: accepted, privacyVersion: PRIVACY_NOTICE_VERSION,
+      }),
     });
 
     const data = await res.json().catch(() => ({}));
@@ -52,6 +67,8 @@ export default function RegisterPage() {
       // 400 con fields[password] = política de contraseña; 409 = email ya registrado.
       setError(t(res.status === 409 ? 'register.err_taken'
         : res.status === 400 && failedPassword(data) ? 'register.err_policy'
+        : res.status === 400 && failedField(data, 'privacyVersion') ? 'register.err_privacy_version'
+        : res.status === 400 && failedField(data, 'acceptPrivacy') ? 'register.err_privacy'
         : 'register.err_default'));
       return;
     }
@@ -156,6 +173,33 @@ export default function RegisterPage() {
               placeholder={t('register.confirm_ph')}
               className="input"
             />
+          </div>
+
+          {/* Aviso de privacidad (DS 016-2024-JUS): corto a la vista, detalle desplegable. */}
+          <div className="space-y-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600 dark:bg-slate-800 dark:text-gray-300">
+            <p>{t('register.privacy_short', { brand: brand.name })}</p>
+            <details>
+              <summary className="cursor-pointer font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400">
+                {t('register.privacy_more')}
+              </summary>
+              <div className="mt-2 space-y-2">
+                <p>{t('register.privacy_who', { brand: brand.name })}</p>
+                <p>{t('register.privacy_share')}</p>
+                <p>{t('register.privacy_rights', { brand: brand.name })}</p>
+                <p>{t('register.privacy_minors')}</p>
+              </div>
+            </details>
+            <label htmlFor="accept-privacy" className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-200">
+              <input
+                id="accept-privacy"
+                type="checkbox"
+                required
+                checked={accepted}
+                onChange={e => setAccepted(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-brand-600"
+              />
+              <span>{t('register.privacy_accept')}</span>
+            </label>
           </div>
 
           {error && (

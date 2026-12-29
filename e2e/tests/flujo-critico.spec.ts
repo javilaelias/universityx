@@ -1,14 +1,17 @@
 import { test, expect } from './fixtures';
 import {
   COURSE_ID, COURSE_TITLE, QUIZ_ID, QUIZ_ANSWERS, seedContentUrls,
-  uniqueStudent, register, login, logout,
+  uniqueStudent, register, login, logout, privacyConsentVersions,
 } from './helpers';
+import { PRIVACY_NOTICE_VERSION } from '../../web/src/lib/privacy';
 
 test('login → matrícula → contenido → quiz → certificado → verificación pública', async ({ page, browser }) => {
   const s = uniqueStudent('flujo');
 
   // Registro + login con la cuenta nueva
   await register(page, s);
+  // Consentimiento demostrable: una constancia con la versión vigente del aviso.
+  expect(await privacyConsentVersions(s.email)).toEqual([PRIVACY_NOTICE_VERSION]);
   await logout(page);
   await login(page, s.email, s.password);
   await expect(page).toHaveURL(/\/dashboard/);

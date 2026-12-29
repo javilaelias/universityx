@@ -24,6 +24,7 @@ export async function register(page: Page, s: { name: string; email: string; pas
   await pw.nth(0).fill(s.password);
   await pw.nth(1).fill(s.password);
   await expect(pw.nth(1)).toHaveValue(s.password);
+  await page.locator('#accept-privacy').check();
   await page.locator('button[type="submit"]').click();
   await expect(page).toHaveURL(/\/dashboard/);
 }
@@ -46,6 +47,21 @@ function db() {
     connectionString: process.env.E2E_DATABASE_URL
       ?? 'postgresql://ux_admin:ux_dev_pass_2024@localhost:5436/universidadx',
   });
+}
+
+// Constancia del aviso de privacidad (migración 015) que el registro guarda junto con el usuario.
+export async function privacyConsentVersions(email: string): Promise<string[]> {
+  const c = db();
+  await c.connect();
+  try {
+    const { rows } = await c.query(
+      `SELECT pc.notice_version FROM privacy_consents pc JOIN users u ON u.id = pc.user_id WHERE u.email = $1`,
+      [email],
+    );
+    return rows.map((r: { notice_version: string }) => r.notice_version);
+  } finally {
+    await c.end();
+  }
 }
 
 // El correo de recuperación va a consola en dev/CI: se siembra el token como lo guarda auth-service

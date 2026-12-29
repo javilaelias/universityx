@@ -40,6 +40,7 @@
   2026-12-28 (`clase-1-amena`): la clase 1 se reescribió con Claude en tono cercano (−51 % de texto, mismas 15 claves y correcciones)
   con 4 figuras SVG en `figuras/`; guía de estilo en el cambio archivado. Espera la aprobación del usuario antes de las otras 9.
   El short por clase depende de cursoapp: pedido en `docs/pedidos/cursoapp-claude-clave-propia-shorts.md` (Claude, clave propia, importar clases).
+- EQ-20261224-1 (`eq-privacidad-consentimiento`): aviso y casilla de privacidad en el registro, con constancia en BD (migración 015). Política y plan de brechas en borrador; los revisa un abogado.
 - CP4 (`cp4-seed-programs`): `npm run seed:programs [-- --publish]` carga el plan (3 carreras, 111 cursos en borrador); probado en uxcero, falta la BD de trabajo (4.3).
 - CP3 (`cp3-web-carreras`): web `/programs` con malla por ciclo y 3 estados; visor de `body_markdown` con react-markdown (ADR-002). Pendiente: lms expone `body_markdown` sin matrícula.
 - (pequeño) 2026-12-28: pedido para la sesión de cursoapp (`docs/pedidos/cursoapp-claude-clave-propia-shorts.md`), sin tocar ese repo.

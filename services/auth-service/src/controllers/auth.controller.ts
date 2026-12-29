@@ -15,6 +15,7 @@ import { sha256 } from '../services/reset-token.service';
 import { hashPassword, verifyPassword } from '../services/password.service';
 import { generateTokenPair, verifyRefreshToken } from '../services/jwt.service';
 import type { User } from '../types/auth.types';
+import { PRIVACY_NOTICE_VERSION } from '../lib/privacy';
 
 // ── Schemas de validación ─────────────────────────────────────────────────────
 
@@ -22,6 +23,11 @@ export const registerSchema = z.object({
   email:    z.string().email('Email inválido').toLowerCase(),
   password: passwordSchema,
   fullName: z.string().min(2, 'Nombre requerido').max(255),
+  // Consentimiento expreso del aviso vigente (DS 016-2024-JUS); se guarda la constancia.
+  acceptPrivacy:  z.literal(true, { errorMap: () => ({ message: 'Debes aceptar el aviso de privacidad' }) }),
+  privacyVersion: z.literal(PRIVACY_NOTICE_VERSION, {
+    errorMap: () => ({ message: 'El aviso de privacidad cambió; recarga la página' }),
+  }),
 }).refine((b) => !containsEmailLocalPart(b.password, b.email), {
   message: 'La contraseña no puede contener tu email',
   path:    ['password'],
@@ -63,19 +69,21 @@ export async function register(req: Request, res: Response, next: NextFunction) 
 
     const passwordHash = await hashPassword(password);
 
+    // Una sola sentencia: usuario, hash (tabla separada) y constancia de privacidad, o nada.
     const { rows } = await query<User>(
-      `INSERT INTO users (email, full_name, role, is_active)
-       VALUES ($1, $2, 'student', true)
-       RETURNING id, email, full_name, role, avatar_url, is_active, token_version, created_at`,
-      [email, fullName]
+      `WITH u AS (
+         INSERT INTO users (email, full_name, role, is_active)
+         VALUES ($1, $2, 'student', true)
+         RETURNING id, email, full_name, role, avatar_url, is_active, token_version, created_at
+       ), cr AS (
+         INSERT INTO user_credentials (user_id, password_hash) SELECT id, $3 FROM u
+       ), pc AS (
+         INSERT INTO privacy_consents (user_id, notice_version) SELECT id, $4 FROM u
+       )
+       SELECT * FROM u`,
+      [email, fullName, passwordHash, PRIVACY_NOTICE_VERSION]
     );
     const user = rows[0];
-
-    // Guardar hash de contraseña en tabla separada (buena práctica)
-    await query(
-      `INSERT INTO user_credentials (user_id, password_hash) VALUES ($1, $2)`,
-      [user.id, passwordHash]
-    );
 
     const { accessToken, refreshToken, expiresIn, tokenId } =
       generateTokenPair(user.id, user.email, user.role, user.token_version);
