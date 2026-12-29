@@ -155,8 +155,11 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       ⏸ bloqueado 2026-12-28 #3b6fe6: [humano] aprobar clase-01 de Matemática Básica, activar facturación Gemini y cargar GEMINI_API_KEY y CURSOAPP_* en el .env
 - [ ] UCP2 [manual]: tras UCP1 aprobado — backup, aplicar 014 y `seed:programs` en la BD de trabajo, importar los 4 cursos (quedan `in_review`) y publicar las 3 carreras.
       ⏸ bloqueado 2026-12-28 #f693f3: [humano] cerrar UCP1 (aprobar clase 1 y activar facturación Gemini) y luego correr UCP2 en sesión interactiva sobre la BD de trabajo
-- [ ] EQ-20261224-1: Aviso de privacidad y plan de brechas conforme al nuevo reglamento [requiere concilio]
+- [x] EQ-20261224-1: Aviso de privacidad y plan de brechas conforme al nuevo reglamento [requiere concilio] - cerrado 2026-12-28: EQ-20261224-1 aviso y casilla de privacidad en el registro con constancia atómica en BD (015), política y plan de brechas en borrador (eq-privacidad-consentimiento); pasó el tope por deriva: US$5,70
       Origen: equipo/automejora/2026-12-24.md, propuesta 1
+      QA: juvinqa APROBADO
+      npx vitest run (auth-service) → 5 files, 89 passed
+      playwright flujo-critico + i18n-tema (uxcero) → 1 + 6 passed (flujo falló 1 vez en frío)
 - [ ] EQ-20261224-2: Auditoría de accesibilidad WCAG 2.2 AA en login, quiz y visor [requiere concilio]
       Origen: equipo/automejora/2026-12-24.md, propuesta 2
 - [ ] EQ-20261224-3: Definir el tope de usuarios del Plan Academia y planes por tramos [requiere concilio]
