@@ -165,3 +165,4 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       ⏸ bloqueado 2026-12-28 #ac83c4: [humano] juvinqa rechaza: dos veces seguidas (la última, el fondo transparente de PublicControls, ya corregido); relanzar el ítem para la re-QA y el cierre
 - [ ] EQ-20261224-3: Definir el tope de usuarios del Plan Academia y planes por tramos [requiere concilio]
       Origen: equipo/automejora/2026-12-24.md, propuesta 3
+      ⏸ bloqueado 2026-12-28 #d41dc3: [decision] elegir tope de usuarios para S/ 355, precio y tope de 1-2 planes superiores y si hay descuento anual (EQ-20261224-3)
