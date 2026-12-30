@@ -138,6 +138,74 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
       --publish: 3 carreras publicadas, 0 cursos publicados; API 10 ciclos × 57 cursos, coming_soon, sin ids
       bordes: plan inválido no escribe; curso existente intacto; argumento desconocido rc=1; rollback por CHECK en Postgres real
 
+## Matemática Básica — curso completo (2026-12-30)
+
+Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 semanas que faltan. Cada ítem es autocontenido: su línea y lo indentado debajo son todo lo que recibe el agente.
+
+- [ ] MB-CL02: Matemática Básica, clase 2: Potencias, radicales y logaritmos. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-02.json` con el mismo esquema que clase-01.json (course, course_title, class 2, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-02-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-02.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 2 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL03: Matemática Básica, clase 3: Expresiones algebraicas y factorización. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-03.json` con el mismo esquema que clase-01.json (course, course_title, class 3, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-03-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-03.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 3 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL04: Matemática Básica, clase 4: Ecuaciones lineales y cuadráticas. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-04.json` con el mismo esquema que clase-01.json (course, course_title, class 4, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-04-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-04.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 4 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL05: Matemática Básica, clase 5: Inecuaciones y valor absoluto. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-05.json` con el mismo esquema que clase-01.json (course, course_title, class 5, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-05-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-05.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 5 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL06: Matemática Básica, clase 6: Sistemas de ecuaciones lineales. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-06.json` con el mismo esquema que clase-01.json (course, course_title, class 6, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-06-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-06.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 6 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL07: Matemática Básica, clase 7: Funciones: dominio, rango y gráfica. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-07.json` con el mismo esquema que clase-01.json (course, course_title, class 7, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-07-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-07.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 7 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL08: Matemática Básica, clase 8: Funciones lineales, cuadráticas y polinómicas. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-08.json` con el mismo esquema que clase-01.json (course, course_title, class 8, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-08-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-08.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 8 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL09: Matemática Básica, clase 9: Funciones exponenciales y logarítmicas. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-09.json` con el mismo esquema que clase-01.json (course, course_title, class 9, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-09-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-09.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 9 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-CL10: Matemática Básica, clase 10: Trigonometría: razones, identidades y aplicaciones. Riesgo: mecánico.
+      Escribir `infra/seeds/clases/matematica-basica/clase-10.json` con el mismo esquema que clase-01.json (course, course_title, class 10, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-10-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
+      Derivar `clase-10.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 10 --render`. Cerrar con el texto de cierre en la misma línea.
+      Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-SIL: sílabo del curso (semana 1). Riesgo: mecánico.
+      Sílabo de Matemática Básica: competencias, sesiones, evaluación y bibliografía, en el formato que este ítem fija; es el primer ítem no-clase, así que define el esquema que usan MB-PAR, MB-PRO1–3 y MB-FIN. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-PAR: examen parcial (semana 8). Riesgo: mecánico.
+      Examen parcial de Matemática Básica (clases 1–6), con su clave, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-PRO1: proyecto, semana 13. Riesgo: mecánico.
+      Proyecto de Matemática Básica, semana 13: planteamiento y primera entrega (clases 7–10), en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-PRO2: proyecto, semana 14. Riesgo: mecánico.
+      Proyecto de Matemática Básica, semana 14: desarrollo y avance, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-PRO3: proyecto, semana 15. Riesgo: mecánico.
+      Proyecto de Matemática Básica, semana 15: entrega final y rúbrica, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+- [ ] MB-FIN: evaluación final (semana 16). Riesgo: mecánico.
+      Evaluación final de Matemática Básica, con su clave, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
+      Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+
 ## `[manual]`
 
 - [ ] M2 [manual]: actualizar la copia `universityx` de la PC del cuarto (`git pull`) tras el push del driver; si GitHub no responde allá, desde esta PC.
