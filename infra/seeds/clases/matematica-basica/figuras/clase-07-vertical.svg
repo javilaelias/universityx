@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 320">
+  <title>Prueba de la recta vertical: la parábola es función y el círculo no</title>
+  <rect x="1" y="1" width="638" height="318" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <path d="M 60 60 Q 160 380 260 60" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <line x1="210" y1="30" x2="210" y2="240" stroke="#b45309" stroke-width="4"/>
+  <circle cx="210" cy="180" r="9" fill="#1f2937"/>
+  <circle cx="480" cy="140" r="90" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <line x1="520" y1="30" x2="520" y2="240" stroke="#b45309" stroke-width="4"/>
+  <circle cx="520" cy="59" r="9" fill="#1f2937"/>
+  <circle cx="520" cy="221" r="9" fill="#1f2937"/>
+  <text x="160" y="270" text-anchor="middle">1 corte</text>
+  <text x="160" y="302" text-anchor="middle">es función</text>
+  <text x="480" y="270" text-anchor="middle">2 cortes</text>
+  <text x="480" y="302" text-anchor="middle">no es función</text>
+</svg>
