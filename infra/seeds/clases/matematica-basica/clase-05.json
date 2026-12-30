@@ -1,0 +1,241 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "class": 5,
+  "title": "Inecuaciones y valor absoluto",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Redactada por Claude (2026-12-30) con la guía de estilo de la clase 1; pendiente de revisión del dueño.",
+    "Convenciones: se trabaja en los números reales; los intervalos abiertos usan paréntesis y los cerrados, corchetes.",
+    "No se tratan inecuaciones racionales, sistemas de inecuaciones ni inecuaciones en dos variables."
+  ],
+  "intro": "El ascensor dice «máximo 450 kg» y tu recarga alcanza para «hasta 100 minutos». En ambos casos no hay una sola respuesta, sino muchas que cumplen la condición. Eso se escribe con una inecuación.\n\nEn esta clase vas a resolver desigualdades y a mostrar sus soluciones en la recta. Al terminar podrás resolver inecuaciones lineales, cuadráticas y con valor absoluto.",
+  "sections": [
+    {
+      "heading": "Desigualdades e intervalos",
+      "content": "Para un juego del parque debes medir más de 1.20 m y como máximo 1.90 m. No hay una sola estatura válida: hay todo un tramo.\n\n![Recta numérica con el intervalo de -2 a 5: el extremo -2 no entra y el 5 sí](figuras/clase-05-intervalo.svg)\n\nEse tramo se llama intervalo y se dibuja sobre la recta.",
+      "concepts": [
+        {
+          "concept": "Signos de desigualdad",
+          "explanation": "< es «menor que» y > es «mayor que». Los signos ≤ y ≥ también admiten la igualdad.\n\nUna inecuación es una desigualdad con una incógnita, y suele tener muchas soluciones.",
+          "example": "«Máximo 450 kg» se escribe p ≤ 450: 450 kg está permitido y 451 kg no."
+        },
+        {
+          "concept": "Intervalos",
+          "explanation": "Un paréntesis indica que el extremo no entra y un corchete que sí entra. Con infinito siempre va paréntesis, porque no es un número.\n\nOjo: (2, 6) no incluye ni 2 ni 6.",
+          "example": "-2 < x ≤ 5 es el intervalo (-2, 5]. Y x ≥ 3 es [3, +∞)."
+        },
+        {
+          "concept": "Unión e intersección de intervalos",
+          "explanation": "La unión ∪ junta los números que están en alguno de los intervalos. La intersección ∩ deja solo los que están en los dos.",
+          "example": "[0, 5] ∩ [3, 8] = [3, 5]. En cambio, [0, 5] ∪ [3, 8] = [0, 8]."
+        }
+      ],
+      "application": "Una vacuna debe guardarse entre 2 °C y 8 °C, incluidos. Con la temperatura t, eso es 2 ≤ t ≤ 8, el intervalo [2, 8]. Una lectura de 9 °C queda fuera.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Qué intervalo representa -4 ≤ x < 1?",
+          "options": ["(-4, 1]", "[-4, 1)", "[-4, 1]", "(-4, 1)"],
+          "correctOptionIndex": 1,
+          "explanation": "El -4 entra (corchete) y el 1 no (paréntesis)."
+        },
+        {
+          "id": 2,
+          "question": "Para votar necesitas tener 18 años o más. Con e como edad, ¿cuál intervalo corresponde?",
+          "options": ["(18, +∞)", "(-∞, 18]", "[18, +∞)", "(-∞, 18)"],
+          "correctOptionIndex": 2,
+          "explanation": "«18 o más» es e ≥ 18, que incluye el 18."
+        },
+        {
+          "id": 3,
+          "question": "¿Cuál es la intersección de (1, 6) y [4, 9)?",
+          "options": ["(1, 9)", "(4, 6)", "[1, 9)", "[4, 6)"],
+          "correctOptionIndex": 3,
+          "explanation": "Están en los dos los números desde 4, incluido, hasta antes de 6."
+        }
+      ]
+    },
+    {
+      "heading": "Inecuaciones lineales",
+      "content": "Tienes S/ 50 para un plan que cobra S/ 30 fijos y S/ 0.20 por minuto. ¿Cuántos minutos puedes usar sin pasarte?\n\n![Al multiplicar por -1, la desigualdad 2 menor que 5 cambia a -2 mayor que -5](figuras/clase-05-cambio-signo.svg)\n\nSe resuelve casi como una ecuación, con una diferencia importante: la que muestra la figura.",
+      "concepts": [
+        {
+          "concept": "Despejar en una inecuación",
+          "explanation": "Puedes sumar o restar lo mismo en ambos lados sin cambiar el signo de desigualdad. Multiplicar o dividir por un número positivo tampoco lo cambia.",
+          "example": "3x - 4 < 11 da 3x < 15, así que x < 5: el intervalo (-∞, 5)."
+        },
+        {
+          "concept": "Invertir el signo con negativos",
+          "explanation": "Si multiplicas o divides ambos lados por un número negativo, el signo de desigualdad se invierte.\n\nOjo: es un error muy común en este tema.",
+          "example": "-2x ≥ 8 se divide entre -2 y queda x ≤ -4."
+        },
+        {
+          "concept": "Inecuaciones dobles",
+          "explanation": "Una expresión encerrada entre dos valores se resuelve haciendo la misma operación en las tres partes.",
+          "example": "-1 < 2x + 3 ≤ 9 da -4 < 2x ≤ 6, así que -2 < x ≤ 3."
+        }
+      ],
+      "application": "Para tu plan, con m minutos: 30 + 0.2m ≤ 50. Entonces 0.2m ≤ 20 y m ≤ 100. Como los minutos no son negativos, m va de 0 a 100.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Resuelve 3x - 5 > 10.",
+          "options": ["(5, +∞)", "(-∞, 5)", "[5, +∞)", "(15, +∞)"],
+          "correctOptionIndex": 0,
+          "explanation": "3x > 15, así que x > 5."
+        },
+        {
+          "id": 2,
+          "question": "Resuelve -2x + 7 ≤ 1.",
+          "options": ["x ≤ 3", "x ≥ 3", "x ≥ -3", "x ≤ -3"],
+          "correctOptionIndex": 1,
+          "explanation": "-2x ≤ -6. Al dividir entre -2 se invierte el signo: x ≥ 3."
+        },
+        {
+          "id": 3,
+          "question": "Un taxi cobra S/ 4 de arranque y S/ 2 por kilómetro. Con S/ 20, ¿cuántos kilómetros puedes recorrer como máximo?",
+          "options": ["10 km", "12 km", "8 km", "16 km"],
+          "correctOptionIndex": 2,
+          "explanation": "4 + 2k ≤ 20 da k ≤ 8."
+        }
+      ]
+    },
+    {
+      "heading": "Inecuaciones cuadráticas",
+      "content": "Un taller de polos gana o pierde según cuántos produce, y la cuenta tiene un término x². ¿En qué tramo hay ganancia?\n\n![Recta de signos de x menos 1 por x menos 4, negativa solo entre 1 y 4](figuras/clase-05-signos.svg)\n\nNo basta con hallar dónde vale cero: hay que ver el signo en cada tramo.",
+      "concepts": [
+        {
+          "concept": "Puntos críticos",
+          "explanation": "Deja cero en un lado y factoriza, como en la clase 3. Los valores que anulan cada factor parten la recta en tramos.",
+          "example": "x² - 5x + 4 < 0 es (x - 1)(x - 4) < 0, con puntos críticos 1 y 4."
+        },
+        {
+          "concept": "Tabla de signos",
+          "explanation": "Elige un número de prueba en cada tramo y mira el signo del producto. Quédate con los tramos que cumplen la desigualdad.\n\nOjo: los puntos críticos entran solo con ≤ o ≥.",
+          "example": "En (x - 1)(x - 4), con x = 0 da 4, con x = 2 da -2 y con x = 5 da 4. La solución de «< 0» es (1, 4)."
+        },
+        {
+          "concept": "Casos sin puntos críticos",
+          "explanation": "Si una expresión cuadrática no tiene raíces reales, tiene el mismo signo en toda la recta. La solución es todos los reales o ninguno.",
+          "example": "x² + 1 > 0 se cumple siempre, y x² + 1 < 0 nunca."
+        }
+      ],
+      "application": "La ganancia en cientos de soles al producir x decenas de polos es -x² + 10x - 16. Hay ganancia si es positiva, o sea si x² - 10x + 16 < 0. Factorizando, (x - 2)(x - 8) < 0: ganas entre 2 y 8 decenas, sin incluirlas.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Resuelve x² - 9 ≤ 0.",
+          "options": ["(-∞, -3] ∪ [3, +∞)", "[-3, 3]", "(-∞, 3]", "(-3, 3)"],
+          "correctOptionIndex": 1,
+          "explanation": "(x - 3)(x + 3) es negativo entre las raíces, y con ≤ estas entran."
+        },
+        {
+          "id": 2,
+          "question": "Resuelve x² - x - 6 > 0.",
+          "options": ["(-2, 3)", "(3, +∞)", "(-∞, -2) ∪ (3, +∞)", "(-∞, -3) ∪ (2, +∞)"],
+          "correctOptionIndex": 2,
+          "explanation": "(x - 3)(x + 2) > 0 se cumple fuera de las raíces -2 y 3."
+        },
+        {
+          "id": 3,
+          "question": "¿Cuál es la solución de x² + 4 < 0?",
+          "options": ["(-2, 2)", "Todos los reales", "Solo -2 y 2", "No tiene solución"],
+          "correctOptionIndex": 3,
+          "explanation": "x² ≥ 0, así que x² + 4 es al menos 4 y nunca es negativo."
+        }
+      ]
+    },
+    {
+      "heading": "Valor absoluto en ecuaciones e inecuaciones",
+      "content": "Una bolsa de arroz debe pesar 500 g, pero se admite un pequeño error hacia arriba o hacia abajo. Importa cuánto se aleja, no hacia dónde.\n\n![Los números a menos de 5 unidades de 3 van de -2 a 8](figuras/clase-05-distancia.svg)\n\nEn la clase 1 viste que |x| es la distancia al cero. Ahora |x - a| es la distancia entre x y a.",
+      "concepts": [
+        {
+          "concept": "Ecuaciones con valor absoluto",
+          "explanation": "Si k es positivo, |A| = k significa A = k o A = -k. Si k es cero, A = 0, y si k es negativo no hay solución.",
+          "example": "|x - 3| = 5 da x - 3 = 5 o x - 3 = -5, así que x = 8 o x = -2."
+        },
+        {
+          "concept": "Menor que: un solo intervalo",
+          "explanation": "Si k es positivo, |A| < k significa -k < A < k: la expresión queda cerca del cero. Con ≤ se incluyen los extremos.",
+          "example": "|2x - 1| ≤ 7 da -7 ≤ 2x - 1 ≤ 7, así que -3 ≤ x ≤ 4."
+        },
+        {
+          "concept": "Mayor que: dos intervalos",
+          "explanation": "Si k es positivo, |A| > k significa A < -k o A > k: la expresión queda lejos del cero.\n\nOjo: no lo escribas como una sola inecuación doble.",
+          "example": "|x + 2| > 4 da x < -6 o x > 2: (-∞, -6) ∪ (2, +∞)."
+        }
+      ],
+      "application": "La bolsa se acepta si su peso p difiere de 500 g en 8 g como máximo: |p - 500| ≤ 8. Entonces -8 ≤ p - 500 ≤ 8 y el peso va de 492 g a 508 g.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Resuelve |x - 4| = 6.",
+          "options": ["-2 y 10", "2 y 10", "Solo 10", "-10 y 2"],
+          "correctOptionIndex": 0,
+          "explanation": "x - 4 = 6 da 10, y x - 4 = -6 da -2."
+        },
+        {
+          "id": 2,
+          "question": "Resuelve |x - 1| < 3.",
+          "options": ["(-4, 2)", "(-2, 4)", "(-∞, 4)", "[-2, 4]"],
+          "correctOptionIndex": 1,
+          "explanation": "-3 < x - 1 < 3, así que -2 < x < 4."
+        },
+        {
+          "id": 3,
+          "question": "Resuelve |2x + 3| ≥ 5.",
+          "options": ["[-4, 1]", "(-∞, -1] ∪ [4, +∞)", "(-∞, -4] ∪ [1, +∞)", "[1, +∞)"],
+          "correctOptionIndex": 2,
+          "explanation": "2x + 3 ≤ -5 da x ≤ -4, y 2x + 3 ≥ 5 da x ≥ 1."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "question": "Resuelve 4 - 3x < 13.",
+      "options": ["x < -3", "x > 3", "x < 3", "x > -3"],
+      "correctOptionIndex": 3,
+      "explanation": "-3x < 9. Al dividir entre -3 se invierte el signo: x > -3."
+    },
+    {
+      "id": 2,
+      "question": "Resuelve x² - 4x ≤ 0.",
+      "options": ["[0, 4]", "(-∞, 4]", "(-∞, 0] ∪ [4, +∞)", "(0, 4)"],
+      "correctOptionIndex": 0,
+      "explanation": "x(x - 4) es negativo o cero entre 0 y 4, extremos incluidos."
+    },
+    {
+      "id": 3,
+      "question": "Un termostato mantiene la temperatura t a no más de 2 grados de 21 °C. ¿Qué intervalo de t corresponde?",
+      "options": ["(19, 23)", "[19, 23]", "[21, 23]", "(-∞, 23]"],
+      "correctOptionIndex": 1,
+      "explanation": "|t - 21| ≤ 2 da 19 ≤ t ≤ 23."
+    }
+  ],
+  "conclusions": [
+    "Una inecuación es una desigualdad con una incógnita.",
+    "Una inecuación suele tener muchas soluciones.",
+    "Los signos ≤ y ≥ admiten la igualdad.",
+    "El paréntesis excluye el extremo y el corchete lo incluye.",
+    "El infinito siempre va con paréntesis.",
+    "La unión junta los números de cualquiera de los intervalos.",
+    "La intersección deja solo los números comunes.",
+    "Sumar o restar lo mismo no cambia el sentido de la desigualdad.",
+    "Al multiplicar o dividir por un negativo, el signo se invierte.",
+    "En una inecuación doble se opera en las tres partes.",
+    "En un problema real se descartan los valores sin sentido.",
+    "En una inecuación cuadrática, primero deja cero en un lado.",
+    "Los puntos críticos parten la recta en tramos.",
+    "Un número de prueba da el signo de cada tramo.",
+    "Los puntos críticos entran solo con ≤ o ≥.",
+    "|x - a| es la distancia entre x y a.",
+    "Si k es positivo, |A| = k equivale a A = k o A = -k.",
+    "Si k es positivo, |A| < k equivale a -k < A < k.",
+    "Si k es positivo, |A| > k equivale a A < -k o A > k.",
+    "Un valor absoluto nunca es menor que un número negativo."
+  ]
+}

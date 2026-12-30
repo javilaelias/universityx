@@ -43,6 +43,7 @@
 - MB-CL02 (`mb-cl02-potencias`): clase 2 de Matemática Básica escrita, 4 figuras, `in_review`; sin publicar en la BD.
 - MB-CL03 (`mb-cl03-factorizacion`): clase 3 de Matemática Básica escrita, 4 figuras, `in_review`; sin publicar en la BD.
 - MB-CL04 (`mb-cl04-ecuaciones`): clase 4 de Matemática Básica escrita, 4 figuras, `in_review`; sin publicar en la BD.
+- MB-CL05 (`mb-cl05-inecuaciones`): clase 5 de Matemática Básica escrita, 4 figuras, `in_review`; sin publicar en la BD.
 - EQ-20261224-1 (`eq-privacidad-consentimiento`): aviso y casilla de privacidad en el registro, con constancia en BD (migración 015). Política y plan de brechas en borrador; los revisa un abogado.
 - CP4 (`cp4-seed-programs`): `npm run seed:programs [-- --publish]` carga el plan (3 carreras, 111 cursos en borrador); probado en uxcero, falta la BD de trabajo (4.3).
 - CP3 (`cp3-web-carreras`): web `/programs` con malla por ciclo y 3 estados; visor de `body_markdown` con react-markdown (ADR-002). Pendiente: lms expone `body_markdown` sin matrícula.
