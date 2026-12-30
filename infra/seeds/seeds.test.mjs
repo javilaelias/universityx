@@ -1,6 +1,6 @@
 // node --test infra/seeds/seeds.test.mjs
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { LATEX, ShapeError, checkResponse, renderClass, validateClass } from '../../scripts/generar-clase-cursoapp.mjs';
 import { SVG_NS, figureProblems } from './figuras.mjs';
@@ -117,4 +117,18 @@ test('el .md de la clase 1 coincide con el JSON y no trae LaTeX', () => {
   const md = readFileSync(new URL('clase-01.md', classDir), 'utf8').replaceAll('\r\n', '\n');
   assert.equal(md, renderClass(loadClass()));
   assert.ok(!LATEX.test(JSON.stringify(loadClass()).replaceAll('\\\\', '\\')));
+});
+
+// Toda clase escrita (cualquier número): válida, con sus propias figuras, sin LaTeX y con el .md al día.
+test('cada clase de matemática básica es válida y su .md coincide', () => {
+  for (const file of readdirSync(classDir).filter((f) => /^clase-\d{2}\.json$/.test(f))) {
+    const c = JSON.parse(readFileSync(new URL(file, classDir), 'utf8'));
+    assert.deepEqual(validateClass(c), [], file);
+    const { cited, problems } = figureProblems(JSON.stringify(c), readFigure);
+    assert.deepEqual(problems, [], file);
+    assert.ok(cited.every((p) => p.startsWith(`figuras/${file.slice(0, 8)}-`)), file);
+    assert.ok(!LATEX.test(JSON.stringify(c).replaceAll('\\\\', '\\')), file);
+    const md = readFileSync(new URL(file.replace('.json', '.md'), classDir), 'utf8').replaceAll('\r\n', '\n');
+    assert.equal(md, renderClass(c), file);
+  }
 });
