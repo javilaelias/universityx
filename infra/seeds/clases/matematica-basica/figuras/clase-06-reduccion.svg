@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="30" fill="#1f2937">
+  <title>Al sumar 3x + 2y = 16 con x - 2y = 0 desaparece la y y queda 4x = 16</title>
+  <rect x="1" y="1" width="638" height="318" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <text x="430" y="75" text-anchor="end">3x + 2y = 16</text>
+  <text x="430" y="130" text-anchor="end">x - 2y = 0</text>
+  <text x="170" y="130" text-anchor="middle" font-size="36">+</text>
+  <line x1="150" y1="155" x2="470" y2="155" stroke="#1f2937" stroke-width="3"/>
+  <text x="430" y="205" text-anchor="end" font-weight="700" fill="#0369a1">4x = 16</text>
+  <text x="320" y="270" text-anchor="middle">+2y y -2y suman cero</text>
+</svg>

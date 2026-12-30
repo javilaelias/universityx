@@ -1,0 +1,249 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "class": 6,
+  "title": "Sistemas de ecuaciones lineales",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Redacción inicial 2026-12-30 (Claude, cambio mb-cl06-sistemas) con la guía de estilo de clase-1-amena; pendiente de revisión del dueño."
+  ],
+  "intro": "En la feria vendiste 10 vasos entre chicha y jugo y juntaste S/ 32. ¿Cuántos fueron de cada uno? Con un solo dato hay muchas respuestas posibles; con los dos, solo una.\n\nEn esta clase vas a manejar dos o más condiciones a la vez. Al terminar podrás plantear un sistema, resolverlo por varios caminos y saber cuándo no tiene solución.",
+  "sections": [
+    {
+      "heading": "Dos condiciones a la vez",
+      "content": "Alguien te dice: «Pienso dos números que suman 5». Pueden ser 4 y 1, o 3 y 2, o muchos más. Si agrega «y su diferencia es 1» (el primero menos el segundo), solo quedan el 3 y el 2.\n\n![Las rectas x + y = 5 y x - y = 1 dibujadas en un plano; se cruzan en el punto (3, 2)](figuras/clase-06-cruce.svg)\n\nCada ecuación es una recta, y la respuesta está donde las dos se cruzan.",
+      "concepts": [
+        {
+          "concept": "Sistema de dos ecuaciones",
+          "explanation": "Es un par de ecuaciones que deben cumplirse al mismo tiempo, con las mismas incógnitas. Si son lineales, su forma general es a₁x + b₁y = c₁ y a₂x + b₂y = c₂.\n\nLineal significa que x e y aparecen elevadas a 1 y no se multiplican entre sí: no hay x², ni xy, ni raíces de la incógnita.",
+          "example": "x + y = 5 junto con x - y = 1 es un sistema lineal de dos ecuaciones con dos incógnitas."
+        },
+        {
+          "concept": "Qué es una solución",
+          "explanation": "Es un par de valores (x, y) que hace verdaderas las dos ecuaciones. Si cumple solo una, no es solución del sistema.\n\nOjo: comprueba siempre en las dos, no solo en la primera.",
+          "example": "(4, 1) cumple 4 + 1 = 5, pero 4 - 1 = 3 y no 1. En cambio, (3, 2) cumple las dos."
+        },
+        {
+          "concept": "Método gráfico",
+          "explanation": "Dibujas cada recta con dos puntos y miras dónde se cruzan. Sirve para entender qué está pasando.\n\nSi el cruce cae en decimales, la lectura del dibujo es aproximada y conviene calcular con álgebra.",
+          "example": "Para x + y = 5 usa los puntos (0, 5) y (5, 0); para x - y = 1, los puntos (1, 0) y (3, 2)."
+        }
+      ],
+      "application": "Dos planes de celular cobran distinto: uno, S/ 20 fijos más S/ 0.50 por minuto; otro, S/ 35 fijos más S/ 0.20. Cada plan es una recta. El cruce te dice con cuántos minutos cuestan igual, y a partir de ahí cambia cuál te conviene.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "En una tienda, los precios x e y (en soles) cumplen x + y = 7 y 2x - y = 5. ¿Qué par (x, y) es la solución?",
+          "options": ["(3, 4)", "(4, 3)", "(5, 2)", "(2, 5)"],
+          "correctOptionIndex": 1,
+          "explanation": "Con (4, 3): 4 + 3 = 7 y 2·4 - 3 = 5, cumple las dos. Los otros pares suman 7, pero no cumplen la segunda."
+        },
+        {
+          "id": 2,
+          "question": "Dos caminos de un parque siguen las rectas y = x + 1 e y = -x + 5. ¿En qué punto se cruzan?",
+          "options": ["(3, 2)", "(1, 2)", "(2, 3)", "(4, 1)"],
+          "correctOptionIndex": 2,
+          "explanation": "En el cruce las dos dan la misma y: x + 1 = -x + 5, así que 2x = 4, x = 2 e y = 3."
+        },
+        {
+          "id": 3,
+          "question": "Un plan cuesta 20 + 0.5m soles y otro 35 + 0.2m soles, donde m son los minutos. ¿Con cuántos minutos cuestan lo mismo?",
+          "options": ["50 minutos", "30 minutos", "75 minutos", "15 minutos"],
+          "correctOptionIndex": 0,
+          "explanation": "20 + 0.5m = 35 + 0.2m da 0.3m = 15, así que m = 50. Los dos planes cuestan S/ 45."
+        }
+      ]
+    },
+    {
+      "heading": "Sustitución e igualación",
+      "content": "Si vendiste 10 vasos entre chicha y jugo, puedes decir «los de chicha son 10 menos los de jugo». Así cambias dos incógnitas por una sola.\n\n![Cuatro pasos: despeja y = 10 - x, reemplaza en 5x + 2(10 - x) = 32, resuelve x = 4 y regresa para hallar y = 6](figuras/clase-06-sustitucion.svg)",
+      "concepts": [
+        {
+          "concept": "Sustitución",
+          "explanation": "Despejas una incógnita en una ecuación y la reemplazas en la otra. Queda una ecuación con una sola incógnita, como las de la clase 4. Con su resultado regresas al despeje y hallas la segunda.\n\nOjo: reemplaza con paréntesis, porque 2(10 - x) es 20 - 2x y no 20 - x.",
+          "example": "Con x jugos a S/ 5 e y chichas a S/ 2: x + y = 10 y 5x + 2y = 32. De y = 10 - x sale 5x + 20 - 2x = 32, así que x = 4 e y = 6."
+        },
+        {
+          "concept": "Igualación",
+          "explanation": "Despejas la misma incógnita en las dos ecuaciones e igualas los resultados: si las dos expresiones valen y, son iguales entre sí. Es cómodo cuando ambas ya vienen despejadas.",
+          "example": "y = 2x + 1 e y = x + 4: entonces 2x + 1 = x + 4, x = 3 e y = 7."
+        },
+        {
+          "concept": "Elegir y comprobar",
+          "explanation": "Usa sustitución si alguna incógnita tiene coeficiente 1 o -1, porque despejarla no crea fracciones. Al final reemplaza los dos valores en las ecuaciones originales.",
+          "example": "En la feria: 4 + 6 = 10 vasos y 5·4 + 2·6 = 32 soles. Las dos se cumplen."
+        }
+      ],
+      "application": "Un gimnasio cobra S/ 50 de matrícula y S/ 60 al mes; otro no cobra matrícula, pero pide S/ 70 al mes. Igualas los totales: 50 + 60m = 70m, así que m = 5. Al quinto mes los dos suman S/ 350; si vas a quedarte más, conviene el primero.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Resuelve por sustitución: y = 3x y x + y = 24. ¿Cuánto valen x e y?",
+          "options": ["x = 8, y = 16", "x = 6, y = 18", "x = 18, y = 6", "x = 4, y = 12"],
+          "correctOptionIndex": 1,
+          "explanation": "Reemplazas y por 3x: x + 3x = 24, 4x = 24, x = 6 e y = 18."
+        },
+        {
+          "id": 2,
+          "question": "Resuelve por igualación: y = 2x - 3 e y = x + 4.",
+          "options": ["x = 1, y = 5", "x = 7, y = 17", "x = 7, y = 11", "x = -7, y = -3"],
+          "correctOptionIndex": 2,
+          "explanation": "2x - 3 = x + 4 da x = 7. Luego y = 7 + 4 = 11, y también 2·7 - 3 = 11."
+        },
+        {
+          "id": 3,
+          "question": "En la librería, 2 cuadernos y 1 lapicero cuestan S/ 12; 1 cuaderno y 3 lapiceros cuestan S/ 11. ¿Cuánto cuesta cada cosa?",
+          "options": ["Cuaderno S/ 5 y lapicero S/ 2", "Cuaderno S/ 4 y lapicero S/ 4", "Cuaderno S/ 2 y lapicero S/ 5", "Cuaderno S/ 3 y lapicero S/ 6"],
+          "correctOptionIndex": 0,
+          "explanation": "Sean c el precio del cuaderno y l el del lapicero. De la primera, l = 12 - 2c. En la segunda: c + 3(12 - 2c) = 11, así que -5c = -25, c = 5 y l = 2."
+        }
+      ]
+    },
+    {
+      "heading": "Reducción: sumar ecuaciones",
+      "content": "Piensa en dos balanzas en equilibrio. Si juntas en una sola lo de los dos platillos izquierdos y lo de los dos derechos, el equilibrio se mantiene. Con ecuaciones pasa igual: puedes sumarlas miembro a miembro.\n\n![Suma de 3x + 2y = 16 con x - 2y = 0: los términos con y se anulan y queda 4x = 16](figuras/clase-06-reduccion.svg)\n\nSi una incógnita desaparece al sumar, lo demás sale enseguida.",
+      "concepts": [
+        {
+          "concept": "Eliminar sumando o restando",
+          "explanation": "Si una incógnita tiene coeficientes opuestos, sumas las ecuaciones; si son iguales, las restas.\n\nOjo: al restar, cambia el signo de todos los términos de la segunda ecuación, también el del lado derecho.",
+          "example": "3x + 2y = 16 más x - 2y = 0 da 4x = 16. Entonces x = 4 y, como 4 - 2y = 0, y = 2."
+        },
+        {
+          "concept": "Multiplicar antes de sumar",
+          "explanation": "Si los coeficientes no coinciden, multiplicas una o ambas ecuaciones por un número distinto de cero. Se multiplica toda la ecuación, y sus soluciones no cambian.",
+          "example": "2x + 3y = 12 y 3x + 2y = 13: multiplica por 3 y por 2 para obtener 6x + 9y = 36 y 6x + 4y = 26. Al restar, 5y = 10, y = 2 y x = 3."
+        },
+        {
+          "concept": "Tres incógnitas, paso a paso",
+          "explanation": "Con x, y, z se usa la misma idea: eliminas incógnitas hasta dejar el sistema escalonado, donde cada ecuación tiene una incógnita menos que la anterior. Luego resuelves de abajo hacia arriba.",
+          "example": "x + y + z = 6, y + z = 5 y z = 3: primero z = 3, luego y = 2 y al final x = 1."
+        }
+      ],
+      "application": "Un tostador prepara 10 kg de mezcla con café de S/ 30 y de S/ 20 el kilo, y quiere que cueste S/ 240 en total. Plantea x + y = 10 y 30x + 20y = 240. Al restar 20 veces la primera queda 10x = 40: son 4 kg del primero y 6 kg del segundo.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Dos hermanos tienen S/ 15 entre los dos y uno tiene S/ 3 más que el otro: x + y = 15, x - y = 3. ¿Cuánto tiene cada uno?",
+          "options": ["x = 10, y = 5", "x = 12, y = 3", "x = 8, y = 7", "x = 9, y = 6"],
+          "correctOptionIndex": 3,
+          "explanation": "Al sumar, 2x = 18 y x = 9. Entonces y = 15 - 9 = 6, y se cumple 9 - 6 = 3."
+        },
+        {
+          "id": 2,
+          "question": "En el sistema 4x + 3y = 10 y 5x - 6y = -7, ¿qué paso elimina la y?",
+          "options": [
+            "Sumar las dos ecuaciones tal como están",
+            "Multiplicar la primera por 2 y sumarla a la segunda",
+            "Multiplicar la segunda por 2 y sumarla a la primera",
+            "Multiplicar la primera por 2 y restarle la segunda"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "La primera por 2 es 8x + 6y = 20. Al sumarle 5x - 6y = -7 queda 13x = 13, así que x = 1 e y = 2."
+        },
+        {
+          "id": 3,
+          "question": "Resuelve el sistema escalonado: x + y + z = 10, y + z = 7, z = 4.",
+          "options": ["x = 3, y = 3, z = 4", "x = 7, y = 3, z = 4", "x = 4, y = 2, z = 4", "x = 3, y = 4, z = 3"],
+          "correctOptionIndex": 0,
+          "explanation": "Con z = 4 sale y = 7 - 4 = 3. Luego x = 10 - 3 - 4 = 3."
+        }
+      ]
+    },
+    {
+      "heading": "Una solución, ninguna o infinitas",
+      "content": "No todo sistema tiene una respuesta única. Dos calles rectas pueden cruzarse una vez, ir siempre separadas o ser en realidad la misma calle con dos nombres.\n\n![Tres dibujos: rectas que se cruzan con una solución, rectas paralelas sin solución y rectas que coinciden con infinitas soluciones](figuras/clase-06-casos.svg)",
+      "concepts": [
+        {
+          "concept": "Compatible determinado",
+          "explanation": "Tiene exactamente una solución: las rectas se cruzan en un punto. Ocurre cuando las rectas tienen distinta inclinación.",
+          "example": "x + y = 5 y x - y = 1 solo se cumplen a la vez con (3, 2)."
+        },
+        {
+          "concept": "Incompatible",
+          "explanation": "No tiene solución: las rectas son paralelas y distintas. Al resolver, las incógnitas desaparecen y queda una falsedad.",
+          "example": "x + y = 4 y x + y = 6: al restar queda 0 = -2, que es falso."
+        },
+        {
+          "concept": "Compatible indeterminado",
+          "explanation": "Tiene infinitas soluciones: las dos ecuaciones describen la misma recta. Al resolver queda una igualdad siempre verdadera, como 0 = 0.\n\nOjo: infinitas no significa que cualquier par sirva; solo los puntos de esa recta.",
+          "example": "x + y = 4 y 2x + 2y = 8: la segunda es la primera por 2. Sirven (1, 3) y (4, 0), pero no (1, 1)."
+        },
+        {
+          "concept": "Comparar coeficientes",
+          "explanation": "Si a₂, b₂ y c₂ no son cero, mira las razones.\n\nSi a₁/a₂ ≠ b₁/b₂, hay una solución. Si a₁/a₂ = b₁/b₂ ≠ c₁/c₂, no hay ninguna. Si las tres razones son iguales, hay infinitas.",
+          "example": "En x + y = 4 y 2x + 2y = 8 las tres razones valen 1/2: infinitas soluciones."
+        }
+      ],
+      "application": "Anotas que 3 panes y 2 leches costaron S/ 11, y después que 6 panes y 4 leches costaron S/ 25 a los mismos precios. El doble de la primera compra debía ser S/ 22. El sistema no tiene solución: hay un dato mal anotado.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuántas soluciones tiene el sistema 2x + y = 3 y 4x + 2y = 10?",
+          "options": ["Una", "Dos", "Infinitas", "Ninguna"],
+          "correctOptionIndex": 3,
+          "explanation": "El doble de la primera es 4x + 2y = 6, pero la segunda pide 10. Como 6 ≠ 10, las rectas son paralelas."
+        },
+        {
+          "id": 2,
+          "question": "¿Cuántas soluciones tiene el sistema x - 3y = 2 y 3x - 9y = 6?",
+          "options": ["Infinitas", "Una", "Ninguna", "Exactamente tres"],
+          "correctOptionIndex": 0,
+          "explanation": "La segunda ecuación es la primera multiplicada por 3: es la misma recta."
+        },
+        {
+          "id": 3,
+          "question": "¿Para qué valor de k el sistema x + 2y = 5 y 3x + ky = 10 no tiene solución?",
+          "options": ["k = 2", "k = 6", "k = 4", "k = -6"],
+          "correctOptionIndex": 1,
+          "explanation": "Con k = 6 las razones de los coeficientes de x e y son iguales (1/3 = 2/6), pero 5/10 es distinta: rectas paralelas."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "question": "Resuelve: 2x + y = 11 y x - y = 1.",
+      "options": ["x = 5, y = 1", "x = 3, y = 5", "x = 4, y = 3", "x = 6, y = 5"],
+      "correctOptionIndex": 2,
+      "explanation": "Al sumar, 3x = 12 y x = 4. Luego y = 4 - 1 = 3."
+    },
+    {
+      "id": 2,
+      "question": "Si un sistema de dos ecuaciones lineales con dos incógnitas, cada una representada por una recta, no tiene solución, ¿cómo se ven sus rectas?",
+      "options": ["Se cruzan en un punto", "Son paralelas y distintas", "Coinciden por completo", "Se cruzan en el origen"],
+      "correctOptionIndex": 1,
+      "explanation": "Sin solución significa que no comparten ningún punto: son paralelas y distintas."
+    },
+    {
+      "id": 3,
+      "question": "En un estacionamiento hay 12 vehículos entre autos y motos, con 38 ruedas en total. ¿Cuántos hay de cada tipo?",
+      "options": ["7 autos y 5 motos", "5 autos y 7 motos", "8 autos y 4 motos", "9 autos y 3 motos"],
+      "correctOptionIndex": 0,
+      "explanation": "a + m = 12 y 4a + 2m = 38. Al restar el doble de la primera queda 2a = 14: son 7 autos y 5 motos."
+    }
+  ],
+  "conclusions": [
+    "Un sistema pide que varias ecuaciones se cumplan al mismo tiempo.",
+    "Un sistema es lineal cuando las incógnitas están elevadas a 1 y no se multiplican entre sí.",
+    "Una solución debe cumplir todas las ecuaciones, no solo una.",
+    "En el plano, cada ecuación lineal de las incógnitas x e y es una recta.",
+    "La solución única es el punto donde las rectas se cruzan.",
+    "El método gráfico ayuda a entender, pero puede dar valores aproximados.",
+    "Sustitución: despeja una incógnita y reemplázala en la otra ecuación.",
+    "Al sustituir, usa paréntesis para no perder términos ni signos.",
+    "Igualación: despeja la misma incógnita en las dos ecuaciones e iguala.",
+    "Reducción: suma o resta ecuaciones para eliminar una incógnita.",
+    "Puedes multiplicar toda una ecuación por un número distinto de cero sin cambiar sus soluciones.",
+    "Al restar ecuaciones, cambia el signo de todos los términos de la que restas.",
+    "Con tres incógnitas conviene escalonar y resolver de abajo hacia arriba.",
+    "Compatible determinado: exactamente una solución.",
+    "Incompatible: ninguna solución; con dos incógnitas y dos ecuaciones, las rectas son paralelas.",
+    "Compatible indeterminado: infinitas soluciones; en el caso de dos rectas, coinciden.",
+    "Si al resolver queda una falsedad como 0 = 2, no hay solución.",
+    "Si dos ecuaciones describen la misma recta, al eliminar queda 0 = 0 y hay infinitas soluciones.",
+    "Para plantear un problema, nombra primero qué representa cada incógnita.",
+    "Comprueba la respuesta en las ecuaciones originales y en el enunciado."
+  ]
+}
