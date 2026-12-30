@@ -142,11 +142,12 @@ y la clase 1 de Matemática Básica en `infra/seeds/clases/`. Donde ese cambio y
 
 Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 semanas que faltan. Cada ítem es autocontenido: su línea y lo indentado debajo son todo lo que recibe el agente.
 
-- [ ] MB-CL02: Matemática Básica, clase 2: Potencias, radicales y logaritmos. Riesgo: mecánico.
+- [x] MB-CL02: Matemática Básica, clase 2: Potencias, radicales y logaritmos. Riesgo: mecánico. - cerrado 2026-12-30: MB-CL02 clase 2 (Potencias, radicales y logaritmos) con 4 figuras, in_review, seeds 10/10, sin publicar (cambio mb-cl02-potencias)
       Escribir `infra/seeds/clases/matematica-basica/clase-02.json` con el mismo esquema que clase-01.json (course, course_title, class 2, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-02-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
       Derivar `clase-02.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 2 --render`. Cerrar con el texto de cierre en la misma línea.
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+      QA: juvinqa APROBADO
 - [ ] MB-CL03: Matemática Básica, clase 3: Expresiones algebraicas y factorización. Riesgo: mecánico.
       Escribir `infra/seeds/clases/matematica-basica/clase-03.json` con el mismo esquema que clase-01.json (course, course_title, class 3, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-03-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
       Derivar `clase-03.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 3 --render`. Cerrar con el texto de cierre en la misma línea.
