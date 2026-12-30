@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Balanza en equilibrio con tres cajas x y 4 unidades en un plato y 19 unidades en el otro</title>
+  <rect x="1" y="1" width="638" height="318" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <polygon points="320,190 285,250 355,250" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <line x1="90" y1="188" x2="550" y2="188" stroke="#0369a1" stroke-width="6"/>
+  <rect x="90" y="130" width="50" height="55" fill="#fef3c7" stroke="#0369a1" stroke-width="3"/>
+  <rect x="145" y="130" width="50" height="55" fill="#fef3c7" stroke="#0369a1" stroke-width="3"/>
+  <rect x="200" y="130" width="50" height="55" fill="#fef3c7" stroke="#0369a1" stroke-width="3"/>
+  <text x="115" y="166" text-anchor="middle">x</text>
+  <text x="170" y="166" text-anchor="middle">x</text>
+  <text x="225" y="166" text-anchor="middle">x</text>
+  <circle cx="285" cy="158" r="27" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <text x="285" y="167" text-anchor="middle">4</text>
+  <rect x="420" y="120" width="110" height="65" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <text x="475" y="161" text-anchor="middle">19</text>
+  <text x="320" y="65" text-anchor="middle">3x + 4 = 19</text>
+  <text x="320" y="295" text-anchor="middle">Lo que haces a un lado, hazlo al otro</text>
+</svg>

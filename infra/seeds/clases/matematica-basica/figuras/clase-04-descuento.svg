@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Barra del precio p dividida en 80 por ciento que se paga, 96 soles, y 20 por ciento de rebaja</title>
+  <rect x="1" y="1" width="638" height="318" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <text x="320" y="65" text-anchor="middle">Precio sin descuento: p</text>
+  <rect x="70" y="100" width="400" height="90" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <rect x="470" y="100" width="100" height="90" fill="#fef3c7" stroke="#0369a1" stroke-width="3"/>
+  <text x="270" y="155" text-anchor="middle">80 % de p = S/ 96</text>
+  <text x="520" y="155" text-anchor="middle">20 %</text>
+  <text x="270" y="230" text-anchor="middle">lo que pagas</text>
+  <text x="520" y="230" text-anchor="middle">rebaja</text>
+  <text x="320" y="285" text-anchor="middle">0.8p = 96, entonces p = 120</text>
+</svg>
