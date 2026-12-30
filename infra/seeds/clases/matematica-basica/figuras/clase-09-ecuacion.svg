@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>La curva y = 2ˣ alcanza el valor 10 en x ≈ 3.32</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="60" y1="320" x2="590" y2="320" stroke="#6b7280" stroke-width="2"/>
+  <line x1="80" y1="340" x2="80" y2="20" stroke="#6b7280" stroke-width="2"/>
+  <line x1="80" y1="145" x2="580" y2="145" stroke="#b45309" stroke-width="4"/>
+  <line x1="479" y1="145" x2="479" y2="320" stroke="#9ca3af" stroke-width="2"/>
+  <path d="M 80 302.5 L 140 295.3 L 200 285.0 L 260 270.5 L 320 250.0 L 380 221.0 L 440 180.0 L 500 122.0 L 560 40.0" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <circle cx="479" cy="145" r="8" fill="#1f2937"/>
+  <text x="100" y="132" fill="#92400e">y = 10</text>
+  <text x="530" y="55" text-anchor="end" fill="#0369a1">y = 2ˣ</text>
+  <text x="479" y="350" text-anchor="middle">x ≈ 3.32</text>
+  <text x="600" y="328">x</text>
+  <text x="55" y="35">y</text>
+</svg>

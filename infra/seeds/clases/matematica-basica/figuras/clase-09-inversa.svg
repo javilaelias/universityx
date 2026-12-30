@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>y = 2ˣ e y = log₂ x son simétricas respecto de y = x</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="110" y1="253" x2="500" y2="253" stroke="#6b7280" stroke-width="2"/>
+  <line x1="220" y1="348" x2="220" y2="14" stroke="#6b7280" stroke-width="2"/>
+  <line x1="133" y1="340" x2="452" y2="21" stroke="#9ca3af" stroke-width="2"/>
+  <path d="M 133 249.4 L 162 245.8 L 191 238.5 L 220 224 L 249 195 L 263.5 171.0 L 278 137 L 292.5 89.0 L 307 21" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <path d="M 223.6 340 L 227.2 311 L 234.5 282 L 249 253 L 278 224 L 302.0 209.5 L 336 195 L 384.0 180.5 L 452 166" fill="none" stroke="#b45309" stroke-width="5"/>
+  <circle cx="220" cy="224" r="8" fill="#1f2937"/>
+  <circle cx="249" cy="253" r="8" fill="#1f2937"/>
+  <text x="200" y="195" text-anchor="end" fill="#0369a1">y = 2ˣ</text>
+  <text x="465" y="170" fill="#92400e">y = log₂ x</text>
+  <text x="465" y="35">y = x</text>
+  <text x="208" y="224" text-anchor="end">(0, 1)</text>
+  <text x="258" y="285">(1, 0)</text>
+  <text x="510" y="262">x</text>
+  <text x="195" y="35">y</text>
+</svg>

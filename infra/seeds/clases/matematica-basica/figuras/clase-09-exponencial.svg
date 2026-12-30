@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>y = 2ˣ sube y y = (1/2)ˣ baja; ambas pasan por (0, 1)</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="50" y1="320" x2="590" y2="320" stroke="#6b7280" stroke-width="2"/>
+  <line x1="320" y1="345" x2="320" y2="20" stroke="#6b7280" stroke-width="2"/>
+  <path d="M 80 315.6 L 120 313.8 L 160 311.2 L 200 307.6 L 240 302.5 L 280 295.3 L 320 285.0 L 360 270.5 L 400 250.0 L 440 221.0 L 480 180.0 L 520 122.0 L 560 40.0" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <path d="M 80 40.0 L 120 122.0 L 160 180.0 L 200 221.0 L 240 250.0 L 280 270.5 L 320 285.0 L 360 295.3 L 400 302.5 L 440 307.6 L 480 311.2 L 520 313.8 L 560 315.6" fill="none" stroke="#b45309" stroke-width="5"/>
+  <circle cx="320" cy="285" r="8" fill="#1f2937"/>
+  <text x="540" y="55" text-anchor="end" fill="#0369a1">y = 2ˣ</text>
+  <text x="105" y="55" fill="#92400e">y = (1/2)ˣ</text>
+  <text x="335" y="230">(0, 1)</text>
+  <text x="595" y="310">x</text>
+  <text x="295" y="40">y</text>
+  <text x="470" y="350" text-anchor="middle">asíntota y = 0</text>
+</svg>

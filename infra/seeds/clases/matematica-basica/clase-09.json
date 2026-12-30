@@ -1,0 +1,315 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "class": 9,
+  "title": "Funciones exponenciales y logarítmicas",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Redacción inicial 2026-12-30 (Claude, cambio mb-cl09-exponenciales) con la guía de estilo de clase-1-amena; pendiente de revisión del dueño.",
+    "Se apoya en las potencias y las propiedades de los logaritmos de la clase 2; log sin base es log₁₀."
+  ],
+  "intro": "Alguien reenvía un mensaje a dos personas, y cada una a otras dos. Al rato lo tiene medio barrio. Con el efecto de una pastilla pasa lo contrario: cada cierto tiempo queda la mitad.\n\nAl terminar esta clase podrás graficar funciones exponenciales y logarítmicas, modelar crecimientos y caídas y resolver ecuaciones donde la incógnita está en el exponente.",
+  "sections": [
+    {
+      "heading": "La función exponencial",
+      "content": "Doblas una hoja de papel y tienes 2 capas. La doblas otra vez y son 4, luego 8. Con cada doblez no sumas lo mismo: multiplicas por 2.\n\n![Gráficas de y = 2ˣ, que sube, y de y = (1/2)ˣ, que baja; ambas pasan por (0, 1) y quedan por encima del eje x](figuras/clase-09-exponencial.svg)\n\nAquí la variable está en el exponente.",
+      "concepts": [
+        {
+          "concept": "Función exponencial",
+          "explanation": "Tiene la forma f(x) = aˣ, con a > 0 y a ≠ 1. El número a es la base y la variable es el exponente.\n\nOjo: x² no es exponencial, porque ahí la variable está en la base.",
+          "example": "Si f(x) = 2ˣ, entonces f(3) = 8, f(0) = 1 y f(-1) = 1/2."
+        },
+        {
+          "concept": "Crece o decrece",
+          "explanation": "Si a > 1, la función crece cada vez más rápido. Si 0 < a < 1, decrece y se acerca a cero.",
+          "example": "2ˣ sube: 1, 2, 4, 8. En cambio, (1/2)ˣ baja: 1, 1/2, 1/4, 1/8."
+        },
+        {
+          "concept": "Dominio, rango y asíntota",
+          "explanation": "El dominio son todos los reales y el rango son los positivos: aˣ nunca vale cero ni es negativo. La recta y = 0 es su asíntota: la curva se acerca a ella sin tocarla.",
+          "example": "2⁻¹⁰ = 1/1024. Es muy pequeño, pero sigue siendo positivo."
+        }
+      ],
+      "application": "Un mensaje que cada persona reenvía a 3 nuevas llega en el paso n a 3ⁿ personas. En el paso 6 ya son 729 personas nuevas.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuál de estas es una función exponencial?",
+          "options": [
+            "f(x) = x³",
+            "f(x) = 3x",
+            "f(x) = 3ˣ",
+            "f(x) = ∛x"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "Solo en 3ˣ la variable está en el exponente."
+        },
+        {
+          "id": 2,
+          "question": "Si f(x) = 5 · 2ˣ, ¿cuánto vale f(3)?",
+          "options": [
+            "30",
+            "40",
+            "1000",
+            "13"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "Primero la potencia: 2³ = 8. Luego 5 · 8 = 40."
+        },
+        {
+          "id": 3,
+          "question": "¿Cuál de estas funciones es decreciente?",
+          "options": [
+            "f(x) = 0.8ˣ",
+            "f(x) = 1.2ˣ",
+            "f(x) = 3ˣ",
+            "f(x) = 10ˣ"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Con la base entre 0 y 1 la función decrece; 0.8 cumple esa condición."
+        }
+      ]
+    },
+    {
+      "heading": "Crecimiento y decaimiento",
+      "content": "Tomas 400 mg de un medicamento. Supón que cada 6 horas tu cuerpo elimina la mitad de lo que queda. No se va todo de golpe ni la misma cantidad cada vez.\n\n![Barras con la cantidad de medicamento: 400 mg al inicio, 200 mg a las 6 horas, 100 mg a las 12 y 50 mg a las 18](figuras/clase-09-decaimiento.svg)",
+      "concepts": [
+        {
+          "concept": "Cambio porcentual repetido",
+          "explanation": "Si una cantidad C crece a una tasa r en cada periodo, después de t periodos vale C(1 + r)ᵗ. Si disminuye, vale C(1 - r)ᵗ.\n\nOjo: escribe el porcentaje como decimal; 5 % es 0.05.",
+          "example": "S/ 1000 al 5 % anual compuesto son 1000 · 1.05² = 1102.50 soles a los 2 años."
+        },
+        {
+          "concept": "Vida media y tiempo de duplicación",
+          "explanation": "La vida media es el tiempo en que una cantidad se reduce a la mitad. El tiempo de duplicación es lo que tarda en hacerse el doble.",
+          "example": "Con vida media de 6 horas, la dosis es m(t) = 400 · (1/2)^(t/6). A las 12 horas quedan 100 mg."
+        },
+        {
+          "concept": "El número e",
+          "explanation": "e ≈ 2.718 es la base natural. Se usa cuando el cambio es continuo: f(t) = C · e^(kt). Si k > 0 hay crecimiento; si k < 0, decaimiento.",
+          "example": "Con C = 100 y k = 0.05, a los 10 periodos hay 100 · e^(0.5) ≈ 164.9."
+        }
+      ],
+      "application": "En un préstamo con interés compuesto que no pagas, la deuda crece de forma exponencial. Antes de firmar, calcula C(1 + r)ᵗ con la tasa y el plazo que te ofrecen.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Un cultivo empieza con 500 bacterias y se duplica cada hora. ¿Cuántas habrá a las 4 horas?",
+          "options": [
+            "4000",
+            "8000",
+            "2000",
+            "6000"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "500 · 2⁴ = 500 · 16 = 8000."
+        },
+        {
+          "id": 2,
+          "question": "Un auto de S/ 40 000 pierde 10 % de su valor cada año. ¿Cuánto vale a los 2 años?",
+          "options": [
+            "S/ 32 000",
+            "S/ 36 000",
+            "S/ 48 400",
+            "S/ 32 400"
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "40 000 · 0.9² = 32 400. El segundo 10 % se calcula sobre el valor ya rebajado."
+        },
+        {
+          "id": 3,
+          "question": "Una sustancia tiene vida media de 8 días. Si hay 80 g, ¿cuánto queda a los 24 días?",
+          "options": [
+            "40 g",
+            "20 g",
+            "10 g",
+            "0 g"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "24 días son 3 vidas medias: 80, 40, 20 y 10 g."
+        }
+      ]
+    },
+    {
+      "heading": "La función logarítmica",
+      "content": "Ahora la pregunta va al revés. Sabes cuántas capas tiene la hoja y quieres saber cuántas veces la doblaste. Para 32 capas fueron 5 dobleces, porque log₂(32) = 5.\n\n![Gráficas de y = 2ˣ y de y = log₂ x, reflejadas una de la otra respecto de la recta y = x](figuras/clase-09-inversa.svg)",
+      "concepts": [
+        {
+          "concept": "Función logarítmica",
+          "explanation": "Tiene la forma f(x) = logₐ x, con a > 0 y a ≠ 1. Devuelve el exponente al que se eleva a para obtener x.\n\nCrece si a > 1 y decrece si 0 < a < 1.",
+          "example": "Si f(x) = log₂ x, entonces f(8) = 3, f(1) = 0 y f(1/2) = -1."
+        },
+        {
+          "concept": "Dominio, rango y asíntota",
+          "explanation": "Solo admite entradas positivas y su salida puede ser cualquier real. Su gráfica pasa por (1, 0) y tiene como asíntota la recta x = 0.\n\nOjo: lo que va dentro del logaritmo debe ser mayor que cero.",
+          "example": "En f(x) = log(x - 3) se necesita x - 3 > 0, así que el dominio es x > 3."
+        },
+        {
+          "concept": "Inversa de la exponencial",
+          "explanation": "aˣ y logₐ x se deshacen entre sí: si (p, q) está en una gráfica, (q, p) está en la otra. Por eso son simétricas respecto de la recta y = x.",
+          "example": "(3, 8) está en y = 2ˣ y (8, 3) está en y = log₂ x."
+        }
+      ],
+      "application": "Las escalas logarítmicas sirven para comparar cantidades muy distintas. En la escala de pH, bajar una unidad significa multiplicar por 10 la concentración de iones de hidrógeno.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuál es el dominio de f(x) = log₂(x - 5)?",
+          "options": [
+            "x ≥ 5",
+            "x > 5",
+            "x > 0",
+            "Todos los reales"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "El argumento debe ser positivo: x - 5 > 0."
+        },
+        {
+          "id": 2,
+          "question": "¿Qué punto está en la gráfica de f(x) = log₃ x?",
+          "options": [
+            "(2, 9)",
+            "(3, 0)",
+            "(0, 1)",
+            "(9, 2)"
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "log₃(9) = 2 porque 3² = 9."
+        },
+        {
+          "id": 3,
+          "question": "¿Cuál es la función inversa de f(x) = 5ˣ?",
+          "options": [
+            "g(x) = log₅ x",
+            "g(x) = x⁵",
+            "g(x) = (1/5)ˣ",
+            "g(x) = 5x"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "El logaritmo en base 5 deshace a la potencia de base 5."
+        }
+      ]
+    },
+    {
+      "heading": "Ecuaciones exponenciales y logarítmicas",
+      "content": "Quieres saber en cuántos periodos algo que se duplica llega a 10 veces su valor. La ecuación es 2ˣ = 10, y 10 no es una potencia exacta de 2.\n\n![La curva y = 2ˣ cruza la recta horizontal y = 10 cuando x vale aproximadamente 3.32](figuras/clase-09-ecuacion.svg)",
+      "concepts": [
+        {
+          "concept": "Igualar bases",
+          "explanation": "Si aᵘ = aᵛ, con a > 0 y a ≠ 1, entonces u = v. Sirve cuando los dos lados se pueden escribir con la misma base.",
+          "example": "3^(x + 1) = 81 es 3^(x + 1) = 3⁴. Entonces x + 1 = 4 y x = 3."
+        },
+        {
+          "concept": "Aplicar logaritmos",
+          "explanation": "Cuando no hay base común, toma logaritmo en los dos lados. El exponente baja multiplicando: log(aˣ) = x · log a.",
+          "example": "En 2ˣ = 10 queda x · log 2 = 1, así que x = 1/log 2 ≈ 3.32."
+        },
+        {
+          "concept": "Ecuaciones logarítmicas",
+          "explanation": "Pasa a la forma exponencial: logₐ u = c equivale a u = a^c.\n\nOjo: comprueba cada solución; si deja un argumento negativo o cero, se descarta.",
+          "example": "log₂(x - 1) = 3 da x - 1 = 8, o sea, x = 9. Sirve, porque 9 - 1 > 0."
+        }
+      ],
+      "application": "Depositas dinero al 6 % anual compuesto y quieres duplicarlo. Planteas 1.06ᵗ = 2 y sale t = log 2 / log 1.06 ≈ 11.9. Con abono anual, lo logras al cumplir el año 12.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuál es la solución de 5^(x - 2) = 125?",
+          "options": [
+            "1",
+            "3",
+            "5",
+            "27"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "125 = 5³, así que x - 2 = 3 y x = 5."
+        },
+        {
+          "id": 2,
+          "question": "¿Cuál es la solución de log₃(2x + 1) = 2?",
+          "options": [
+            "4",
+            "5/2",
+            "7/2",
+            "8"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "2x + 1 = 3² = 9, así que x = 4."
+        },
+        {
+          "id": 3,
+          "question": "¿Qué soluciones tiene log x + log(x - 3) = 1?",
+          "options": [
+            "5 y -2",
+            "Solo -2",
+            "Solo 5",
+            "Ninguna"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "x(x - 3) = 10 da 5 y -2. Con x = -2 los argumentos son negativos, así que solo vale 5."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "question": "¿Dónde corta el eje y la gráfica de f(x) = 4 · 3ˣ?",
+      "options": [
+        "(0, 1)",
+        "(0, 4)",
+        "(0, 12)",
+        "(0, 0)"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "f(0) = 4 · 3⁰ = 4."
+    },
+    {
+      "id": 2,
+      "question": "Un pueblo tiene 2000 habitantes y crece 3 % cada año. ¿Qué función da su población en t años?",
+      "options": [
+        "P(t) = 2000 + 3t",
+        "P(t) = 2000 · 3ᵗ",
+        "P(t) = 2000 · 0.03ᵗ",
+        "P(t) = 2000 · 1.03ᵗ"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Cada año se multiplica por 1 + 0.03 = 1.03."
+    },
+    {
+      "id": 3,
+      "question": "¿Cuál es, aproximadamente, la solución de 10ˣ = 500?",
+      "options": [
+        "2.70",
+        "50",
+        "5",
+        "3.70"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "x = log 500 ≈ 2.70, entre 2 (que da 100) y 3 (que da 1000)."
+    }
+  ],
+  "conclusions": [
+    "En una función exponencial f(x) = aˣ la variable está en el exponente.",
+    "La base de una exponencial es positiva y distinta de 1.",
+    "Toda función f(x) = aˣ pasa por (0, 1).",
+    "Si a > 1, la exponencial crece; si 0 < a < 1, decrece.",
+    "aˣ siempre es positivo y su asíntota es la recta y = 0.",
+    "Un crecimiento porcentual repetido se modela con C(1 + r)ᵗ.",
+    "Un decrecimiento porcentual repetido se modela con C(1 - r)ᵗ.",
+    "La vida media es el tiempo en que una cantidad se reduce a la mitad.",
+    "El número e ≈ 2.718 se usa para modelar cambios continuos.",
+    "En C · e^(kt), k positivo indica crecimiento y k negativo, decaimiento.",
+    "El logaritmo devuelve el exponente.",
+    "logₐ x solo está definido para x > 0.",
+    "La gráfica de logₐ x pasa por (1, 0) y su asíntota es x = 0.",
+    "La exponencial y el logaritmo de la misma base son funciones inversas.",
+    "Las gráficas de funciones inversas son simétricas respecto de y = x.",
+    "Si las bases coinciden, se igualan los exponentes.",
+    "Sin base común, se toman logaritmos en ambos lados.",
+    "logₐ u = c equivale a u = a^c.",
+    "Toda solución de una ecuación logarítmica se debe comprobar en el dominio.",
+    "El tiempo para duplicar un capital se halla con un logaritmo."
+  ]
+}
