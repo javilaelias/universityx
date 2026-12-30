@@ -166,11 +166,12 @@ Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 seman
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
       QA: juvinqa APROBADO
-- [ ] MB-CL06: Matemática Básica, clase 6: Sistemas de ecuaciones lineales. Riesgo: mecánico.
+- [x] MB-CL06: Matemática Básica, clase 6: Sistemas de ecuaciones lineales. Riesgo: mecánico. - cerrado 2026-12-30: MB-CL06 clase 6 «Sistemas de ecuaciones lineales» escrita (json, md y 4 figuras, in_review), sin publicar; tests 10/10 (cambio mb-cl06-sistemas).
       Escribir `infra/seeds/clases/matematica-basica/clase-06.json` con el mismo esquema que clase-01.json (course, course_title, class 6, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-06-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
       Derivar `clase-06.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 6 --render`. Cerrar con el texto de cierre en la misma línea.
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+      QA: juvinqa APROBADO
 - [ ] MB-CL07: Matemática Básica, clase 7: Funciones: dominio, rango y gráfica. Riesgo: mecánico.
       Escribir `infra/seeds/clases/matematica-basica/clase-07.json` con el mismo esquema que clase-01.json (course, course_title, class 7, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-07-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
       Derivar `clase-07.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 7 --render`. Cerrar con el texto de cierre en la misma línea.
