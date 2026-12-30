@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Rectángulo de altura 3x y base 2x más 3, partido en áreas 6x² y 9x</title>
+  <rect x="1" y="1" width="638" height="318" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <rect x="130" y="60" width="260" height="170" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <rect x="390" y="60" width="170" height="170" fill="#fef3c7" stroke="#0369a1" stroke-width="3"/>
+  <text x="260" y="155" text-anchor="middle">6x²</text>
+  <text x="475" y="155" text-anchor="middle">9x</text>
+  <text x="260" y="45" text-anchor="middle">2x</text>
+  <text x="475" y="45" text-anchor="middle">3</text>
+  <text x="90" y="155" text-anchor="middle">3x</text>
+  <text x="345" y="285" text-anchor="middle">6x² + 9x = 3x(2x + 3)</text>
+</svg>

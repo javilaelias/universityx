@@ -1,0 +1,246 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "class": 3,
+  "title": "Expresiones algebraicas y factorización",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Redactada por Claude (2026-12-30) con la guía de estilo de la clase 1; pendiente de revisión del dueño.",
+    "Convenciones: factorizar significa factorizar con coeficientes enteros, salvo que se diga otra cosa.",
+    "Las ecuaciones se resuelven en la clase 4; la división de polinomios y Ruffini no se tratan aquí."
+  ],
+  "intro": "Un taxi cobra un monto fijo más una cantidad por kilómetro, y el precio de tu compra cambia según cuántas cosas llevas. Para hablar de todos los casos a la vez se usan letras.\n\nEn esta clase vas a escribir y operar expresiones con letras, y a convertir sumas en productos. Al terminar podrás simplificar expresiones, usar productos notables y factorizar para resolver cálculos con menos trabajo.",
+  "sections": [
+    {
+      "heading": "Expresiones algebraicas: hablar con letras",
+      "content": "Un taxi cobra S/ 4 al subir y S/ 1.50 por cada kilómetro. Si recorres k kilómetros, pagas 4 + 1.5k soles.\n\n![El término -5x² con sus partes señaladas: el coeficiente -5, la variable x y el exponente 2](figuras/clase-03-terminos.svg)\n\nLa letra k guarda el lugar de un número que todavía no conoces o que puede cambiar.",
+      "concepts": [
+        {
+          "concept": "Término, coeficiente y polinomio",
+          "explanation": "Una expresión algebraica combina números y letras con operaciones. Un término es un producto de un número, el coeficiente, por letras elevadas a exponentes.\n\nUn polinomio es una suma de términos cuyas letras tienen exponentes enteros no negativos. Con un término se llama monomio; con dos, binomio; con tres, trinomio.",
+          "example": "En 3x² - 7x + 2 hay tres términos, con coeficientes 3, -7 y 2. Su grado, el mayor exponente, es 2."
+        },
+        {
+          "concept": "Valor numérico",
+          "explanation": "El valor numérico es el resultado de reemplazar cada letra por un número y operar. Primero van las potencias, luego los productos y al final las sumas.\n\nOjo: pon paréntesis al reemplazar un negativo. Si x = -3, entonces x² = (-3)² = 9.",
+          "example": "Para x = -1, 3x² - 7x + 2 = 3(1) - 7(-1) + 2 = 12."
+        },
+        {
+          "concept": "Sumar y restar términos semejantes",
+          "explanation": "Dos términos son semejantes si tienen las mismas letras con los mismos exponentes. Solo ellos se juntan, sumando los coeficientes.\n\nAl restar un paréntesis, cambia el signo de todos sus términos.",
+          "example": "(4x² + 3x) - (x² - 5x) = 4x² + 3x - x² + 5x = 3x² + 8x."
+        }
+      ],
+      "application": "Compras 3 cuadernos de x soles y 2 lapiceros de y soles, y luego 1 cuaderno y 4 lapiceros más. Gastas (3x + 2y) + (x + 4y) = 4x + 6y. Si x = 5 e y = 1.50, son 20 + 9 = 29 soles.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuál es el valor de 2x² - 3x + 1 cuando x = -2?",
+          "options": ["3", "-1", "15", "11"],
+          "correctOptionIndex": 2,
+          "explanation": "2(-2)² - 3(-2) + 1 = 8 + 6 + 1 = 15."
+        },
+        {
+          "id": 2,
+          "question": "Simplifica (5x² - 3x + 4) - (2x² - 5x + 1).",
+          "options": ["3x² + 2x + 3", "3x² - 8x + 3", "3x² - 8x + 5", "7x² - 8x + 5"],
+          "correctOptionIndex": 0,
+          "explanation": "Al restar cambian los signos: 5x² - 3x + 4 - 2x² + 5x - 1 = 3x² + 2x + 3."
+        },
+        {
+          "id": 3,
+          "question": "Con la tarifa de 4 + 1.5k soles, ¿cuánto pagas por un viaje de 6 km?",
+          "options": ["33 soles", "13 soles", "11.50 soles", "9 soles"],
+          "correctOptionIndex": 1,
+          "explanation": "4 + 1.5 · 6 = 4 + 9 = 13 soles. El monto fijo no se multiplica por los kilómetros."
+        }
+      ]
+    },
+    {
+      "heading": "Multiplicación y productos notables",
+      "content": "Tienes un patio cuadrado de lado a y lo agrandas en b metros por cada lado. El área nueva es (a + b)², y no es solo a² + b².\n\n![Cuadrado de lado a más b partido en cuatro piezas: un cuadrado a², un cuadrado b² y dos rectángulos ab](figuras/clase-03-cuadrado-binomio.svg)\n\nEn la figura se ven las dos piezas ab que mucha gente olvida.",
+      "concepts": [
+        {
+          "concept": "Multiplicar polinomios",
+          "explanation": "Cada término del primer factor multiplica a cada término del segundo. Es la propiedad distributiva, aplicada varias veces.\n\nAl final se juntan los términos semejantes.",
+          "example": "(x + 2)(x - 5) = x² - 5x + 2x - 10 = x² - 3x - 10."
+        },
+        {
+          "concept": "Cuadrado de un binomio",
+          "explanation": "(a + b)² = a² + 2ab + b² y (a - b)² = a² - 2ab + b². En ambos, el término del medio es el doble del producto.\n\nOjo: (a + b)² no es a² + b².",
+          "example": "(x + 4)² = x² + 8x + 16, y (3x - 1)² = 9x² - 6x + 1."
+        },
+        {
+          "concept": "Suma por diferencia",
+          "explanation": "(a + b)(a - b) = a² - b². Los términos del medio se cancelan y queda una resta de cuadrados.",
+          "example": "(x + 7)(x - 7) = x² - 49."
+        }
+      ],
+      "application": "Un terreno cuadrado de lado x metros crece 3 m por cada lado, así que ahora mide (x + 3)² = x² + 6x + 9 m². Ganaste 6x + 9 m². Si x = 10, son 69 m² más.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Desarrolla (x + 5)².",
+          "options": ["x² + 25", "x² + 5x + 25", "x² + 10x + 10", "x² + 10x + 25"],
+          "correctOptionIndex": 3,
+          "explanation": "El doble producto es 2 · x · 5 = 10x, y 5² = 25."
+        },
+        {
+          "id": 2,
+          "question": "¿A qué es igual (2x - 3)(2x + 3)?",
+          "options": ["4x² + 9", "4x² - 9", "4x² - 12x + 9", "2x² - 9"],
+          "correctOptionIndex": 1,
+          "explanation": "Es suma por diferencia: (2x)² - 3² = 4x² - 9."
+        },
+        {
+          "id": 3,
+          "question": "Calcula 103 · 97 sin calculadora, usando un producto notable.",
+          "options": ["9991", "10 009", "9909", "9400"],
+          "correctOptionIndex": 0,
+          "explanation": "103 · 97 = (100 + 3)(100 - 3) = 100² - 3² = 10 000 - 9 = 9991."
+        }
+      ]
+    },
+    {
+      "heading": "Factor común y agrupación",
+      "content": "Un cartel rectangular tiene 6x² + 9x de área. ¿Qué medidas puede tener? Factorizar es responder justamente eso: escribir una suma como producto.\n\n![Rectángulo de altura 3x y base 2x más 3, partido en una parte de área 6x² y otra de área 9x](figuras/clase-03-factor-comun.svg)\n\nLa altura 3x es lo que las dos partes tienen en común.",
+      "concepts": [
+        {
+          "concept": "Qué es factorizar",
+          "explanation": "Factorizar es escribir una expresión como producto de otras más simples. Es el camino inverso de multiplicar.\n\nPuedes comprobar tu respuesta multiplicando los factores.",
+          "example": "3x(2x + 3) = 6x² + 9x, así que 3x(2x + 3) es una factorización de 6x² + 9x."
+        },
+        {
+          "concept": "Factor común",
+          "explanation": "Se saca el máximo común divisor de los coeficientes y cada letra común con su menor exponente. Dentro del paréntesis queda lo que resulta de dividir cada término.\n\nOjo: si un término es igual al factor común, dentro queda 1, no 0.",
+          "example": "8a³ - 12a² + 4a = 4a(2a² - 3a + 1)."
+        },
+        {
+          "concept": "Factorizar por agrupación",
+          "explanation": "Con cuatro términos, se agrupan de dos en dos y se saca el factor común de cada grupo. Si los paréntesis quedan iguales, ese paréntesis es un nuevo factor común.",
+          "example": "xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (y + 3)(x + 2)."
+        }
+      ],
+      "application": "Si el cartel mide 3x de alto por 2x + 3 de ancho y x = 2 m, entonces mide 6 m por 7 m. Su área es 42 m², igual que 6 · 2² + 9 · 2 = 24 + 18.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Factoriza 12x³y - 18x²y².",
+          "options": ["6xy(2x² - 3y)", "6x²y(2x - 3y)", "3x²y(4x - 6)", "6x²y²(2x - 3)"],
+          "correctOptionIndex": 1,
+          "explanation": "El máximo común divisor es 6, y las letras comunes con menor exponente son x² e y. Queda 6x²y(2x - 3y)."
+        },
+        {
+          "id": 2,
+          "question": "Factoriza x(a - 2) - 5(a - 2).",
+          "options": ["(a - 2)(x + 5)", "-5x(a - 2)", "(x - 5)(a - 2)²", "(a - 2)(x - 5)"],
+          "correctOptionIndex": 3,
+          "explanation": "El paréntesis (a - 2) es factor común. Lo que queda de cada término es x - 5."
+        },
+        {
+          "id": 3,
+          "question": "Factoriza por agrupación 2x³ + 3x² + 4x + 6.",
+          "options": ["(x² + 2)(2x + 3)", "(x² + 3)(2x + 2)", "x²(2x + 3) + 6", "(x² + 4)(2x + 6)"],
+          "correctOptionIndex": 0,
+          "explanation": "x²(2x + 3) + 2(2x + 3) = (2x + 3)(x² + 2)."
+        }
+      ]
+    },
+    {
+      "heading": "Trinomios, restas de cuadrados y fracciones",
+      "content": "Quieres armar un rectángulo con un cuadrado de x², cinco tiras de x y seis cuadritos de 1. Si las piezas encajan, sus lados son los factores de x² + 5x + 6.\n\n![Rectángulo de base x más 3 y altura x más 2, partido en x², 3x, 2x y 6](figuras/clase-03-trinomio.svg)\n\nAquí encajan: los lados miden x + 3 y x + 2.",
+      "concepts": [
+        {
+          "concept": "Trinomio x² + bx + c",
+          "explanation": "Busca dos números que sumen b y que multiplicados den c. Si son m y n, entonces x² + bx + c = (x + m)(x + n).\n\nCuida los signos: si c es negativo, los números tienen signos contrarios.",
+          "example": "x² - 2x - 15 = (x - 5)(x + 3), porque -5 + 3 = -2 y (-5) · 3 = -15."
+        },
+        {
+          "concept": "Trinomio ax² + bx + c",
+          "explanation": "Cuando a no es 1, busca dos números que sumen b y que multiplicados den a · c. Luego parte el término bx con esos números y agrupa.",
+          "example": "6x² + 7x + 2 = 6x² + 4x + 3x + 2 = 2x(3x + 2) + (3x + 2) = (3x + 2)(2x + 1)."
+        },
+        {
+          "concept": "Diferencia de cuadrados y de cubos",
+          "explanation": "a² - b² = (a + b)(a - b) y a³ - b³ = (a - b)(a² + ab + b²). Para la suma de cubos: a³ + b³ = (a + b)(a² - ab + b²).\n\nOjo: una suma de cuadrados como x² + 9 no se factoriza con números reales.",
+          "example": "x² - 16 = (x + 4)(x - 4), y x³ - 8 = (x - 2)(x² + 2x + 4)."
+        },
+        {
+          "concept": "Simplificar fracciones algebraicas",
+          "explanation": "Primero factoriza arriba y abajo, y después cancela los factores iguales. El denominador original nunca puede valer cero.\n\nSolo se cancelan factores, no sumandos: en (x + 3)/3 no puedes tachar el 3.",
+          "example": "(x² - 4)/(x² - 2x) = (x - 2)(x + 2)/(x(x - 2)) = (x + 2)/x, con x ≠ 0 y x ≠ 2."
+        }
+      ],
+      "application": "Una sala rectangular tiene x² + 7x + 12 m² de área. Como 3 + 4 = 7 y 3 · 4 = 12, sus lados pueden ser x + 3 y x + 4. Con x = 5 m, la sala mide 8 m por 9 m, es decir, 72 m².",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Factoriza x² - x - 12.",
+          "options": ["(x + 4)(x - 3)", "(x - 6)(x + 2)", "(x - 4)(x + 3)", "(x - 12)(x + 1)"],
+          "correctOptionIndex": 2,
+          "explanation": "Los números -4 y 3 suman -1 y multiplicados dan -12."
+        },
+        {
+          "id": 2,
+          "question": "Factoriza 9x² - 25.",
+          "options": ["(3x - 5)²", "(9x - 5)(x + 5)", "(3x - 25)(3x + 1)", "(3x + 5)(3x - 5)"],
+          "correctOptionIndex": 3,
+          "explanation": "Es una diferencia de cuadrados: (3x)² - 5² = (3x + 5)(3x - 5)."
+        },
+        {
+          "id": 3,
+          "question": "Simplifica (x² - 9)/(x² + 5x + 6), con x ≠ -2 y x ≠ -3.",
+          "options": ["(x - 3)/(x + 2)", "(x + 3)/(x + 2)", "-9/(5x + 6)", "(x - 3)/(x - 2)"],
+          "correctOptionIndex": 0,
+          "explanation": "Arriba queda (x - 3)(x + 3) y abajo (x + 2)(x + 3). Se cancela x + 3."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "question": "Simplifica (x - 4)² - x².",
+      "options": ["16", "-8x + 16", "-16", "8x - 16"],
+      "correctOptionIndex": 1,
+      "explanation": "(x - 4)² = x² - 8x + 16. Al restar x² queda -8x + 16."
+    },
+    {
+      "id": 2,
+      "question": "¿Cuál es la factorización completa de 2x³ - 8x?",
+      "options": ["2x(x² - 4)", "2(x³ - 4x)", "2x(x - 2)(x + 2)", "2x(x - 2)²"],
+      "correctOptionIndex": 2,
+      "explanation": "Primero sale el factor común 2x y queda x² - 4, que es (x - 2)(x + 2)."
+    },
+    {
+      "id": 3,
+      "question": "¿Qué producto es igual a x² - 7x + 10?",
+      "options": ["(x - 2)(x - 5)", "(x + 2)(x + 5)", "(x - 1)(x - 10)", "(x + 2)(x - 5)"],
+      "correctOptionIndex": 0,
+      "explanation": "-2 y -5 suman -7 y multiplicados dan 10."
+    }
+  ],
+  "conclusions": [
+    "Una letra representa un número desconocido o que puede cambiar.",
+    "El coeficiente es el número que multiplica a las letras de un término.",
+    "El grado de un polinomio de una variable es su mayor exponente.",
+    "Para hallar un valor numérico, reemplaza con paréntesis y respeta el orden de las operaciones.",
+    "Solo se suman y restan términos semejantes.",
+    "Al restar un paréntesis, cambian los signos de todos sus términos.",
+    "Para multiplicar polinomios, cada término de uno multiplica a cada término del otro.",
+    "(a + b)² es a² + 2ab + b², no a² + b².",
+    "(a - b)² es a² - 2ab + b².",
+    "Suma por diferencia da una diferencia de cuadrados.",
+    "Factorizar es escribir una expresión como producto.",
+    "Una factorización se comprueba multiplicando los factores.",
+    "Busca siempre primero el factor común.",
+    "El factor común usa las letras repetidas con su menor exponente.",
+    "Agrupar sirve cuando los grupos dejan el mismo paréntesis.",
+    "En x² + bx + c se buscan dos números que sumen b y multiplicados den c.",
+    "En ax² + bx + c se buscan dos números que sumen b y multiplicados den a · c.",
+    "La diferencia de cubos es a - b por a² + ab + b².",
+    "En una fracción solo se cancelan factores, nunca sumandos.",
+    "El denominador original de una fracción algebraica no puede valer cero."
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937">
+  <title>Cuadrado de lado a más b partido en a², b² y dos rectángulos ab</title>
+  <rect x="1" y="1" width="638" height="418" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <rect x="170" y="60" width="200" height="200" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <rect x="370" y="60" width="100" height="200" fill="#fef3c7" stroke="#0369a1" stroke-width="3"/>
+  <rect x="170" y="260" width="200" height="100" fill="#fef3c7" stroke="#0369a1" stroke-width="3"/>
+  <rect x="370" y="260" width="100" height="100" fill="#dcfce7" stroke="#0369a1" stroke-width="3"/>
+  <text x="270" y="170" text-anchor="middle">a²</text>
+  <text x="420" y="170" text-anchor="middle">ab</text>
+  <text x="270" y="320" text-anchor="middle">ab</text>
+  <text x="420" y="320" text-anchor="middle">b²</text>
+  <text x="270" y="45" text-anchor="middle">a</text>
+  <text x="420" y="45" text-anchor="middle">b</text>
+  <text x="145" y="170" text-anchor="middle">a</text>
+  <text x="145" y="320" text-anchor="middle">b</text>
+  <text x="320" y="400" text-anchor="middle">(a + b)² = a² + 2ab + b²</text>
+</svg>
