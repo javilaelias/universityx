@@ -184,11 +184,12 @@ Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 seman
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
       QA: juvinqa APROBADO
-- [ ] MB-CL09: Matemática Básica, clase 9: Funciones exponenciales y logarítmicas. Riesgo: mecánico.
+- [x] MB-CL09: Matemática Básica, clase 9: Funciones exponenciales y logarítmicas. Riesgo: mecánico. - cerrado 2026-12-30: MB-CL09 escrita (`clase-09.json`, `.md` y 4 figuras) en `in_review`, commit 80dba1b; `/code-review low` sin hallazgos y `seeds.test.mjs` 10/10; cambio `mb-cl09-exponenciales` archivado.
       Escribir `infra/seeds/clases/matematica-basica/clase-09.json` con el mismo esquema que clase-01.json (course, course_title, class 9, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-09-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
       Derivar `clase-09.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 9 --render`. Cerrar con el texto de cierre en la misma línea.
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+      QA: juvinqa APROBADO
 - [ ] MB-CL10: Matemática Básica, clase 10: Trigonometría: razones, identidades y aplicaciones. Riesgo: mecánico.
       Escribir `infra/seeds/clases/matematica-basica/clase-10.json` con el mismo esquema que clase-01.json (course, course_title, class 10, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-10-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
       Derivar `clase-10.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 10 --render`. Cerrar con el texto de cierre en la misma línea.
