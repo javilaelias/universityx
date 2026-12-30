@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>Gráfica de y = x³ - 4x con ceros en -2, 0 y 2</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="40" y1="180" x2="600" y2="180" stroke="#6b7280" stroke-width="2"/>
+  <line x1="320" y1="345" x2="320" y2="20" stroke="#6b7280" stroke-width="2"/>
+  <path d="M 70 320.6 C 236.7 -294 403.3 654 570 39.4" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <circle cx="120" cy="180" r="9" fill="#b45309"/>
+  <circle cx="320" cy="180" r="9" fill="#b45309"/>
+  <circle cx="520" cy="180" r="9" fill="#b45309"/>
+  <text x="105" y="165" text-anchor="end">-2</text>
+  <text x="340" y="165">0</text>
+  <text x="535" y="212">2</text>
+  <text x="345" y="45">y = x³ - 4x</text>
+  <text x="610" y="189">x</text>
+  <text x="295" y="40">y</text>
+</svg>

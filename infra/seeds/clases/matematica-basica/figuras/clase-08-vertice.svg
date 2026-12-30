@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>Parábola de y = x² - 4x + 3 con vértice en (2, -1)</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="80" y1="250" x2="560" y2="250" stroke="#6b7280" stroke-width="2"/>
+  <line x1="160" y1="345" x2="160" y2="20" stroke="#6b7280" stroke-width="2"/>
+  <line x1="340" y1="30" x2="340" y2="340" stroke="#b45309" stroke-width="3"/>
+  <path d="M 160 70 Q 340 550 520 70" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <circle cx="160" cy="70" r="8" fill="#1f2937"/>
+  <circle cx="250" cy="250" r="8" fill="#1f2937"/>
+  <circle cx="430" cy="250" r="8" fill="#1f2937"/>
+  <circle cx="340" cy="310" r="9" fill="#b45309"/>
+  <text x="145" y="78" text-anchor="end">(0, 3)</text>
+  <text x="235" y="282" text-anchor="end">1</text>
+  <text x="445" y="282">3</text>
+  <text x="358" y="338" fill="#92400e">vértice (2, -1)</text>
+  <text x="355" y="55" fill="#92400e">x = 2</text>
+  <text x="575" y="259">x</text>
+  <text x="135" y="40">y</text>
+</svg>

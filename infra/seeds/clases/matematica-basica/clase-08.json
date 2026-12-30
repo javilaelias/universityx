@@ -1,0 +1,240 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "class": 8,
+  "title": "Funciones lineales, cuadráticas y polinómicas",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Redacción inicial 2026-12-30 (Claude, cambio mb-cl08-polinomicas) con la guía de estilo de clase-1-amena; pendiente de revisión del dueño.",
+    "Las funciones exponenciales y logarítmicas se estudian en la clase 9."
+  ],
+  "intro": "Pagas una inscripción en el gimnasio y luego lo mismo cada mes. Lanzas una pelota y ves que sube, frena y baja. Son dos formas distintas de cambiar, y cada una tiene su propia función.\n\nAl terminar esta clase podrás graficar rectas y parábolas, hallar máximos y mínimos y reconocer los rasgos de un polinomio.",
+  "sections": [
+    {
+      "heading": "La función lineal",
+      "content": "Un gimnasio cobra S/ 30 de inscripción y S/ 50 por mes. Cada mes que pasa, el total sube exactamente lo mismo.\n\n![Recta y = 2x + 1: al avanzar 1 en el eje x, la recta sube 2](figuras/clase-08-pendiente.svg)\n\nCuando algo cambia a ritmo constante, su gráfica es una recta.",
+      "concepts": [
+        {
+          "concept": "Función lineal",
+          "explanation": "Tiene la forma f(x) = mx + b, donde m y b son números fijos. Su gráfica es una recta.\n\nb es el valor cuando x = 0: la recta corta el eje y en (0, b).",
+          "example": "En el gimnasio, f(x) = 50x + 30, con x en meses. Por 4 meses pagas f(4) = 230 soles."
+        },
+        {
+          "concept": "Pendiente",
+          "explanation": "m indica cuánto cambia la salida cuando x aumenta en 1. Con dos puntos se calcula m = (y₂ - y₁)/(x₂ - x₁).\n\nOjo: resta las coordenadas en el mismo orden arriba y abajo.",
+          "example": "Por (1, 3) y (2, 5) la pendiente es (5 - 3)/(2 - 1) = 2."
+        },
+        {
+          "concept": "Sube, baja o se mantiene",
+          "explanation": "Si m > 0, la recta sube hacia la derecha. Si m < 0, baja. Si m = 0, es horizontal y la función es constante.",
+          "example": "Un tanque con 500 litros que pierde 20 por minuto se describe con v(t) = 500 - 20t: la pendiente es -20."
+        }
+      ],
+      "application": "Para comparar dos planes de celular, escribe cada uno como mx + b. El cargo fijo es b y el precio por unidad extra es m. Así sabes desde qué consumo te conviene cada uno.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuál es la pendiente de la recta que pasa por (1, 4) y (3, 10)?",
+          "options": ["6", "3", "1/3", "2"],
+          "correctOptionIndex": 1,
+          "explanation": "m = (10 - 4)/(3 - 1) = 6/2 = 3."
+        },
+        {
+          "id": 2,
+          "question": "Una vela mide 20 cm y se consume 2 cm por hora. ¿Después de cuántas horas medirá 8 cm?",
+          "options": ["14", "4", "6", "10"],
+          "correctOptionIndex": 2,
+          "explanation": "La altura es h(t) = 20 - 2t. De 20 - 2t = 8 sale t = 6."
+        },
+        {
+          "id": 3,
+          "question": "¿Qué función lineal tiene pendiente 2 y pasa por (1, 5)?",
+          "options": ["f(x) = 2x + 3", "f(x) = 2x + 5", "f(x) = 5x + 2", "f(x) = 2x - 3"],
+          "correctOptionIndex": 0,
+          "explanation": "En f(x) = 2x + b se pide f(1) = 5, así que b = 3."
+        }
+      ]
+    },
+    {
+      "heading": "La función cuadrática y su vértice",
+      "content": "El chorro de agua de una pileta sube, llega a lo más alto y cae. Esa curva se llama parábola y no cambia a ritmo constante.\n\n![Parábola de y = x² - 4x + 3 que abre hacia arriba, con eje de simetría en x = 2 y vértice en (2, -1)](figuras/clase-08-vertice.svg)",
+      "concepts": [
+        {
+          "concept": "Función cuadrática",
+          "explanation": "Tiene la forma f(x) = ax² + bx + c, con a distinto de cero. Su gráfica es una parábola que corta el eje y en (0, c).\n\nSi a > 0 abre hacia arriba; si a < 0, hacia abajo.",
+          "example": "f(x) = x² - 4x + 3 abre hacia arriba porque a = 1, y corta el eje y en (0, 3)."
+        },
+        {
+          "concept": "Vértice",
+          "explanation": "Es el punto más bajo o más alto de la parábola. Su entrada es x = -b/(2a) y su salida se obtiene evaluando f en ese valor.\n\nOjo: toma b con su signo.",
+          "example": "En f(x) = x² - 4x + 3: x = 4/2 = 2 y f(2) = -1. El vértice es (2, -1)."
+        },
+        {
+          "concept": "Simetría y rango",
+          "explanation": "La recta vertical que pasa por el vértice parte la parábola en dos mitades iguales. Con dominio todos los reales, el rango empieza o termina en la salida del vértice.",
+          "example": "Para f(x) = x² - 4x + 3 el rango es y ≥ -1. Además, f(1) = f(3) = 0, porque 1 y 3 están a la misma distancia de 2."
+        }
+      ],
+      "application": "Los reflectores y las antenas parabólicas usan la forma de la parábola para concentrar señales o luz en un punto. El vértice marca el centro del plato.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuál de estas funciones tiene una parábola que abre hacia abajo?",
+          "options": ["f(x) = -2x² + x + 1", "f(x) = x² - 5", "f(x) = 3x² - x", "f(x) = -2x + 1"],
+          "correctOptionIndex": 0,
+          "explanation": "Abre hacia abajo si el coeficiente de x² es negativo. La última opción es una recta, no una parábola."
+        },
+        {
+          "id": 2,
+          "question": "¿Cuál es el vértice de f(x) = x² - 6x + 5?",
+          "options": ["(-3, 32)", "(3, 4)", "(6, 5)", "(3, -4)"],
+          "correctOptionIndex": 3,
+          "explanation": "x = 6/2 = 3 y f(3) = 9 - 18 + 5 = -4."
+        },
+        {
+          "id": 3,
+          "question": "¿Cuál es el rango de f(x) = -x² + 4x + 1, con dominio todos los reales?",
+          "options": ["y ≥ 5", "y ≤ 2", "y ≤ 5", "y ≤ 1"],
+          "correctOptionIndex": 2,
+          "explanation": "El vértice está en x = 2 y f(2) = 5. Como abre hacia abajo, 5 es la salida máxima."
+        }
+      ]
+    },
+    {
+      "heading": "Ceros y problemas de máximo",
+      "content": "Pateas una pelota desde el suelo. Quieres saber cuándo vuelve a caer y hasta dónde llega. Las dos respuestas salen de la misma función.\n\n![Altura de una pelota según el tiempo: parte del suelo en t = 0, llega a 20 metros en t = 2 y vuelve al suelo en t = 4](figuras/clase-08-ceros.svg)",
+      "concepts": [
+        {
+          "concept": "Ceros de la función",
+          "explanation": "Son los valores de x donde f(x) = 0, es decir, donde la gráfica toca el eje x. En una cuadrática se hallan factorizando o con la fórmula general de la clase 4.",
+          "example": "x² - 4x + 3 = (x - 1)(x - 3), así que sus ceros son 1 y 3."
+        },
+        {
+          "concept": "Discriminante",
+          "explanation": "Δ = b² - 4ac dice cuántos cortes hay con el eje x. Si Δ > 0 hay dos; si Δ = 0, uno; si Δ < 0, ninguno.",
+          "example": "En f(x) = x² + 1: Δ = 0 - 4 = -4. La parábola no toca el eje x."
+        },
+        {
+          "concept": "Máximo o mínimo en un problema",
+          "explanation": "Escribe lo que quieres optimizar como función cuadrática y busca su vértice. Cuando hay dos ceros, el vértice está justo a la mitad.\n\nOjo: la x del vértice dice dónde ocurre; f(x) dice cuánto vale.",
+          "example": "La pelota sigue h(t) = 20t - 5t², con h en metros y t en segundos. Sus ceros son 0 y 4. A los 2 s alcanza h(2) = 20 m."
+        }
+      ],
+      "application": "Si vendes polos, subir el precio hace que vendas menos. Cuando el ingreso resulta una función cuadrática, su vértice te muestra el precio con el que recaudas más.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuáles son los ceros de f(x) = x² - x - 6?",
+          "options": ["2 y -3", "-2 y 3", "1 y -6", "-2 y -3"],
+          "correctOptionIndex": 1,
+          "explanation": "x² - x - 6 = (x - 3)(x + 2), que se anula en 3 y en -2."
+        },
+        {
+          "id": 2,
+          "question": "¿En cuántos puntos corta el eje x la gráfica de f(x) = x² + 2x + 5?",
+          "options": ["En dos", "En uno", "En ninguno", "En tres"],
+          "correctOptionIndex": 2,
+          "explanation": "Δ = 2² - 4·1·5 = -16. Es negativo, así que no hay cortes."
+        },
+        {
+          "id": 3,
+          "question": "Con 20 m de malla se cerca un corral rectangular por sus cuatro lados. Si un lado mide x, el área es A(x) = x(10 - x). ¿Cuál es el área máxima?",
+          "options": ["100 m²", "20 m²", "50 m²", "25 m²"],
+          "correctOptionIndex": 3,
+          "explanation": "Los ceros son 0 y 10, así que el máximo está en x = 5: A(5) = 25 m²."
+        }
+      ]
+    },
+    {
+      "heading": "Funciones polinómicas",
+      "content": "Con una cartulina cuadrada armas una caja sin tapa recortando las esquinas. El volumen depende del corte, y en la fórmula aparece x³. Rectas y parábolas son parte de una familia más grande.\n\n![Gráfica de y = x³ - 4x: cruza el eje x en -2, 0 y 2, baja por la izquierda y sube por la derecha](figuras/clase-08-polinomio.svg)",
+      "concepts": [
+        {
+          "concept": "Polinomio y grado",
+          "explanation": "Una función polinómica suma términos de un número por una potencia de x con exponente entero no negativo. El grado es el mayor exponente con coeficiente distinto de cero.\n\nSu dominio son todos los reales y su gráfica no tiene saltos ni picos.",
+          "example": "f(x) = 2x⁴ - x + 7 tiene grado 4. En cambio, 1/x y √x no son polinomios."
+        },
+        {
+          "concept": "Ceros y factores",
+          "explanation": "Si r es un cero, entonces (x - r) es un factor del polinomio. Un polinomio de grado n, con n ≥ 1, tiene como máximo n ceros reales.",
+          "example": "x³ - 4x = x(x - 2)(x + 2). Sus ceros son -2, 0 y 2."
+        },
+        {
+          "concept": "Comportamiento en los extremos",
+          "explanation": "Para x muy grande o muy pequeño manda el término de mayor grado. Si el grado es par, los dos extremos van hacia el mismo lado; si es impar, van a lados opuestos.\n\nOjo: un coeficiente principal negativo invierte el sentido.",
+          "example": "x³ - 4x baja a la izquierda y sube a la derecha. -x⁴ baja por los dos lados."
+        }
+      ],
+      "application": "Con una cartulina de 20 cm de lado y cortes de x cm, el volumen de la caja es V(x) = x(20 - 2x)², de grado 3. Con x = 2 resulta 512 cm³. Solo sirven los cortes entre 0 y 10 cm.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿Cuál es el grado de f(x) = 4x² - 7x⁵ + 1?",
+          "options": ["2", "5", "7", "4"],
+          "correctOptionIndex": 1,
+          "explanation": "El mayor exponente es 5. El -7 es el coeficiente de ese término, no el grado."
+        },
+        {
+          "id": 2,
+          "question": "¿Cuáles son los ceros de f(x) = (x - 1)(x + 3)(x - 5)?",
+          "options": ["1, -3 y 5", "-1, 3 y -5", "1, 3 y 5", "0, 1 y 5"],
+          "correctOptionIndex": 0,
+          "explanation": "Cada factor se anula en un valor: x = 1, x = -3 y x = 5."
+        },
+        {
+          "id": 3,
+          "question": "En f(x) = -x³ + 2x, ¿qué pasa con f(x) cuando x es positivo y muy grande?",
+          "options": ["Crece sin límite", "Se acerca a cero", "Se mantiene en 2", "Disminuye sin límite"],
+          "correctOptionIndex": 3,
+          "explanation": "Manda el término -x³: con x grande y positivo es muy negativo."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "question": "¿Dónde corta el eje x la gráfica de f(x) = 3x - 12?",
+      "options": ["(0, -12)", "(-4, 0)", "(4, 0)", "(12, 0)"],
+      "correctOptionIndex": 2,
+      "explanation": "3x - 12 = 0 da x = 4."
+    },
+    {
+      "id": 2,
+      "question": "¿Cuál es el valor mínimo de f(x) = 2x² - 8x + 3?",
+      "options": ["-5", "2", "3", "-13"],
+      "correctOptionIndex": 0,
+      "explanation": "El vértice está en x = 8/4 = 2 y f(2) = 8 - 16 + 3 = -5."
+    },
+    {
+      "id": 3,
+      "question": "¿Cuáles son los ceros de f(x) = x³ - 9x?",
+      "options": ["Solo 3", "-9, 0 y 9", "0 y 9", "-3, 0 y 3"],
+      "correctOptionIndex": 3,
+      "explanation": "x³ - 9x = x(x - 3)(x + 3), que se anula en -3, 0 y 3."
+    }
+  ],
+  "conclusions": [
+    "Una función lineal tiene la forma f(x) = mx + b y su gráfica es una recta.",
+    "La pendiente m dice cuánto cambia la salida cuando x aumenta en 1.",
+    "Con dos puntos, la pendiente es (y₂ - y₁)/(x₂ - x₁).",
+    "La recta corta el eje y en (0, b).",
+    "Pendiente positiva: la recta sube; negativa: baja; cero: es horizontal.",
+    "Una función cuadrática tiene la forma ax² + bx + c, con a distinto de cero.",
+    "La parábola abre hacia arriba si a > 0 y hacia abajo si a < 0.",
+    "La entrada del vértice es x = -b/(2a).",
+    "El vértice es el mínimo si la parábola abre hacia arriba y el máximo si abre hacia abajo.",
+    "La parábola es simétrica respecto de la recta vertical que pasa por su vértice.",
+    "Los ceros de una función son los valores de x donde f(x) = 0.",
+    "El discriminante b² - 4ac indica si la parábola corta el eje x dos veces, una o ninguna.",
+    "Si hay dos ceros, la entrada del vértice está a la mitad entre ellos.",
+    "En un problema de máximo, distingue dónde ocurre y cuánto vale.",
+    "Las funciones lineales no constantes y las cuadráticas son polinomios de grado 1 y 2.",
+    "El grado de un polinomio es el mayor exponente con coeficiente distinto de cero.",
+    "Cada cero r aporta un factor (x - r).",
+    "Un polinomio de grado n, con n ≥ 1, tiene como máximo n ceros reales.",
+    "Con grado par, los extremos van al mismo lado; con grado impar, a lados opuestos.",
+    "En un problema real, usa solo las entradas que tengan sentido."
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>Altura de la pelota h = 20t - 5t²</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="60" y1="300" x2="560" y2="300" stroke="#6b7280" stroke-width="2"/>
+  <line x1="120" y1="330" x2="120" y2="20" stroke="#6b7280" stroke-width="2"/>
+  <line x1="120" y1="60" x2="320" y2="60" stroke="#b45309" stroke-width="3"/>
+  <path d="M 120 300 Q 320 -180 520 300" fill="none" stroke="#0369a1" stroke-width="5"/>
+  <circle cx="120" cy="300" r="8" fill="#1f2937"/>
+  <circle cx="520" cy="300" r="8" fill="#1f2937"/>
+  <circle cx="320" cy="60" r="9" fill="#b45309"/>
+  <text x="105" y="69" text-anchor="end">20 m</text>
+  <text x="320" y="42" text-anchor="middle" fill="#92400e">máximo (2, 20)</text>
+  <text x="135" y="335">t = 0</text>
+  <text x="520" y="335" text-anchor="middle">t = 4</text>
+  <text x="575" y="309">t</text>
+  <text x="95" y="35">h</text>
+</svg>
