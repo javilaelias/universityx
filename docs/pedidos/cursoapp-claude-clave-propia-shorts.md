@@ -31,8 +31,11 @@ Pedido:
 - Un endpoint autenticado para importar una clase ya escrita como pilar de un recorrido (sus conclusiones
   incluidas), sin llamar al modelo para regenerarla.
 - Que ese pilar pueda generar su short (`generate-short-script` y `short-mp4`) como cualquier otro.
-- Un recorrido = un curso: 10 pilares, uno por clase, y por lo tanto 10 shorts. Opcional: un short de
-  resumen del curso entero a partir de los 10.
+- Un recorrido = un curso: 10 pilares, uno por clase. Cada clase genera **5 shorts**: uno por cada uno de
+  sus 4 temas (acápites) y uno de resumen de la clase. Un curso = 10 clases = 50 shorts. Aprobado por el
+  dueño del proyecto el 2026-12-30. Opcional: un short de resumen del curso entero a partir de los 10.
+- Para el endpoint de importación: la clase llega con sus 4 acápites y su resumen; `generate-short-script`
+  debe poder pedirse 5 veces por pilar (uno por tema y uno de resumen), con el tipo de short explícito.
 
 Restricciones: nada de esto toca UniversidadX; el contrato del endpoint de importación se documenta para
 que el importador de UniversidadX (CP2) lo use después.
