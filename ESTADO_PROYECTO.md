@@ -90,6 +90,16 @@
 - Nivel 3 del lote 2026-12-28: PENDIENTE — presupuesto insuficiente para juvinqa (quedaban menos de US$2); pantallas: `/login`, `/register`, `/programs`, `/programs/[slug]`, `/courses/[id]`, quiz, `/verify/[id]`, barra de navegación y notificaciones.
 - En la BD de trabajo faltan las migraciones nuevas (`PENDIENTES-USUARIO.md`); UCP1 y UCP2 siguen bloqueados.
 
+## Cierre de lote contenido de Matemática Básica (2026-12-30)
+
+- [ ] CERO.ps1/CERO.sh ejecutado desde cero — SKIP: no se corrió; la corrida completa excede el presupuesto de la iteración y el lote no cambió infraestructura (última registrada: 2026-12-13, proyecto `uxrel`).
+- [x] migraciones aplicadas sobre BD vacía — contenedor descartable `uxcero-mig-*` (postgres:16-alpine): esquema base + 002–015 con `ON_ERROR_STOP`, 27 tablas; retirado con su volumen.
+- [x] .env.example reconciliado con .env — sin variables de compose ausentes del ejemplo; en `.env` sobran nombres que no figuran en él (`MONGO_*`, `ME_*`, etc.).
+- Notas: clases 2–10, sílabo, parcial y proyecto (semanas 13–15) en `in_review`, como archivos en `infra/seeds/`; nada publicado en la BD. Tests de seeds: 13/13.
+- **MB-FIN (evaluación final) NO está cerrado:** commit `wip` sin QA aprobada, cambio `mb-fin-evaluacion-final` sin archivar (`PENDIENTES-USUARIO.md`).
+- Despliegue: sin código de servicios, web, migraciones ni compose. Rollback: `git revert` de los commits de contenido; no hay datos que deshacer.
+- Sigue pendiente el nivel 3 del lote 2026-12-28; este lote no tocó UI.
+
 ## Hallazgos abiertos
 
 - `.gitattributes` fuerza LF en `*.sh`: un clon viejo en Windows con `init-db.sh` en CRLF no inicializa la BD (re-checkout).
