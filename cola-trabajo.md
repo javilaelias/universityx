@@ -190,11 +190,12 @@ Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 seman
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
       QA: juvinqa APROBADO
-- [ ] MB-CL10: Matemática Básica, clase 10: Trigonometría: razones, identidades y aplicaciones. Riesgo: mecánico.
+- [x] MB-CL10: Matemática Básica, clase 10: Trigonometría: razones, identidades y aplicaciones. Riesgo: mecánico. - cerrado 2026-12-30: MB-CL10 clase 10 de Trigonometría escrita con 4 figuras, `in_review` (`mb-cl10-trigonometria`); seeds.test 10/10, sin publicar en la BD.
       Escribir `infra/seeds/clases/matematica-basica/clase-10.json` con el mismo esquema que clase-01.json (course, course_title, class 10, title, status `in_review`, source `claude`, review, intro, 4 acápites en sections, quiz, 20 conclusions). Figuras SVG en `figuras/` con el nombre `clase-10-<tema>.svg`, cumpliendo `svgProblems` de seeds.test.mjs.
       Derivar `clase-10.md` con `node scripts/generar-clase-cursoapp.mjs --course matematica-basica --class 10 --render`. Cerrar con el texto de cierre en la misma línea.
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+      QA: juvinqa APROBADO
 - [ ] MB-SIL: sílabo del curso (semana 1). Riesgo: mecánico.
       Sílabo de Matemática Básica: competencias, sesiones, evaluación y bibliografía, en el formato que este ítem fija; es el primer ítem no-clase, así que define el esquema que usan MB-PAR, MB-PRO1–3 y MB-FIN. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
