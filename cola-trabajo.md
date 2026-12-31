@@ -196,9 +196,10 @@ Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 seman
       Guía de estilo y estructura: `openspec/changes/archive/2026-12-28-clase-1-amena/design.md` y `infra/seeds/clases/matematica-basica/clase-01.json` (modelo aprobado por el dueño el 2026-12-30).
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
       QA: juvinqa APROBADO
-- [ ] MB-SIL: sílabo del curso (semana 1). Riesgo: mecánico.
+- [x] MB-SIL: sílabo del curso (semana 1). Riesgo: mecánico. - cerrado 2026-12-30: MB-SIL sílabo de Matemática Básica en `in_review` (`silabo.json` y `.md`) y formato de piezas no-clase en `infra/seeds/piezas.mjs`, seeds 13/13, `/code-review low` sin hallazgos, sin publicar (cambio mb-sil-silabo)
       Sílabo de Matemática Básica: competencias, sesiones, evaluación y bibliografía, en el formato que este ítem fija; es el primer ítem no-clase, así que define el esquema que usan MB-PAR, MB-PRO1–3 y MB-FIN. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+      QA: juvinqa APROBADO
 - [ ] MB-PAR: examen parcial (semana 8). Riesgo: mecánico.
       Examen parcial de Matemática Básica (clases 1–6), con su clave, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
