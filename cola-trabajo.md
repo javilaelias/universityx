@@ -219,6 +219,7 @@ Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 seman
 - [ ] MB-FIN: evaluación final (semana 16). Riesgo: mecánico.
       Evaluación final de Matemática Básica, con su clave, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+      ⏸ bloqueado 2026-12-30 #e992cf: [humano] juvinqa rechaza: revisar final.md y destrabar MB-FIN para una nueva re-QA de las preguntas 7, 15 y 18 (ya corregidas) y el cierre
 
 ## `[manual]`
 
