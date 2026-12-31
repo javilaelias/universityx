@@ -51,6 +51,7 @@
 - MB-CL10 (`mb-cl10-trigonometria`): clase 10 de Matemática Básica escrita, 4 figuras, `in_review`; sin publicar en la BD.
 - MB-SIL (`mb-sil-silabo`): sílabo en `in_review` y formato de piezas no-clase (`infra/seeds/piezas.mjs`).
 - MB-PAR (`mb-par-parcial`): examen parcial (20 preguntas y clave) en `in_review`; sin publicar en la BD.
+- MB-PRO1 (`mb-pro1-planteamiento`): proyecto, semana 13, en `in_review`; sin publicar en la BD.
 - EQ-20261224-1 (`eq-privacidad-consentimiento`): aviso y casilla de privacidad en el registro, con constancia en BD (migración 015). Política y plan de brechas en borrador; los revisa un abogado.
 - CP4 (`cp4-seed-programs`): `npm run seed:programs [-- --publish]` carga el plan (3 carreras, 111 cursos en borrador); probado en uxcero, falta la BD de trabajo (4.3).
 - CP3 (`cp3-web-carreras`): web `/programs` con malla por ciclo y 3 estados; visor de `body_markdown` con react-markdown (ADR-002). Pendiente: lms expone `body_markdown` sin matrícula.
