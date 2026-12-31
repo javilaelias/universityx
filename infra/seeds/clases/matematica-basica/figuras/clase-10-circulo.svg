@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>Círculo unitario con el punto P = (cos θ, sen θ)</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <circle cx="300" cy="180" r="140" fill="none" stroke="#0369a1" stroke-width="4"/>
+  <line x1="130" y1="180" x2="490" y2="180" stroke="#6b7280" stroke-width="2"/>
+  <line x1="300" y1="345" x2="300" y2="15" stroke="#6b7280" stroke-width="2"/>
+  <line x1="300" y1="180" x2="401" y2="83" stroke="#1f2937" stroke-width="4"/>
+  <line x1="401" y1="83" x2="401" y2="180" stroke="#b45309" stroke-width="3"/>
+  <path d="M 345 180 A 45 45 0 0 0 332 149" fill="none" stroke="#b45309" stroke-width="4"/>
+  <circle cx="401" cy="83" r="8" fill="#1f2937"/>
+  <text x="355" y="166" fill="#92400e">θ</text>
+  <text x="405" y="70">P = (cos θ, sen θ)</text>
+  <text x="340" y="115" text-anchor="end">1</text>
+  <text x="448" y="212">(1, 0)</text>
+  <text x="500" y="188">x</text>
+  <text x="275" y="35">y</text>
+</svg>

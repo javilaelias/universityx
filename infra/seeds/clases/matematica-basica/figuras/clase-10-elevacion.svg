@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>Ángulo de elevación de 35° hacia la azotea desde 30 m</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <line x1="40" y1="320" x2="600" y2="320" stroke="#6b7280" stroke-width="3"/>
+  <rect x="450" y="52" width="110" height="268" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
+  <circle cx="160" cy="255" r="12" fill="#1f2937"/>
+  <line x1="160" y1="267" x2="160" y2="320" stroke="#1f2937" stroke-width="5"/>
+  <line x1="160" y1="255" x2="450" y2="255" stroke="#6b7280" stroke-width="3"/>
+  <line x1="160" y1="255" x2="450" y2="52" stroke="#b45309" stroke-width="4"/>
+  <path d="M 240 255 A 80 80 0 0 0 226 209" fill="none" stroke="#b45309" stroke-width="4"/>
+  <text x="255" y="240" fill="#92400e">35°</text>
+  <text x="305" y="290" text-anchor="middle">30 m</text>
+  <text x="440" y="175" text-anchor="end">altura = ?</text>
+</svg>

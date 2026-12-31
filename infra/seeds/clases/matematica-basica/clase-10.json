@@ -1,0 +1,315 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "class": 10,
+  "title": "Trigonometría: razones, identidades y aplicaciones",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Redacción inicial 2026-12-30 (Claude, ítem MB-CL10) con la guía de estilo de clase-1-amena; pendiente de revisión del dueño.",
+    "Ángulos en grados y radianes; los valores decimales están redondeados y suponen calculadora en modo grados."
+  ],
+  "intro": "Quieres saber cuánto mide un poste, pero no puedes subir a medirlo. Con una cinta, un ángulo y un triángulo, lo calculas desde el suelo.\n\nAl terminar esta clase podrás usar las razones trigonométricas, trabajar con ángulos notables e identidades y calcular alturas y distancias.",
+  "sections": [
+    {
+      "heading": "Las razones trigonométricas",
+      "content": "Una rampa sube 3 m mientras avanza 4 m en horizontal, y mide 5 m de largo. Su inclinación se puede describir comparando dos de esas medidas.\n\n![Triángulo rectángulo con ángulo θ, cateto adyacente 4, cateto opuesto 3 e hipotenusa 5](figuras/clase-10-triangulo.svg)\n\nEsas comparaciones son las razones trigonométricas.",
+      "concepts": [
+        {
+          "concept": "Catetos e hipotenusa",
+          "explanation": "En un triángulo rectángulo, la hipotenusa es el lado frente al ángulo de 90°. Para un ángulo agudo θ, el cateto opuesto está frente a θ y el adyacente lo acompaña.\n\nOjo: opuesto y adyacente cambian si eliges el otro ángulo agudo.",
+          "example": "En la rampa, frente a θ está el lado de 3 m. El de 4 m es adyacente y el de 5 m es la hipotenusa."
+        },
+        {
+          "concept": "Seno, coseno y tangente",
+          "explanation": "sen θ = opuesto / hipotenusa. cos θ = adyacente / hipotenusa. tan θ = opuesto / adyacente.",
+          "example": "En la rampa: sen θ = 3/5, cos θ = 4/5 y tan θ = 3/4."
+        },
+        {
+          "concept": "Hallar un lado o un ángulo",
+          "explanation": "Elige la razón que une el dato con lo que buscas. Para hallar un ángulo se usa la función inversa de la calculadora: sen⁻¹, cos⁻¹ o tan⁻¹.",
+          "example": "Si tan θ = 3/4, entonces θ = tan⁻¹(0.75) ≈ 36.9°."
+        }
+      ],
+      "application": "Si una rampa mide 8 m de largo y sube 1 m, entonces sen θ = 1/8. Su inclinación es θ ≈ 7.2°.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "En un triángulo rectángulo, el cateto opuesto a θ mide 5 y la hipotenusa mide 13. ¿Cuánto vale sen θ?",
+          "options": [
+            "13/5",
+            "5/13",
+            "12/13",
+            "5/12"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "El seno es opuesto sobre hipotenusa: 5/13."
+        },
+        {
+          "id": 2,
+          "question": "Los catetos miden 8 y 15. ¿Cuánto vale el coseno del ángulo opuesto al cateto de 8?",
+          "options": [
+            "8/17",
+            "8/15",
+            "17/15",
+            "15/17"
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "La hipotenusa es √(8² + 15²) = 17 y el cateto adyacente es 15."
+        },
+        {
+          "id": 3,
+          "question": "Una escalera de 6 m forma 60° con el piso. ¿A qué altura de la pared llega, aproximadamente?",
+          "options": [
+            "5.20 m",
+            "3 m",
+            "10.39 m",
+            "6 m"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "La altura es 6 · sen 60° ≈ 6 · 0.866 = 5.20 m."
+        }
+      ]
+    },
+    {
+      "heading": "Ángulos notables y círculo unitario",
+      "content": "Una rueda de bicicleta gira y la válvula sube, baja y pasa de un lado al otro. Para seguirla necesitas ángulos mayores que 90°.\n\n![Círculo de radio 1 con un punto P en el ángulo θ, cuyas coordenadas son cos θ y sen θ](figuras/clase-10-circulo.svg)",
+      "concepts": [
+        {
+          "concept": "Grados y radianes",
+          "explanation": "El radián es otra unidad para medir ángulos, y 180° equivale a π radianes. Para pasar de grados a radianes, multiplica por π/180.\n\nOjo: revisa si tu calculadora está en grados (DEG) o en radianes (RAD).",
+          "example": "60° = 60 · π/180 = π/3 radianes."
+        },
+        {
+          "concept": "Valores notables",
+          "explanation": "Salen de partir un triángulo equilátero y un cuadrado. Para 30°, 45° y 60°, el seno vale 1/2, √2/2 y √3/2. El coseno toma los mismos valores en orden inverso, porque cos θ = sen(90° - θ).",
+          "example": "sen 30° = 1/2, cos 30° = √3/2 y tan 45° = 1."
+        },
+        {
+          "concept": "Círculo unitario",
+          "explanation": "En un círculo de radio 1 con centro en el origen, el punto del ángulo θ es (cos θ, sen θ). El ángulo se mide desde el eje x positivo, en sentido antihorario.\n\nAsí, el signo de cada razón depende del cuadrante.",
+          "example": "El punto de 150° es (-√3/2, 1/2): su coseno es negativo y su seno, positivo."
+        }
+      ],
+      "application": "La altura de una cabina de una rueda de la fortuna sube y baja al girar. El seno describe ese movimiento que se repite cada 360°.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "¿A cuántos radianes equivalen 135°?",
+          "options": [
+            "π/4",
+            "2π/3",
+            "3π/4",
+            "4π/3"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "135 · π/180 = 3π/4."
+        },
+        {
+          "id": 2,
+          "question": "¿Cuánto vale tan 45° + sen 30°?",
+          "options": [
+            "3/2",
+            "1",
+            "2",
+            "√2"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "tan 45° = 1 y sen 30° = 1/2; la suma es 3/2."
+        },
+        {
+          "id": 3,
+          "question": "¿Cuánto vale cos 120°?",
+          "options": [
+            "1/2",
+            "-1/2",
+            "√3/2",
+            "-√3/2"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "120° está en el segundo cuadrante, donde el coseno es negativo, y su ángulo de referencia es 60°."
+        }
+      ]
+    },
+    {
+      "heading": "Identidades trigonométricas",
+      "content": "Sabes que sen θ = 0.6 y necesitas el coseno. No hace falta conocer el ángulo, porque las razones están relacionadas entre sí.\n\n![Triángulo rectángulo dentro del círculo unitario con catetos cos θ y sen θ e hipotenusa 1](figuras/clase-10-pitagorica.svg)",
+      "concepts": [
+        {
+          "concept": "Identidad pitagórica",
+          "explanation": "Una identidad es una igualdad que se cumple para todo ángulo donde está definida. La principal es sen² θ + cos² θ = 1.\n\nOjo: sen² θ significa (sen θ)², no sen(θ²).",
+          "example": "Si θ es agudo y sen θ = 3/5, entonces cos² θ = 1 - 9/25 = 16/25 y cos θ = 4/5."
+        },
+        {
+          "concept": "Cociente y recíprocas",
+          "explanation": "tan θ = sen θ / cos θ. Las recíprocas son csc θ = 1/sen θ, sec θ = 1/cos θ y cot θ = 1/tan θ.\n\nAdemás, 1 + tan² θ = sec² θ.",
+          "example": "tan θ · cos θ = (sen θ / cos θ) · cos θ = sen θ, siempre que cos θ no sea cero."
+        },
+        {
+          "concept": "Ángulo doble",
+          "explanation": "sen 2θ = 2 · sen θ · cos θ. También cos 2θ = cos² θ - sen² θ.\n\nEl seno de una suma no es la suma de los senos.",
+          "example": "sen 60° ≈ 0.866, mientras que sen 30° + sen 30° = 1."
+        }
+      ],
+      "application": "Las identidades sirven para simplificar fórmulas antes de calcular. Por ejemplo, el alcance de un lanzamiento usa 2 · sen θ · cos θ, que se resume en sen 2θ.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Si θ es agudo y cos θ = 5/13, ¿cuánto vale sen θ?",
+          "options": [
+            "8/13",
+            "12/13",
+            "13/12",
+            "144/169"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "sen² θ = 1 - 25/169 = 144/169, así que sen θ = 12/13."
+        },
+        {
+          "id": 2,
+          "question": "¿A qué es igual (1 - cos² x) / sen x, con sen x distinto de cero?",
+          "options": [
+            "cos x",
+            "1",
+            "tan x",
+            "sen x"
+          ],
+          "correctOptionIndex": 3,
+          "explanation": "1 - cos² x = sen² x, y sen² x / sen x = sen x."
+        },
+        {
+          "id": 3,
+          "question": "Si θ es agudo y sen θ = 3/5, ¿cuánto vale sen 2θ?",
+          "options": [
+            "24/25",
+            "6/5",
+            "12/25",
+            "7/25"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "cos θ = 4/5, así que sen 2θ = 2 · 3/5 · 4/5 = 24/25."
+        }
+      ]
+    },
+    {
+      "heading": "Aplicaciones: alturas y distancias",
+      "content": "Estás a 30 m de un edificio en Arequipa y levantas la vista hasta la azotea. Si mides ese ángulo, puedes calcular la altura sin subir.\n\n![Persona a 30 m de un edificio que mira la azotea con un ángulo de elevación de 35 grados](figuras/clase-10-elevacion.svg)",
+      "concepts": [
+        {
+          "concept": "Elevación y depresión",
+          "explanation": "El ángulo de elevación se mide desde la horizontal hacia arriba. El de depresión, desde la horizontal hacia abajo.\n\nOjo: no olvides sumar la altura de los ojos si mides de pie.",
+          "example": "A 30 m y con 35° de elevación, sobre tus ojos hay 30 · tan 35° ≈ 21 m. Si están a 1.6 m, el edificio mide cerca de 22.6 m."
+        },
+        {
+          "concept": "Ley de senos",
+          "explanation": "Sirve en cualquier triángulo: a / sen A = b / sen B = c / sen C. Cada lado a, b y c está frente al ángulo A, B y C.",
+          "example": "Con A = 30°, B = 45° y a = 10, resulta b = 10 · sen 45° / sen 30° ≈ 14.14."
+        },
+        {
+          "concept": "Ley de cosenos",
+          "explanation": "c² = a² + b² - 2ab · cos C. Úsala si conoces dos lados y el ángulo entre ellos, o los tres lados.",
+          "example": "Con a = 5, b = 8 y C = 60°: c² = 25 + 64 - 40 = 49, así que c = 7."
+        }
+      ],
+      "application": "En topografía se mide una distancia y dos ángulos para hallar lo que no se puede recorrer, como el ancho del río Urubamba en un tramo sin puente.",
+      "practice": [
+        {
+          "id": 1,
+          "question": "Un árbol proyecta una sombra de 12 m cuando el sol está a 45° de elevación. ¿Cuánto mide el árbol?",
+          "options": [
+            "6 m",
+            "8.5 m",
+            "12 m",
+            "17 m"
+          ],
+          "correctOptionIndex": 2,
+          "explanation": "La altura es 12 · tan 45° = 12 m."
+        },
+        {
+          "id": 2,
+          "question": "Dos lados de un terreno triangular miden 3 m y 8 m, y forman 60°. ¿Cuánto mide el tercer lado?",
+          "options": [
+            "7 m",
+            "11 m",
+            "5 m",
+            "49 m"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "c² = 9 + 64 - 2 · 3 · 8 · 1/2 = 49, así que c = 7."
+        },
+        {
+          "id": 3,
+          "question": "En un triángulo, A = 30°, a = 6 y B = 90°. ¿Cuánto mide b?",
+          "options": [
+            "3",
+            "12",
+            "6√3",
+            "9"
+          ],
+          "correctOptionIndex": 1,
+          "explanation": "b = a · sen B / sen A = 6 · 1 / (1/2) = 12."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": 1,
+      "question": "Los catetos de un triángulo rectángulo miden 6 y 8. ¿Cuánto vale el seno del ángulo opuesto al cateto de 6?",
+      "options": [
+        "3/4",
+        "4/5",
+        "3/5",
+        "5/3"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "La hipotenusa mide 10, así que el seno es 6/10 = 3/5."
+    },
+    {
+      "id": 2,
+      "question": "¿Cuánto vale cos 180°?",
+      "options": [
+        "-1",
+        "0",
+        "1",
+        "1/2"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "En el círculo unitario, el punto de 180° es (-1, 0)."
+    },
+    {
+      "id": 3,
+      "question": "Un cable de 20 m va desde la punta de un poste hasta el suelo y forma 30° con el suelo. ¿Cuánto mide el poste?",
+      "options": [
+        "17.3 m",
+        "10 m",
+        "11.5 m",
+        "40 m"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "El poste es el cateto opuesto: 20 · sen 30° = 10 m."
+    }
+  ],
+  "conclusions": [
+    "La hipotenusa es el lado opuesto al ángulo recto.",
+    "El seno es cateto opuesto sobre hipotenusa.",
+    "El coseno es cateto adyacente sobre hipotenusa.",
+    "La tangente es cateto opuesto sobre cateto adyacente.",
+    "Para hallar un ángulo se usan las funciones inversas.",
+    "180° equivale a π radianes.",
+    "sen 30° = 1/2, sen 45° = √2/2 y sen 60° = √3/2.",
+    "El coseno de un ángulo agudo es el seno de su complemento.",
+    "En el círculo unitario, el punto del ángulo θ es (cos θ, sen θ).",
+    "El signo de cada razón depende del cuadrante.",
+    "Una identidad se cumple para todo ángulo donde está definida.",
+    "sen² θ + cos² θ = 1.",
+    "La tangente es el seno dividido entre el coseno.",
+    "La cosecante, la secante y la cotangente son las razones recíprocas.",
+    "sen 2θ = 2 · sen θ · cos θ.",
+    "El seno de una suma no es la suma de los senos.",
+    "La elevación se mide hacia arriba y la depresión hacia abajo, desde la horizontal.",
+    "La ley de senos relaciona cada lado con su ángulo opuesto.",
+    "La ley de cosenos sirve con dos lados y el ángulo que forman, o con los tres lados.",
+    "Antes de calcular, confirma si la calculadora está en grados o en radianes."
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>sen² θ + cos² θ = 1</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <path d="M 450 290 A 300 300 0 0 0 253 8" fill="none" stroke="#9ca3af" stroke-width="2"/>
+  <polygon points="150,290 390,290 390,110" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>
+  <path d="M 362 290 L 362 262 L 390 262" fill="none" stroke="#0369a1" stroke-width="3"/>
+  <path d="M 205 290 A 55 55 0 0 0 194 257" fill="none" stroke="#b45309" stroke-width="4"/>
+  <text x="218" y="277" fill="#92400e">θ</text>
+  <text x="250" y="190" text-anchor="end">1</text>
+  <text x="270" y="325" text-anchor="middle">cos θ</text>
+  <text x="378" y="220" text-anchor="end">sen θ</text>
+  <text x="375" y="70">sen² θ + cos² θ = 1</text>
+</svg>

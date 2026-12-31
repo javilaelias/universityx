@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#1f2937" viewBox="0 0 640 360">
+  <title>Triángulo rectángulo 3, 4, 5 con el ángulo θ</title>
+  <rect x="1" y="1" width="638" height="358" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <polygon points="140,290 460,290 460,50" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>
+  <path d="M 432 290 L 432 262 L 460 262" fill="none" stroke="#0369a1" stroke-width="3"/>
+  <path d="M 200 290 A 60 60 0 0 0 188 254" fill="none" stroke="#b45309" stroke-width="4"/>
+  <text x="215" y="274" fill="#92400e">θ</text>
+  <text x="300" y="330" text-anchor="middle">adyacente = 4</text>
+  <text x="475" y="180">opuesto = 3</text>
+  <text x="280" y="150" text-anchor="end">hipotenusa = 5</text>
+</svg>
