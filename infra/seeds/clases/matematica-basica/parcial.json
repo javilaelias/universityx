@@ -1,0 +1,36 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "kind": "parcial",
+  "week": 8,
+  "title": "Examen parcial de Matemática Básica",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Confirmar la extensión (20 preguntas) y el nivel de dificultad antes de aprobar.",
+    "La clave va en la misma pieza: no entregar este .md a los alumnos."
+  ],
+  "intro": "Este examen cubre las clases 1 a 6: números reales; potencias, radicales y logaritmos; factorización; ecuaciones; inecuaciones y valor absoluto; y sistemas lineales. Son 20 preguntas de opción múltiple con una sola respuesta correcta. Resuelve cada una en papel antes de marcar. Para aprobar necesitas 60 % (12 respuestas correctas).",
+  "questions": [
+    { "id": 1, "question": "¿Cuál de estos números es irracional?", "options": ["√16", "0,75", "√7", "−3/5"], "correctOptionIndex": 2, "explanation": "Clase 1: 7 no es un cuadrado perfecto, así que √7 no se puede escribir como fracción de enteros. En cambio, √16 = 4, 0,75 = 3/4 y −3/5 son racionales." },
+    { "id": 2, "question": "¿Qué fracción es igual al decimal periódico 0,454545…?", "options": ["5/11", "9/20", "4/9", "45/101"], "correctOptionIndex": 0, "explanation": "Clase 1: si x = 0,4545…, entonces 100x − x = 45, de donde x = 45/99 = 5/11." },
+    { "id": 3, "question": "Calcula |3 − 8| − |−2| · 3.", "options": ["11", "1", "−11", "−1"], "correctOptionIndex": 3, "explanation": "Clase 1: |3 − 8| = 5 y |−2| = 2; primero se multiplica, así que queda 5 − 6 = −1." },
+    { "id": 4, "question": "Simplifica (3x²)³ / (9x⁴), con x ≠ 0.", "options": ["x²/3", "3x²", "3x", "3x¹⁰"], "correctOptionIndex": 1, "explanation": "Clase 2: (3x²)³ = 27x⁶; al dividir entre 9x⁴ se dividen los coeficientes y se restan los exponentes: 3x²." },
+    { "id": 5, "question": "¿Cómo se escribe 0,000052 en notación científica?", "options": ["5,2 × 10⁻⁴", "52 × 10⁻⁵", "5,2 × 10⁵", "5,2 × 10⁻⁵"], "correctOptionIndex": 3, "explanation": "Clase 2: la coma se mueve 5 lugares a la derecha hasta dejar una sola cifra no nula delante, por eso el exponente es −5." },
+    { "id": 6, "question": "¿Cuál es el valor de log₂ 40 − log₂ 5?", "options": ["35", "8", "3", "log₂ 35"], "correctOptionIndex": 2, "explanation": "Clase 2: la resta de logaritmos de igual base es el logaritmo del cociente: log₂ (40/5) = log₂ 8 = 3." },
+    { "id": 7, "question": "Simplifica √50 − √32 + √2.", "options": ["2√2", "√20", "10√2", "0"], "correctOptionIndex": 0, "explanation": "Clase 2: √50 = 5√2 y √32 = 4√2, así que 5√2 − 4√2 + √2 = 2√2." },
+    { "id": 8, "question": "Simplifica (2x + 3)² − (2x − 3)².", "options": ["18", "24x", "0", "8x² + 18"], "correctOptionIndex": 1, "explanation": "Clase 3: (4x² + 12x + 9) − (4x² − 12x + 9) = 24x." },
+    { "id": 9, "question": "¿Cuál es la factorización completa de x³ + 2x² − 9x − 18?", "options": ["(x − 2)(x − 3)(x + 3)", "(x + 2)(x − 9)", "(x + 2)(x − 3)(x + 3)", "(x + 2)(x − 3)²"], "correctOptionIndex": 2, "explanation": "Clase 3: agrupando, x²(x + 2) − 9(x + 2) = (x + 2)(x² − 9), y x² − 9 es una diferencia de cuadrados." },
+    { "id": 10, "question": "Simplifica (x² − 9) / (x² − x − 6), con x ≠ 3 y x ≠ −2.", "options": ["(x − 3)/(x + 2)", "3/2", "(x + 3)/(x − 2)", "(x + 3)/(x + 2)"], "correctOptionIndex": 3, "explanation": "Clase 3: el numerador es (x − 3)(x + 3) y el denominador (x − 3)(x + 2); se cancela el factor x − 3." },
+    { "id": 11, "question": "Resuelve 2x/3 − 1 = x/2 + 2.", "options": ["x = 6", "x = 18", "x = −18", "x = 3"], "correctOptionIndex": 1, "explanation": "Clase 4: al multiplicar todo por 6 queda 4x − 6 = 3x + 12, de donde x = 18." },
+    { "id": 12, "question": "¿Cuáles son las soluciones de 2x² − 3x − 2 = 0?", "options": ["x = 2 y x = −1/2", "x = −2 y x = 1/2", "x = 2 y x = 1/2", "x = 4 y x = −1"], "correctOptionIndex": 0, "explanation": "Clase 4: el discriminante es 9 + 16 = 25, así que x = (3 ± 5)/4." },
+    { "id": 13, "question": "¿Para qué valor de k la ecuación x² − 6x + k = 0 tiene una sola solución real?", "options": ["k = −9", "k = 6", "k = 9", "k = 36"], "correctOptionIndex": 2, "explanation": "Clase 4: hay una sola solución cuando el discriminante es cero: 36 − 4k = 0, de donde k = 9." },
+    { "id": 14, "question": "Un terreno rectangular mide de largo 3 m más que de ancho y su área es 40 m². ¿Cuánto mide el ancho?", "options": ["8 m", "5 m", "4 m", "10 m"], "correctOptionIndex": 1, "explanation": "Clase 4: si a es el ancho, a(a + 3) = 40, es decir, (a + 8)(a − 5) = 0. Solo sirve la solución positiva, a = 5." },
+    { "id": 15, "question": "Resuelve −2 ≤ 3 − x < 5.", "options": ["(−2, 5]", "[−2, 5)", "[−5, 2)", "(−5, 2]"], "correctOptionIndex": 0, "explanation": "Clase 5: al restar 3 queda −5 ≤ −x < 2; al multiplicar por −1 se invierten las desigualdades: −2 < x ≤ 5." },
+    { "id": 16, "question": "Resuelve x² − 2x − 8 > 0.", "options": ["(−2, 4)", "(−∞, −4) ∪ (2, ∞)", "(4, ∞)", "(−∞, −2) ∪ (4, ∞)"], "correctOptionIndex": 3, "explanation": "Clase 5: (x − 4)(x + 2) es positivo cuando ambos factores tienen el mismo signo, es decir, fuera del intervalo entre las raíces −2 y 4." },
+    { "id": 17, "question": "¿Cuál es el conjunto solución de |2x − 1| ≤ 5?", "options": ["(−∞, 3]", "[−3, 2]", "[−2, 3]", "(−∞, −2] ∪ [3, ∞)"], "correctOptionIndex": 2, "explanation": "Clase 5: equivale a −5 ≤ 2x − 1 ≤ 5, es decir, −4 ≤ 2x ≤ 6, de donde −2 ≤ x ≤ 3." },
+    { "id": 18, "question": "Resuelve el sistema 3x + 2y = 16 y 5x − 2y = 16.", "options": ["x = 2, y = 5", "x = 4, y = 2", "x = 4, y = −2", "x = 0, y = 8"], "correctOptionIndex": 1, "explanation": "Clase 6: al sumar las ecuaciones queda 8x = 32, así que x = 4; luego 12 + 2y = 16 da y = 2." },
+    { "id": 19, "question": "¿Cuántas soluciones tiene el sistema 2x − 4y = 6 y x − 2y = 5?", "options": ["Exactamente una", "Exactamente dos", "Infinitas", "Ninguna"], "correctOptionIndex": 3, "explanation": "Clase 6: al multiplicar la segunda por 2 queda 2x − 4y = 10, que contradice 2x − 4y = 6. Son rectas paralelas." },
+    { "id": 20, "question": "Para una función se vendieron 50 entradas por 520 soles. La de adulto cuesta 12 soles y la de niño, 8. ¿Cuántas entradas de adulto se vendieron?", "options": ["30", "20", "25", "35"], "correctOptionIndex": 0, "explanation": "Clase 6: con a + n = 50 y 12a + 8n = 520, al sustituir n = 50 − a queda 4a = 120, así que a = 30." }
+  ]
+}
