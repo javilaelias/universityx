@@ -1,0 +1,37 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "kind": "proyecto",
+  "week": 14,
+  "title": "Proyecto, avance: clientes que crecen y un cartel en lo alto",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Valores de control (no publicar). Parte A: G(p) ≥ 600 para 6 − √2 ≤ p ≤ 6 + √2 (de 4,59 a 7,41 soles). Con alquiler de 300: G(p) = −60p² + 720p − 1500, vértice en p = 6 con G = 660; ceros en p = 6 ± √11 (2,68 y 9,32).",
+    "Parte B: N(t) = 80 · 1,10ᵗ; N(3) ≈ 106 y N(6) ≈ 142. Llega a 160 en t = log 2 / log 1,10 ≈ 7,27 (8 meses completos). Modelo lineal L(t) = 80 + 8t: L(6) = 128 y L(12) = 176; exponencial N(12) ≈ 251.",
+    "Parte C: altura del borde superior 1,6 + 6 · tan 35° ≈ 5,80 m; distancia de los ojos a ese punto 6 / cos 35° ≈ 7,32 m; desde 10 m del poste el ángulo es ≈ 22,8°."
+  ],
+  "intro": "Esta es la segunda de las tres entregas del proyecto del puesto de jugos. Partes del modelo de la semana 13 y decides el precio y avanzas con el crecimiento de los clientes (clase 9) y la altura del cartel (clase 10).",
+  "sections": [
+    {
+      "heading": "Antes de empezar",
+      "content": "Revisa tu primera entrega y corrige lo que haga falta. Comprueba tu función de ganancia G(p): a un precio de 5 soles debe dar lo mismo que contar ingresos y costos a mano. Si cambiaste algo, anota qué era y por qué lo cambiaste.\n\nDatos que usarás, los mismos de la semana 13:\n\n- Alquiler del puesto y permisos: 240 soles al mes; cada vaso cuesta 2 soles.\n- A 5 soles se venden 300 vasos al mes; cada 0,50 soles más son 30 vasos menos, y al revés.\n- Hoy hay 80 clientes registrados y se espera un crecimiento de 10 % cada mes.\n- Cartel: persona parada a 6 m del poste, en suelo horizontal, con los ojos a 1,6 m de altura; ve el punto del borde superior con un ángulo de elevación de 35°."
+    },
+    {
+      "heading": "Segunda entrega, parte A: decidir el precio",
+      "content": "1. El grupo quiere ganar al menos 600 soles al mes. Plantea la inecuación con G(p), resuélvela y da el intervalo de precios, con dos decimales.\n2. El alquiler sube a 300 soles al mes. Escribe la nueva función de ganancia y compara su gráfica con la anterior.\n3. ¿Cambia el precio que da la ganancia máxima? ¿Cambian los precios a partir de los cuales se gana dinero? Justifica ambas respuestas."
+    },
+    {
+      "heading": "Segunda entrega, parte B: los clientes",
+      "content": "Llama t al número de meses contados desde hoy y N(t) al número de clientes registrados.\n\n1. Escribe N(t) e indica cuál es el valor inicial y cuál el factor de crecimiento.\n2. Calcula cuántos clientes se esperan a los 3 y a los 6 meses. Redondea a un número entero.\n3. ¿En cuántos meses completos habrá al menos el doble de clientes que hoy? Resuélvelo con logaritmos y comprueba el resultado con N(t).\n4. Otra persona propone que se sumarán 8 clientes cada mes. Escribe ese modelo, compáralo con N(t) a los 6 y a los 12 meses y explica por qué se separan.\n5. Dibuja las dos gráficas en los mismos ejes, de t = 0 a t = 12.\n6. Escribe una razón por la que el crecimiento de 10 % mensual no podría mantenerse para siempre."
+    },
+    {
+      "heading": "Segunda entrega, parte C: el cartel",
+      "content": "Usa la calculadora en grados y redondea a dos decimales.\n\n1. Con el triángulo que dibujaste en la semana 13, elige la razón trigonométrica adecuada y calcula a qué altura del suelo quedará el borde superior del cartel.\n2. Calcula la distancia en línea recta desde los ojos de la persona hasta ese punto. Comprueba el resultado con el teorema de Pitágoras.\n3. Si la persona retrocede hasta quedar a 10 m del poste, ¿con qué ángulo de elevación verá el mismo punto?\n4. Explica qué pasaría con la altura calculada si olvidaras sumar la altura de los ojos."
+    },
+    {
+      "heading": "Informe de avance y cómo entregar",
+      "content": "Con el mismo equipo, entreguen un solo documento con:\n\n1. Las correcciones a la primera entrega, si las hubo.\n2. Las partes A, B y C, con el procedimiento de cada cálculo, sus unidades y una frase que diga qué significa cada resultado para el puesto.\n3. Un párrafo de avance: qué precio recomendarían por ahora, qué falta por decidir y qué dificultad encontraron.\n\nEn la semana 15 reunirán todo en la entrega final, que se califica con rúbrica."
+    }
+  ]
+}

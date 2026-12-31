@@ -108,3 +108,4 @@
 
 - CP1 (2026-12-27): migración 014 (carreras, malla), `GET /api/programs[/:slug]` y `body_markdown`; detalle en `carreras-piloto` y archivo `cp1-modelo-academico`.
 - CP2 (2026-12-28): importador cursoapp→LMS (16 semanas) y figuras servidas por media-service; detalle en archivo `cp2-importador-cursoapp`.
+- MB-PRO2 (2026-12-30): proyecto de Matemática Básica, semana 14, en `in_review`; archivo `mb-pro2-avance`.
