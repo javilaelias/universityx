@@ -1,0 +1,222 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "kind": "silabo",
+  "week": 1,
+  "title": "Sílabo de Matemática Básica",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Verificar las referencias y ediciones de la bibliografía antes de aprobar.",
+    "Sin pesos por evaluación ni nota vigesimal: la plataforma todavía no calcula una nota final del curso."
+  ],
+  "intro": "Matemática Básica repasa y ordena las herramientas que usarás en toda la carrera: números, álgebra, ecuaciones, funciones y trigonometría. Dura 16 semanas, con 10 clases, un examen parcial, un proyecto aplicado en tres entregas y una evaluación final. Cada clase trae lectura, ejemplos, práctica resuelta y una evaluación corta.",
+  "competencies": [
+    "Operar con números reales, potencias, radicales y logaritmos, justificando cada paso con sus propiedades.",
+    "Simplificar y factorizar expresiones algebraicas para resolver problemas.",
+    "Plantear y resolver ecuaciones, inecuaciones y sistemas lineales que modelen situaciones cotidianas, e interpretar la solución.",
+    "Analizar funciones lineales, cuadráticas, polinómicas, exponenciales y logarítmicas a partir de su fórmula y de su gráfica.",
+    "Usar razones e identidades trigonométricas para calcular distancias y ángulos.",
+    "Comunicar por escrito un procedimiento matemático y comprobar si el resultado es razonable."
+  ],
+  "sessions": [
+    {
+      "week": 1,
+      "kind": "silabo",
+      "title": "Sílabo y organización del curso"
+    },
+    {
+      "week": 2,
+      "kind": "clase",
+      "title": "Conjuntos numéricos y propiedades de los números reales",
+      "class": 1,
+      "topics": [
+        "Los conjuntos numéricos, una familia que crece",
+        "La recta numérica y el orden",
+        "Las reglas de las operaciones en ℝ",
+        "Valor absoluto: la distancia al cero"
+      ]
+    },
+    {
+      "week": 3,
+      "kind": "clase",
+      "title": "Potencias, radicales y logaritmos",
+      "class": 2,
+      "topics": [
+        "Potencias: multiplicar lo mismo varias veces",
+        "Exponente cero, negativo y notación científica",
+        "Radicales: deshacer la potencia",
+        "Logaritmos: encontrar el exponente"
+      ]
+    },
+    {
+      "week": 4,
+      "kind": "clase",
+      "title": "Expresiones algebraicas y factorización",
+      "class": 3,
+      "topics": [
+        "Expresiones algebraicas: hablar con letras",
+        "Multiplicación y productos notables",
+        "Factor común y agrupación",
+        "Trinomios, restas de cuadrados y fracciones"
+      ]
+    },
+    {
+      "week": 5,
+      "kind": "clase",
+      "title": "Ecuaciones lineales y cuadráticas",
+      "class": 4,
+      "topics": [
+        "Ecuaciones lineales: mantener el equilibrio",
+        "Del problema a la ecuación",
+        "Ecuaciones cuadráticas por factorización",
+        "Fórmula general y discriminante"
+      ]
+    },
+    {
+      "week": 6,
+      "kind": "clase",
+      "title": "Inecuaciones y valor absoluto",
+      "class": 5,
+      "topics": [
+        "Desigualdades e intervalos",
+        "Inecuaciones lineales",
+        "Inecuaciones cuadráticas",
+        "Valor absoluto en ecuaciones e inecuaciones"
+      ]
+    },
+    {
+      "week": 7,
+      "kind": "clase",
+      "title": "Sistemas de ecuaciones lineales",
+      "class": 6,
+      "topics": [
+        "Dos condiciones a la vez",
+        "Sustitución e igualación",
+        "Reducción: sumar ecuaciones",
+        "Una solución, ninguna o infinitas"
+      ]
+    },
+    {
+      "week": 8,
+      "kind": "parcial",
+      "title": "Examen parcial (clases 1 a 6)"
+    },
+    {
+      "week": 9,
+      "kind": "clase",
+      "title": "Funciones: dominio, rango y gráfica",
+      "class": 7,
+      "topics": [
+        "Qué es una función",
+        "Dominio: lo que puede entrar",
+        "Rango: lo que puede salir",
+        "La gráfica de una función"
+      ]
+    },
+    {
+      "week": 10,
+      "kind": "clase",
+      "title": "Funciones lineales, cuadráticas y polinómicas",
+      "class": 8,
+      "topics": [
+        "La función lineal",
+        "La función cuadrática y su vértice",
+        "Ceros y problemas de máximo",
+        "Funciones polinómicas"
+      ]
+    },
+    {
+      "week": 11,
+      "kind": "clase",
+      "title": "Funciones exponenciales y logarítmicas",
+      "class": 9,
+      "topics": [
+        "La función exponencial",
+        "Crecimiento y decaimiento",
+        "La función logarítmica",
+        "Ecuaciones exponenciales y logarítmicas"
+      ]
+    },
+    {
+      "week": 12,
+      "kind": "clase",
+      "title": "Trigonometría: razones, identidades y aplicaciones",
+      "class": 10,
+      "topics": [
+        "Las razones trigonométricas",
+        "Ángulos notables y círculo unitario",
+        "Identidades trigonométricas",
+        "Aplicaciones: alturas y distancias"
+      ]
+    },
+    {
+      "week": 13,
+      "kind": "proyecto",
+      "title": "Proyecto: planteamiento y primera entrega (clases 7 a 10)"
+    },
+    {
+      "week": 14,
+      "kind": "proyecto",
+      "title": "Proyecto: desarrollo y avance"
+    },
+    {
+      "week": 15,
+      "kind": "proyecto",
+      "title": "Proyecto: entrega final y rúbrica"
+    },
+    {
+      "week": 16,
+      "kind": "final",
+      "title": "Evaluación final (clases 1 a 10)"
+    }
+  ],
+  "evaluation": [
+    {
+      "name": "Evaluación de la clase",
+      "weeks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12
+      ],
+      "description": "preguntas de opción múltiple al cierre de cada una de las 10 clases."
+    },
+    {
+      "name": "Examen parcial",
+      "weeks": [
+        8
+      ],
+      "description": "cubre las clases 1 a 6."
+    },
+    {
+      "name": "Proyecto aplicado",
+      "weeks": [
+        13,
+        14,
+        15
+      ],
+      "description": "un problema real resuelto con temas del curso, en tres entregas; la última se califica con rúbrica."
+    },
+    {
+      "name": "Evaluación final",
+      "weeks": [
+        16
+      ],
+      "description": "cubre las 10 clases."
+    }
+  ],
+  "passing": "Para aprobar cada evaluación en línea necesitas 60 %.",
+  "bibliography": [
+    "Stewart, J., Redlin, L. y Watson, S. Precálculo: matemáticas para el cálculo. Cengage Learning.",
+    "Sullivan, M. Álgebra y trigonometría. Pearson.",
+    "Swokowski, E. W. y Cole, J. A. Álgebra y trigonometría con geometría analítica. Cengage Learning.",
+    "OpenStax. Algebra and Trigonometry, 2.ª ed. (en inglés, acceso libre en openstax.org)."
+  ]
+}

@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { LATEX, ShapeError, checkResponse, renderClass, validateClass } from '../../scripts/generar-clase-cursoapp.mjs';
 import { SVG_NS, figureProblems } from './figuras.mjs';
+import { PIECE_FILE, renderPiece, validatePiece } from './piezas.mjs';
 import { validatePlan } from './plan-piloto.mjs';
 
 const load = () => JSON.parse(readFileSync(new URL('./plan-piloto.json', import.meta.url), 'utf8'));
@@ -131,4 +132,43 @@ test('cada clase de matemática básica es válida y su .md coincide', () => {
     const md = readFileSync(new URL(file.replace('.json', '.md'), classDir), 'utf8').replaceAll('\r\n', '\n');
     assert.equal(md, renderClass(c), file);
   }
+});
+
+// Piezas que no son clase (formato en piezas.mjs).
+const readJson = (file) => JSON.parse(readFileSync(new URL(file, classDir), 'utf8'));
+test('cada pieza de matemática básica es válida, sin LaTeX y su .md coincide', () => {
+  const files = readdirSync(classDir).filter((f) => PIECE_FILE.test(f));
+  assert.ok(files.includes('silabo.json'));
+  for (const file of files) {
+    const piece = readJson(file);
+    assert.deepEqual(validatePiece(piece, file), [], file);
+    assert.ok(!LATEX.test(JSON.stringify(piece).replaceAll('\\\\', '\\')), file);
+    const md = readFileSync(new URL(file.replace('.json', '.md'), classDir), 'utf8').replaceAll('\r\n', '\n');
+    assert.equal(md, renderPiece(piece), file);
+  }
+});
+
+test('el sílabo lista las clases del plan', () => {
+  const titles = readJson('silabo.json').sessions.filter((s) => s.kind === 'clase').map((s) => s.title);
+  assert.deepEqual(titles, load().courses.find((c) => c.slug === 'matematica-basica').classes);
+});
+
+test('el validador de piezas acepta cada tipo y rechaza lo mal formado', () => {
+  const base = { course: 'c', course_title: 'C', title: 't', source: 's', intro: 'i', status: 'in_review', review: [] };
+  const questions = Array.from({ length: 10 }, (_, i) => ({ id: i + 1, question: 'q', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 0, explanation: 'e' }));
+  const exam = { ...base, kind: 'parcial', week: 8, questions };
+  const project = { ...base, kind: 'proyecto', week: 15, sections: [{ heading: 'h', content: 'c' }], rubric: [{ criterion: 'x', points: 20 }] };
+  assert.deepEqual(validatePiece(exam, 'parcial.json'), []);
+  assert.deepEqual(validatePiece(project, 'proyecto-15.json'), []);
+  assert.deepEqual(validatePiece({ ...project, week: 13, rubric: undefined }, 'proyecto-13.json'), []);
+  const bad = [
+    [exam, 'final.json'],
+    [{ ...exam, week: 16 }, 'parcial.json'],
+    [{ ...exam, questions: questions.slice(1) }, 'parcial.json'],
+    [{ ...exam, questions: questions.map((q) => ({ ...q, correctOptionIndex: 4 })) }, 'parcial.json'],
+    [{ ...project, rubric: undefined }, 'proyecto-15.json'],
+    [{ ...project, rubric: [{ criterion: 'x', points: 19 }] }, 'proyecto-15.json'],
+    [{ ...readJson('silabo.json'), sessions: [] }, 'silabo.json'],
+  ];
+  bad.forEach(([piece, file], i) => assert.notEqual(validatePiece(piece, file).length, 0, `caso ${i}`));
 });
