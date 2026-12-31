@@ -204,9 +204,10 @@ Las 10 clases de Matemática Básica (la 1 ya aprobada) y las piezas de 16 seman
       Examen parcial de Matemática Básica (clases 1–6), con su clave, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
       QA: juvinqa APROBADO
-- [ ] MB-PRO1: proyecto, semana 13. Riesgo: mecánico.
+- [x] MB-PRO1: proyecto, semana 13. Riesgo: mecánico. - cerrado 2026-12-30: proyecto semana 13 (`proyecto-13.json` y `.md`, `in_review`): puesto de jugos, planteamiento y modelo de costos y ganancia; cambio `mb-pro1-planteamiento` archivado, `seeds.test.mjs` 13/13.
       Proyecto de Matemática Básica, semana 13: planteamiento y primera entrega (clases 7–10), en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
+      QA: juvinqa APROBADO
 - [ ] MB-PRO2: proyecto, semana 14. Riesgo: mecánico.
       Proyecto de Matemática Básica, semana 14: desarrollo y avance, en el formato fijado por MB-SIL. Guardar en `infra/seeds/clases/matematica-basica/` con nombre propio; si MB-SIL todavía no existe, este ítem se bloquea con `⏸ bloqueado` y no inventa formato.
       Reglas: Riesgo mecánico (concilio de 2 en el commit); no publicar en la BD de trabajo; no llamar a cursoapp; no tocar `D:\MV\cursoapp`; no tocar `.env`; verificar con `node --test infra/seeds/seeds.test.mjs` en verde.
