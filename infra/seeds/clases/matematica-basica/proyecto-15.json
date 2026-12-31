@@ -1,0 +1,63 @@
+{
+  "course": "matematica-basica",
+  "course_title": "Matemática Básica",
+  "kind": "proyecto",
+  "week": 15,
+  "title": "Proyecto, entrega final: la propuesta para el puesto de jugos",
+  "status": "in_review",
+  "source": "claude",
+  "review": [
+    "Valores de control (no publicar). G(p) = −60p² + 720p − 1440: máximo de 720 soles en p = 6, con 240 vasos al mes; gana dinero para 2,54 < p < 9,46; gana al menos 600 soles para 4,59 ≤ p ≤ 7,41.",
+    "Con alquiler de 300: máximo de 660 soles en p = 6; gana dinero para 2,68 < p < 9,32. Con costo de 2,50 por vaso y alquiler de 240: G(p) = −60p² + 750p − 1740, máximo en p = 6,25 con 225 vasos y 603,75 soles.",
+    "Clientes: N(t) = 80 · 1,10ᵗ; N(12) ≈ 251. Cartel: borde superior a ≈ 5,80 m del suelo."
+  ],
+  "intro": "Esta es la última entrega del proyecto del puesto de jugos. Reúnes el planteamiento de la semana 13 y el avance de la semana 14, corriges lo necesario y presentas al grupo una propuesta con conclusiones. Se califica con la rúbrica del final.",
+  "sections": [
+    {
+      "heading": "Antes de empezar",
+      "content": "Revisen las dos entregas anteriores y corrijan lo que haga falta. Usen los mismos datos de la semana 13, salvo donde una pregunta los cambie de forma expresa. Comprueben que un mismo resultado no aparezca con dos valores distintos en partes diferentes del informe."
+    },
+    {
+      "heading": "Parte A: la recomendación",
+      "content": "1. Recomienden un precio por vaso. Indiquen cuántos vasos esperan vender al mes, cuánto esperan ganar y entre qué precios la ganancia sigue siendo de al menos 600 soles.\n2. Un proveedor avisa que la fruta, el vaso y la cañita costarán 2,50 soles por vaso, con el alquiler de 240 soles. Escriban la nueva función de ganancia y hallen su vértice. ¿Cambiarían el precio? ¿Se sigue pudiendo ganar 600 soles al mes?\n3. Digan qué supuesto del modelo les parece más débil y cómo lo comprobarían antes de abrir el puesto."
+    },
+    {
+      "heading": "Parte B: clientes y cartel",
+      "content": "1. Estimen cuántos clientes registrados habrá dentro de 12 meses con el modelo de la semana 14 y expliquen cuánto confían en esa cifra. Tengan en cuenta que el modelo no dice cuántos vasos compra cada cliente.\n2. Indiquen a qué altura quedará el borde superior del cartel y propongan una forma de comprobarlo en el lugar."
+    },
+    {
+      "heading": "Parte C: conclusiones",
+      "content": "Escriban entre 150 y 300 palabras dirigidas a alguien que no ha llevado el curso. Respondan:\n\n1. ¿Qué debe hacer el grupo y por qué?\n2. ¿Qué herramienta matemática sostiene cada decisión?\n3. ¿Qué no puede asegurar el proyecto?"
+    },
+    {
+      "heading": "Cómo entregar",
+      "content": "Con el mismo equipo, entreguen un solo documento, en este orden:\n\n1. Portada con el título y los nombres de los integrantes.\n2. Planteamiento del problema y datos.\n3. Modelos y cálculos corregidos de las semanas 13 y 14, con sus gráficas y el dibujo del cartel.\n4. Partes A, B y C de esta entrega.\n\nCada cálculo va con su procedimiento y sus unidades. Antes de enviarlo, pidan a un integrante que no hizo una parte que la revise."
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "Planteamiento: decisiones, datos, variables y unidades claras",
+      "points": 2
+    },
+    {
+      "criterion": "Modelo del puesto: costo, ventas, ingreso y ganancia correctos, con dominio y gráfica",
+      "points": 5
+    },
+    {
+      "criterion": "Decisión de precio: vértice, inecuación y efecto de los cambios de alquiler y de costo, bien interpretados",
+      "points": 4
+    },
+    {
+      "criterion": "Clientes: modelo exponencial, logaritmos, comparación con el modelo lineal y sus límites",
+      "points": 3
+    },
+    {
+      "criterion": "Cartel: triángulo, razón trigonométrica, altura, distancia y comprobación",
+      "points": 3
+    },
+    {
+      "criterion": "Conclusiones y comunicación: recomendación justificada, límites reconocidos y documento ordenado",
+      "points": 3
+    }
+  ]
+}
