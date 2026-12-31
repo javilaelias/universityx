@@ -96,7 +96,6 @@
 - [x] migraciones aplicadas sobre BD vacía — contenedor descartable `uxcero-mig-*` (postgres:16-alpine): esquema base + 002–015 con `ON_ERROR_STOP`, 27 tablas; retirado con su volumen.
 - [x] .env.example reconciliado con .env — sin variables de compose ausentes del ejemplo; en `.env` sobran nombres que no figuran en él (`MONGO_*`, `ME_*`, etc.).
 - Notas: clases 2–10, sílabo, parcial y proyecto (semanas 13–15) en `in_review`, como archivos en `infra/seeds/`; nada publicado en la BD. Tests de seeds: 13/13.
-- **MB-FIN (evaluación final) NO está cerrado:** commit `wip` sin QA aprobada, cambio `mb-fin-evaluacion-final` sin archivar (`PENDIENTES-USUARIO.md`).
 - Despliegue: sin código de servicios, web, migraciones ni compose. Rollback: `git revert` de los commits de contenido; no hay datos que deshacer.
 - Sigue pendiente el nivel 3 del lote 2026-12-28; este lote no tocó UI.
 
@@ -120,3 +119,4 @@
 - CP2 (2026-12-28): importador cursoapp→LMS (16 semanas) y figuras servidas por media-service; detalle en archivo `cp2-importador-cursoapp`.
 - MB-PRO2 (2026-12-30): proyecto de Matemática Básica, semana 14, en `in_review`; archivo `mb-pro2-avance`.
 - MB-PRO3 (2026-12-30): proyecto de Matemática Básica, semana 15 (entrega final y rúbrica), en `in_review`; archivo `mb-pro3-entrega-final`.
+- MB-FIN (2026-12-31): evaluación final de Matemática Básica (20 preguntas, clases 1–10, con clave), en `in_review`; re-QA APROBADO CON NOTAS (P4, P10, P16, P19 parecidas en modelo a ejercicios de clase, opcional variar); archivo `mb-fin-evaluacion-final`. Matemática Básica completa: 10 clases, sílabo, parcial, 3 proyectos y final.
